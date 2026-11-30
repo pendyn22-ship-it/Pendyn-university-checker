@@ -170,18 +170,24 @@ qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(
 # --- SECTION 2: YOUR RESULTS & AI ADVISOR SUMMARY ---
 st.markdown("### 2️⃣ Your Results & AI Advisor Summary")
 
-# Detailed AI Advisor Analysis Card
+# Build a clean list of qualified universities with their cut-offs for the advisor box
+if not qualified_df.empty:
+    uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
+    uni_bullets = "".join([f"<li><b>{row['University']}</b> (Cut-off: ≤ {row['Cutoff']})</li>" for _, row in uni_summary_list.iterrows()])
+    uni_html = f"<ul>{uni_bullets}</ul>"
+else:
+    uni_html = "<p><i>No matching institutions found for this specific filter.</i></p>"
+
 unique_unis = qualified_df['University'].nunique() if not qualified_df.empty else 0
 top_fields = ", ".join(qualified_df['Category'].value_counts().head(3).index.tolist()) if not qualified_df.empty else "N/A"
 
 advisor_text = f"""
-    Based on your <b>Aggregate {user_aggregate}</b>, you qualify for <b>{len(qualified_df)}</b> programme(s) across <b>{unique_unis}</b> different institution(s) in your current search! 
+    Based on your <b>Aggregate {user_aggregate}</b>, you qualify for <b>{len(qualified_df)}</b> programme(s) across <b>{unique_unis}</b> different institution(s) in your current search!
     <br><br>
-    💡 <b>Admission Insights:</b> 
-    {'Your aggregate is exceptionally competitive, giving you access to top-tier professional programs and elite cut-offs.' if user_aggregate <= 10 else 'You have solid options across various fields. Focus on aligning your elective subjects with your top choices.'}
-    <br>
+    🏛️ <b>Matched Institutions & Requirements:</b>
+    {uni_html}
     📂 <b>Top Available Fields:</b> {top_fields}.
-    <br><br>
+    <br>
     📋 <b>Next Steps:</b> Check the tabs below to view all qualified cards or pick your Top 3 choices to share instantly via WhatsApp!
 """
 
