@@ -122,4 +122,80 @@ if search_query:
     filtered_df = filtered_df[filtered_df["Course"].str.contains(pattern, case=False, na=False)]
 
 if selected_uni != "All Universities":
-    filtered_df =
+    filtered_df = filtered_df[filtered_df["University"] == selected_uni]
+
+if selected_cat != "All Fields":
+    filtered_df = filtered_df[filtered_df["Category"] == selected_cat]
+
+# Direct Eligibility (user_aggregate <= Cutoff)
+qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(by=["Cutoff", "University"])
+
+# --- SECTION 2: YOUR RESULTS & AI ADVISOR SUMMARY ---
+st.markdown("### 2️⃣ Your Results & AI Advisor Summary")
+
+# AI Advisor Card Box matching your video design
+st.markdown(f"""
+    <div class="ai-advisor-card">
+        <h4 style="margin-top:0; color:#1b5e20;">💬 Advisor Response for Aggregate {user_aggregate}</h4>
+        <p style="margin-bottom:0;">
+            Based on your <b>Aggregate {user_aggregate}</b>, you qualify for <b>{len(qualified_df)}</b> programme(s) across <b>{qualified_df['University'].nunique() if not qualified_df.empty else 0}</b> institution(s) in your current search! 
+            📋 Check your Top 3 choices below to lock them in & share via WhatsApp!
+        </p>
+    </div>
+""", unsafe_allow_html=True)
+
+# Metrics Display
+m1, m2 = st.columns(2)
+m1.metric("🎯 Your Aggregate", user_aggregate)
+m2.metric("✅ Qualified Courses", len(qualified_df))
+
+# Inner Tabs matching your interface design
+tab1, tab2 = st.tabs(["✅ Qualified Cards (" + str(len(qualified_df)) + ")", "🏆 Top 3 Choices & Share"])
+
+with tab1:
+    st.markdown("Tap any course below to check its admission outlook and career path:")
+    
+    if not qualified_df.empty:
+        for idx, row in qualified_df.iterrows():
+            with st.expander(f"🏛️ {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"):
+                st.write(f"**Field of Study:** {row['Category']}")
+                st.write(f"**Your Aggregate:** {user_aggregate} (Eligible requirement: ≤ {row['Cutoff']})")
+                st.success("You meet the regular admission cutoff for this program!")
+        
+        # Download button
+        st.markdown("---")
+        csv_export = qualified_df[["University", "Course", "Category", "Cutoff"]].to_csv(index=False).encode("utf-8")
+        st.download_button(
+            label="📥 Download Qualified Courses (CSV)",
+            data=csv_export,
+            file_name=f"Pendyn_Qualified_Courses_Agg_{user_aggregate}.csv",
+            mime="text/csv"
+        )
+    else:
+        st.warning("No courses match your current search and aggregate criteria. Try adjusting your search or selecting 'All Universities'.")
+
+with tab2:
+    st.markdown("### 🏆 Your Top 3 Selection & WhatsApp Share")
+    st.markdown("Select and lock in your top choices to share with parents or advisors:")
+    
+    if not qualified_df.empty:
+        top_choices = qualified_df.head(3)
+        for i, row in top_choices.reset_index(drop=True).iterrows():
+            st.markdown(f"**Choice {i+1}:** {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})")
+        
+        # WhatsApp sharing helper text
+        courses_text = "%0A".join([f"{i+1}. {row['University']} - {row['Course']}" for i, row in top_choices.reset_index(drop=True).iterrows()])
+        whatsapp_url = f"https://api.whatsapp.com/send?text=Hi!%20Here%20are%20my%20Top%203%20University%20Choices%20for%20WASSCE%20Aggregate%20{user_aggregate}:%0A{courses_text}"
+        
+        st.markdown(f"""
+            <a href="{whatsapp_url}" target="_blank">
+                <button style="background-color:#25D366; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:1rem; margin-top:10px;">
+                    💬 Share Top Choices via WhatsApp
+                </button>
+            </a>
+        """, unsafe_allow_html=True)
+    else:
+        st.info("Unlock qualified courses above to generate your Top 3 choices.")
+
+st.markdown("---")
+st.markdown("<p style='text-align: center; color: gray; font-size: 0.85rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
