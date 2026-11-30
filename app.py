@@ -203,12 +203,12 @@ with st.container():
     st.markdown(f"<h4 style='margin-top:0; color:#1b5e20;'>💬 AI Advisor Analysis for Aggregate {user_aggregate}</h4>", unsafe_allow_html=True)
     st.write(f"Based on your **Aggregate {user_aggregate}**, you qualify for **{len(qualified_df)}** programme(s) across **{unique_unis}** different institution(s) in your current search!")
     
-    st.markdown("🏛️ **All Matched Institutions:**")
+    st.markdown("🏛️ **Top 5 Matched Institutions:**")
     if not qualified_df.empty:
-        # Displays ALL unique qualified institutions without truncation
-        uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().sort_values(by="University")
+        # Limited strictly to top 5 unique universities
+        uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
         for _, row in uni_summary_list.iterrows():
-            st.markdown(f"- **{row['University']}** (Best Cut-off: ≤ {row['Cutoff']})")
+            st.markdown(f"- **{row['University']}** (Cut-off: ≤ {row['Cutoff']})")
     else:
         st.write("No matching institutions found for this specific filter.")
         
