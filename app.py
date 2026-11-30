@@ -44,6 +44,15 @@ st.markdown("""
         margin-bottom: 1.2rem;
         box-shadow: 0 2px 5px rgba(0,0,0,0.02);
     }
+    .deadline-card {
+        background-color: #fff8e1;
+        border-left: 5px solid #f57f17;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.2rem;
+        font-size: 0.85rem;
+        color: #5d4037;
+    }
     .metric-container {
         display: flex;
         gap: 10px;
@@ -113,7 +122,14 @@ st.markdown("""
 st.markdown("""
     <div class="header-banner">
         <h1>🎓 Pendyn's University Checker 2027</h1>
-        <p>Calculate aggregates, analyze admission chances, check subject prerequisites, and share your choices via WhatsApp.</p>
+        <p>Calculate aggregates, check prerequisites, analyze admission chances, and share your choices via WhatsApp.</p>
+    </div>
+""", unsafe_allow_html=True)
+
+# 2027 Admission Countdown / Notification Banner
+st.markdown("""
+    <div class="deadline-card">
+        <b>📅 2027 Admissions Tracker:</b> WASSCE results window open. University portals expected to open for 2027/2028 admissions soon. Keep your grades and prerequisites ready!
     </div>
 """, unsafe_allow_html=True)
 
@@ -155,14 +171,28 @@ st.markdown("""
 
 st.markdown("---")
 
-# --- SECTION 1: ENTER AGGREGATE & FILTER ---
-st.markdown("### 1️⃣ Enter Aggregate & Filter")
+# --- SECTION 1: ENTER AGGREGATE, PREREQUISITES & FILTER ---
+st.markdown("### 1️⃣ Enter Aggregate, Core Grades & Filter")
 
 with st.container():
     st.markdown('<div class="filter-card">', unsafe_allow_html=True)
     
     user_aggregate = st.number_input("Your Best 6 WASSCE Aggregate (6 to 36)", min_value=6, max_value=36, value=6, step=1)
     
+    st.markdown("---")
+    st.markdown("**Core Subject Prerequisite Check (Max grade required is usually C6):**")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        eng_grade = st.selectbox("English Language", ["A1", "B2", "B3", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"])
+    with c2:
+        math_grade = st.selectbox("Core Mathematics", ["A1", "B2", "B3", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"])
+    with c3:
+        sci_grade = st.selectbox("Science / Social", ["A1", "B2", "B3", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"])
+
+    # Check if user failed any core subject (D7, E8, F9)
+    has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade])
+
+    st.markdown("---")
     search_query = st.text_input("🔍 Search Course Name (Optional)", placeholder="e.g., Computer science, Nursing, Building Technology")
 
     col1, col2 = st.columns(2)
@@ -190,10 +220,16 @@ if selected_uni != "All Universities":
 if selected_cat != "All Fields":
     filtered_df = filtered_df[filtered_df["Category"] == selected_cat]
 
-qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(by=["Cutoff", "University"])
+if has_failed_core:
+    qualified_df = pd.DataFrame(columns=df.columns) # Blocked due to core failure
+else:
+    qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(by=["Cutoff", "University"])
 
 # --- SECTION 2: YOUR RESULTS & AI ADVISOR SUMMARY ---
 st.markdown("### 2️⃣ Your Results & AI Advisor Summary")
+
+if has_failed_core:
+    st.error("⚠️ **Prerequisite Alert:** You selected a grade of D7, E8, or F9 in one of your core subjects. Ghanaian universities require at least a **C6** in English, Core Mathematics, and Integrated Science/Social Studies for degree admissions.")
 
 unique_unis = qualified_df['University'].nunique() if not qualified_df.empty else 0
 top_fields = ", ".join(qualified_df['Category'].value_counts().head(3).index.tolist()) if not qualified_df.empty else "N/A"
@@ -201,18 +237,20 @@ top_fields = ", ".join(qualified_df['Category'].value_counts().head(3).index.tol
 with st.container():
     st.markdown('<div class="ai-advisor-card">', unsafe_allow_html=True)
     st.markdown(f"<h4 style='margin-top:0; color:#1b5e20;'>💬 AI Advisor Analysis for Aggregate {user_aggregate}</h4>", unsafe_allow_html=True)
-    st.write(f"Based on your **Aggregate {user_aggregate}**, you qualify for **{len(qualified_df)}** programme(s) across **{unique_unis}** different institution(s) in your current search!")
-    
-    st.markdown("🏛️ **Top 5 Matched Institutions:**")
-    if not qualified_df.empty:
-        # Limited strictly to top 5 unique universities
-        uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
-        for _, row in uni_summary_list.iterrows():
-            st.markdown(f"- **{row['University']}** (Cut-off: ≤ {row['Cutoff']})")
+    if has_failed_core:
+        st.write("Because of core subject prerequisite constraints, your qualified course list is currently restricted until core grades meet university standards (C6 or better).")
     else:
-        st.write("No matching institutions found for this specific filter.")
+        st.write(f"Based on your **Aggregate {user_aggregate}**, you qualify for **{len(qualified_df)}** programme(s) across **{unique_unis}** different institution(s) in your current search!")
         
-    st.markdown(f"📂 **Top Fields:** {top_fields}")
+        st.markdown("🏛️ **Top 5 Matched Institutions:**")
+        if not qualified_df.empty:
+            uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
+            for _, row in uni_summary_list.iterrows():
+                st.markdown(f"- **{row['University']}** (Cut-off: ≤ {row['Cutoff']})")
+        else:
+            st.write("No matching institutions found for this specific filter.")
+            
+        st.markdown(f"📂 **Top Fields:** {top_fields}")
     st.markdown('</div>', unsafe_allow_html=True)
 
 # Modern Styled Metrics Row
@@ -233,14 +271,23 @@ st.markdown(f"""
 tab1, tab2 = st.tabs(["✅ Qualified Cards (" + str(len(qualified_df)) + ")", "🏆 Top 3 Choices & Share"])
 
 with tab1:
-    st.markdown("Tap any course below to check details:")
+    st.markdown("Tap any course below to check admission chances:")
     
     if not qualified_df.empty:
         for idx, row in qualified_df.iterrows():
+            diff = row['Cutoff'] - user_aggregate
+            if diff >= 3:
+                chance_badge = "🟢 **Safe Zone** (Your aggregate is well below the cut-off)"
+            elif diff >= 0:
+                chance_badge = "🟡 **Competitive Zone** (You match the target cut-off)"
+            else:
+                chance_badge = "🔴 **Reach Zone**"
+
             with st.expander(f"🏛️ {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"):
                 st.write(f"**Field of Study:** {row['Category']}")
                 st.write(f"**Your Aggregate:** {user_aggregate} (Eligible requirement: ≤ {row['Cutoff']})")
-                st.success("You meet the regular admission cutoff for this program!")
+                st.markdown(f"**Admission Outlook:** {chance_badge}")
+                st.success("Core prerequisites verified successfully!")
         
         st.markdown("---")
         csv_export = qualified_df[["University", "Course", "Category", "Cutoff"]].to_csv(index=False).encode("utf-8")
@@ -251,7 +298,7 @@ with tab1:
             mime="text/csv"
         )
     else:
-        st.warning("No courses match your current search and aggregate criteria. Try adjusting your search or selecting 'All Universities'.")
+        st.warning("No courses match your criteria or core subject prerequisites.")
 
 with tab2:
     st.markdown("### 🏆 Your Top 3 Selection & WhatsApp Share")
