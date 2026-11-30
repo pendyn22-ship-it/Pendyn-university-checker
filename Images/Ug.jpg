@@ -1,0 +1,11 @@
+st.markdown("### 🏛️ Explore Top Campuses in Ghana")
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.image("images/ug.jpg", caption="University of Ghana (Legon)", width="stretch")
+with col2:
+    st.image("images/knust.jpg", caption="KNUST (Kumasi)", width="stretch")
+with col3:
+    st.image("images/ashesi.jpg", caption="Ashesi University", width="stretch")
+with col4:
+    st.image("images/ucc.jpg", caption="University of Cape Coast", width="stretch")
