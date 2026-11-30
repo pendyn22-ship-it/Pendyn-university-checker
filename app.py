@@ -4,7 +4,7 @@ import pandas as pd
 # Page Configuration
 st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="🎓", layout="centered")
 
-# Custom CSS for green styling and fixed 2x2 campus grid
+# Custom CSS for your exact green styling and cards
 st.markdown("""
     <style>
     .main {
@@ -170,13 +170,26 @@ qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(
 # --- SECTION 2: YOUR RESULTS & AI ADVISOR SUMMARY ---
 st.markdown("### 2️⃣ Your Results & AI Advisor Summary")
 
-# AI Advisor Card Box matching your video design
+# Detailed AI Advisor Analysis Card
+unique_unis = qualified_df['University'].nunique() if not qualified_df.empty else 0
+top_fields = ", ".join(qualified_df['Category'].value_counts().head(3).index.tolist()) if not qualified_df.empty else "N/A"
+
+advisor_text = f"""
+    Based on your <b>Aggregate {user_aggregate}</b>, you qualify for <b>{len(qualified_df)}</b> programme(s) across <b>{unique_unis}</b> different institution(s) in your current search! 
+    <br><br>
+    💡 <b>Admission Insights:</b> 
+    {'Your aggregate is exceptionally competitive, giving you access to top-tier professional programs and elite cut-offs.' if user_aggregate <= 10 else 'You have solid options across various fields. Focus on aligning your elective subjects with your top choices.'}
+    <br>
+    📂 <b>Top Available Fields:</b> {top_fields}.
+    <br><br>
+    📋 <b>Next Steps:</b> Check the tabs below to view all qualified cards or pick your Top 3 choices to share instantly via WhatsApp!
+"""
+
 st.markdown(f"""
     <div class="ai-advisor-card">
-        <h4 style="margin-top:0; color:#1b5e20;">💬 Advisor Response for Aggregate {user_aggregate}</h4>
+        <h4 style="margin-top:0; color:#1b5e20;">💬 AI Advisor Analysis for Aggregate {user_aggregate}</h4>
         <p style="margin-bottom:0;">
-            Based on your <b>Aggregate {user_aggregate}</b>, you qualify for <b>{len(qualified_df)}</b> programme(s) across <b>{qualified_df['University'].nunique() if not qualified_df.empty else 0}</b> institution(s) in your current search! 
-            📋 Check your Top 3 choices below to lock them in & share via WhatsApp!
+            {advisor_text}
         </p>
     </div>
 """, unsafe_allow_html=True)
