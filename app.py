@@ -80,6 +80,9 @@ except FileNotFoundError:
 main_tab1, main_tab2 = st.tabs(["🎓 University Checker", "🏛️ Campus Spotlight"])
 
 with main_tab1:
+    # --- QUICK TIP BANNER ---
+    st.info("💡 **Tip:** Tap the **'Campus Spotlight'** tab above anytime to explore gorgeous photos of Ghana's top universities!")
+
     # --- SECTION 1: ENTER AGGREGATE & FILTER ---
     st.markdown("### 1️⃣ Enter Aggregate & Filter")
 
