@@ -184,3 +184,16 @@ with tab2:
 
 st.markdown("---")
 st.markdown("<p style='text-align: center; color: gray; font-size: 0.85rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
+# --- CAMPUS SPOTLIGHT GALLERY ---
+st.markdown("### 🏛️ Explore Top Campuses in Ghana")
+st.caption("Picture yourself on campus—here is a glimpse of Ghana's premier institutions:")
+
+col1, col2 = st.columns(2)
+with col1:
+    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Balme_Library_UG.jpg/640px-Balme_Library_UG.jpg", caption="University of Ghana (Legon)", width="stretch")
+    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Ashesi_University_Campus.jpg/640px-Ashesi_University_Campus.jpg", caption="Ashesi University (Berekuso)", width="stretch")
+
+with col2:
+    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/KNUST_Main_Entrance.jpg/640px-KNUST_Main_Entrance.jpg", caption="KNUST (Kumasi)", width="stretch")
+    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/University_of_Cape_Coast.jpg/640px-University_of_Cape_Coast.jpg", caption="University of Cape Coast (UCC)", width="stretch")
+
