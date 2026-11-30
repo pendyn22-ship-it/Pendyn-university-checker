@@ -76,19 +76,23 @@ except FileNotFoundError:
     st.error("Error: 'cutoffs.csv' file not found. Please make sure it is uploaded in your repository.")
     st.stop()
 
-# --- TOP CAMPUS SPOTLIGHT GALLERY (Single Horizontal Row) ---
+# --- TOP CAMPUS SPOTLIGHT GALLERY (Exact 2x2 Grid Layout) ---
 st.markdown("### 🏛️ Explore Top Campuses in Ghana")
 st.caption("Picture yourself on campus—here is a glimpse of Ghana's premier institutions:")
 
-col1, col2, col3, col4 = st.columns(4)
-with col1:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg", caption="Legon", width="stretch")
-with col2:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg", caption="Ashesi", width="stretch")
-with col3:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG", caption="KNUST", width="stretch")
-with col4:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg", caption="UCC", width="stretch")
+# Row 1 (2 images)
+r1_col1, r1_col2 = st.columns(2)
+with r1_col1:
+    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg", caption="University of Ghana (Legon)", width="stretch")
+with r1_col2:
+    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg", caption="Ashesi University (Berekuso)", width="stretch")
+
+# Row 2 (2 images)
+r2_col1, r2_col2 = st.columns(2)
+with r2_col1:
+    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG", caption="KNUST (Kumasi)", width="stretch")
+with r2_col2:
+    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg", caption="University of Cape Coast (UCC)", width="stretch")
 
 st.markdown("---")
 
