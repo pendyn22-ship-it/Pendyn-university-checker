@@ -4,7 +4,7 @@ import pandas as pd
 # Page Configuration
 st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="🎓", layout="centered")
 
-# Custom CSS for your exact green styling and cards
+# Custom CSS for Modern Card UI & Green Branding
 st.markdown("""
     <style>
     .main {
@@ -21,12 +21,12 @@ st.markdown("""
     .header-banner h1 {
         color: white !important;
         margin-bottom: 0.3rem;
-        font-size: 1.7rem;
+        font-size: 1.6rem;
     }
     .header-banner p {
         color: #e8f5e9;
         margin: 0;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
     .filter-card {
         background-color: #ffffff;
@@ -42,6 +42,33 @@ st.markdown("""
         padding: 1.2rem;
         border-radius: 8px;
         margin-bottom: 1.2rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .metric-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 1rem;
+    }
+    .metric-box {
+        flex: 1;
+        background: #ffffff;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .metric-box h3 {
+        margin: 0;
+        color: #2e7d32;
+        font-size: 1.3rem;
+    }
+    .metric-box p {
+        margin: 0;
+        color: #666;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        font-weight: 600;
     }
     .stDownloadButton > button {
         background-color: #2e7d32 !important;
@@ -58,26 +85,26 @@ st.markdown("""
     .campus-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-bottom: 1.5rem;
+        gap: 10px;
+        margin-bottom: 1.2rem;
     }
     .campus-card {
         background: white;
-        padding: 8px;
+        padding: 6px;
         border-radius: 10px;
         border: 1px solid #e0e0e0;
         box-shadow: 0 2px 5px rgba(0,0,0,0.03);
         text-align: center;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 600;
         color: #1b5e20;
     }
     .campus-card img {
         width: 100%;
-        height: 105px;
+        height: 95px;
         object-fit: cover;
         border-radius: 6px;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -152,7 +179,6 @@ with st.container():
 # --- FILTERING LOGIC ---
 filtered_df = df.copy()
 
-# Multi-keyword flexible search (OR logic)
 if search_query:
     keywords = search_query.strip().split()
     pattern = "|".join(keywords)
@@ -164,13 +190,11 @@ if selected_uni != "All Universities":
 if selected_cat != "All Fields":
     filtered_df = filtered_df[filtered_df["Category"] == selected_cat]
 
-# Direct Eligibility (user_aggregate <= Cutoff)
 qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(by=["Cutoff", "University"])
 
 # --- SECTION 2: YOUR RESULTS & AI ADVISOR SUMMARY ---
 st.markdown("### 2️⃣ Your Results & AI Advisor Summary")
 
-# Render AI Advisor Card cleanly using native Streamlit text components to avoid HTML trailing issues
 unique_unis = qualified_df['University'].nunique() if not qualified_df.empty else 0
 top_fields = ", ".join(qualified_df['Category'].value_counts().head(3).index.tolist()) if not qualified_df.empty else "N/A"
 
@@ -179,28 +203,36 @@ with st.container():
     st.markdown(f"<h4 style='margin-top:0; color:#1b5e20;'>💬 AI Advisor Analysis for Aggregate {user_aggregate}</h4>", unsafe_allow_html=True)
     st.write(f"Based on your **Aggregate {user_aggregate}**, you qualify for **{len(qualified_df)}** programme(s) across **{unique_unis}** different institution(s) in your current search!")
     
-    st.markdown("🏛️ **Matched Institutions & Top Cut-offs:**")
+    st.markdown("🏛️ **Top Matched Institutions:**")
     if not qualified_df.empty:
-        uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
+        uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(4)
         for _, row in uni_summary_list.iterrows():
             st.markdown(f"- **{row['University']}** (Cut-off: ≤ {row['Cutoff']})")
     else:
         st.write("No matching institutions found for this specific filter.")
         
-    st.markdown(f"📂 **Top Available Fields:** {top_fields}")
-    st.markdown("📋 **Next Steps:** Check the tabs below to view all qualified cards or pick your Top 3 choices to share instantly via WhatsApp!")
+    st.markdown(f"📂 **Top Fields:** {top_fields}")
     st.markdown('</div>', unsafe_allow_html=True)
 
-# Metrics Display
-m1, m2 = st.columns(2)
-m1.metric("🎯 Your Aggregate", user_aggregate)
-m2.metric("✅ Qualified Courses", len(qualified_df))
+# Modern Styled Metrics Row
+st.markdown(f"""
+    <div class="metric-container">
+        <div class="metric-box">
+            <p>🎯 Your Aggregate</p>
+            <h3>{user_aggregate}</h3>
+        </div>
+        <div class="metric-box">
+            <p>✅ Qualified Courses</p>
+            <h3>{len(qualified_df)}</h3>
+        </div>
+    </div>
+""", unsafe_allow_html=True)
 
-# Inner Tabs matching your interface design
+# Inner Tabs
 tab1, tab2 = st.tabs(["✅ Qualified Cards (" + str(len(qualified_df)) + ")", "🏆 Top 3 Choices & Share"])
 
 with tab1:
-    st.markdown("Tap any course below to check its admission outlook and career path:")
+    st.markdown("Tap any course below to check details:")
     
     if not qualified_df.empty:
         for idx, row in qualified_df.iterrows():
@@ -209,7 +241,6 @@ with tab1:
                 st.write(f"**Your Aggregate:** {user_aggregate} (Eligible requirement: ≤ {row['Cutoff']})")
                 st.success("You meet the regular admission cutoff for this program!")
         
-        # Download button
         st.markdown("---")
         csv_export = qualified_df[["University", "Course", "Category", "Cutoff"]].to_csv(index=False).encode("utf-8")
         st.download_button(
@@ -230,7 +261,6 @@ with tab2:
         for i, row in top_choices.reset_index(drop=True).iterrows():
             st.markdown(f"**Choice {i+1}:** {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})")
         
-        # WhatsApp sharing helper text
         courses_text = "%0A".join([f"{i+1}. {row['University']} - {row['Course']}" for i, row in top_choices.reset_index(drop=True).iterrows()])
         whatsapp_url = f"https://api.whatsapp.com/send?text=Hi!%20Here%20are%20my%20Top%203%20University%20Choices%20for%20WASSCE%20Aggregate%20{user_aggregate}:%0A{courses_text}"
         
@@ -245,4 +275,4 @@ with tab2:
         st.info("Unlock qualified courses above to generate your Top 3 choices.")
 
 st.markdown("---")
-st.markdown("<p style='text-align: center; color: gray; font-size: 0.85rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center; color: gray; font-size: 0.8rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
