@@ -170,35 +170,26 @@ qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(
 # --- SECTION 2: YOUR RESULTS & AI ADVISOR SUMMARY ---
 st.markdown("### 2️⃣ Your Results & AI Advisor Summary")
 
-# Build a clean list of qualified universities with their cut-offs for the advisor box
-if not qualified_df.empty:
-    uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
-    uni_bullets = "".join([f"<li><b>{row['University']}</b> (Cut-off: ≤ {row['Cutoff']})</li>" for _, row in uni_summary_list.iterrows()])
-    uni_html = f"<ul>{uni_bullets}</ul>"
-else:
-    uni_html = "<p><i>No matching institutions found for this specific filter.</i></p>"
-
+# Render AI Advisor Card cleanly using native Streamlit text components to avoid HTML trailing issues
 unique_unis = qualified_df['University'].nunique() if not qualified_df.empty else 0
 top_fields = ", ".join(qualified_df['Category'].value_counts().head(3).index.tolist()) if not qualified_df.empty else "N/A"
 
-advisor_text = f"""
-    Based on your <b>Aggregate {user_aggregate}</b>, you qualify for <b>{len(qualified_df)}</b> programme(s) across <b>{unique_unis}</b> different institution(s) in your current search!
-    <br><br>
-    🏛️ <b>Matched Institutions & Requirements:</b>
-    {uni_html}
-    📂 <b>Top Available Fields:</b> {top_fields}.
-    <br>
-    📋 <b>Next Steps:</b> Check the tabs below to view all qualified cards or pick your Top 3 choices to share instantly via WhatsApp!
-"""
-
-st.markdown(f"""
-    <div class="ai-advisor-card">
-        <h4 style="margin-top:0; color:#1b5e20;">💬 AI Advisor Analysis for Aggregate {user_aggregate}</h4>
-        <p style="margin-bottom:0;">
-            {advisor_text}
-        </p>
-    </div>
-""", unsafe_allow_html=True)
+with st.container():
+    st.markdown('<div class="ai-advisor-card">', unsafe_allow_html=True)
+    st.markdown(f"<h4 style='margin-top:0; color:#1b5e20;'>💬 AI Advisor Analysis for Aggregate {user_aggregate}</h4>", unsafe_allow_html=True)
+    st.write(f"Based on your **Aggregate {user_aggregate}**, you qualify for **{len(qualified_df)}** programme(s) across **{unique_unis}** different institution(s) in your current search!")
+    
+    st.markdown("🏛️ **Matched Institutions & Top Cut-offs:**")
+    if not qualified_df.empty:
+        uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
+        for _, row in uni_summary_list.iterrows():
+            st.markdown(f"- **{row['University']}** (Cut-off: ≤ {row['Cutoff']})")
+    else:
+        st.write("No matching institutions found for this specific filter.")
+        
+    st.markdown(f"📂 **Top Available Fields:** {top_fields}")
+    st.markdown("📋 **Next Steps:** Check the tabs below to view all qualified cards or pick your Top 3 choices to share instantly via WhatsApp!")
+    st.markdown('</div>', unsafe_allow_html=True)
 
 # Metrics Display
 m1, m2 = st.columns(2)
