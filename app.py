@@ -4,7 +4,7 @@ import pandas as pd
 # Page Configuration
 st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="🎓", layout="centered")
 
-# Custom CSS for your exact green styling and cards
+# Custom CSS for green styling and fixed 2x2 campus grid
 st.markdown("""
     <style>
     .main {
@@ -54,6 +54,31 @@ st.markdown("""
     .stDownloadButton > button:hover {
         background-color: #1b5e20 !important;
     }
+    /* True 2x2 Mobile-Friendly Campus Grid */
+    .campus-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+    }
+    .campus-card {
+        background: white;
+        padding: 8px;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #1b5e20;
+    }
+    .campus-card img {
+        width: 100%;
+        height: 105px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 6px;
+    }
     </style>
 """, unsafe_allow_html=True)
 
@@ -76,23 +101,30 @@ except FileNotFoundError:
     st.error("Error: 'cutoffs.csv' file not found. Please make sure it is uploaded in your repository.")
     st.stop()
 
-# --- TOP CAMPUS SPOTLIGHT GALLERY (Exact 2x2 Grid Layout) ---
+# --- TOP CAMPUS SPOTLIGHT GALLERY (Forced 2x2 Grid) ---
 st.markdown("### 🏛️ Explore Top Campuses in Ghana")
 st.caption("Picture yourself on campus—here is a glimpse of Ghana's premier institutions:")
 
-# Row 1 (2 images)
-r1_col1, r1_col2 = st.columns(2)
-with r1_col1:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg", caption="University of Ghana (Legon)", width="stretch")
-with r1_col2:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg", caption="Ashesi University (Berekuso)", width="stretch")
-
-# Row 2 (2 images)
-r2_col1, r2_col2 = st.columns(2)
-with r2_col1:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG", caption="KNUST (Kumasi)", width="stretch")
-with r2_col2:
-    st.image("https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg", caption="University of Cape Coast (UCC)", width="stretch")
+st.markdown("""
+    <div class="campus-grid">
+        <div class="campus-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg" alt="Legon">
+            University of Ghana (Legon)
+        </div>
+        <div class="campus-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg" alt="Ashesi">
+            Ashesi University
+        </div>
+        <div class="campus-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="KNUST">
+            KNUST (Kumasi)
+        </div>
+        <div class="campus-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg" alt="UCC">
+            University of Cape Coast
+        </div>
+    </div>
+""", unsafe_allow_html=True)
 
 st.markdown("---")
 
