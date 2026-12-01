@@ -353,6 +353,122 @@ with st.container():
         wishlist_text = "%0A".join([f"{i+1}. {item}" for i, item in enumerate(st.session_state.wishlist)])
         whatsapp_wish_url = f"https://api.whatsapp.com/send?text=Hi!%20Here%20is%20my%20Saved%20University%20Wishlist%20for%20WASSCE%20Aggregate%20{user_aggregate}:%0A{wishlist_text}"
         
+        st.markdown(
+            f'<a href="{whatsapp_wish_url}" target="_blank">'
+            '<button style="background-color:#25D366; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:0.95rem; margin-top:8px; margin-bottom:15px;">'
+            '💬 Share Wishlist via WhatsApp</button></a>',
+            unsafe_allow_html=True
+        )
+    else:
+        st.info("Your wishlist is empty. Tap any course in Section 3 and click '➕ Save to Wishlist'.")
+
+    st.markdown("---")
+    st.markdown("#### 🏆 Auto-Ranked Top 3 Choices")
+    if not qualified_df.empty:
+        top_choices = qualified_df.head(3)
+        for i, row in top_choices.reset_index(drop=True).iterrows():
+            st.markdown(f"**Choice {i+1}:** {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})")
+        
+        courses_text = "%0A".join([f"{i+1}. {row['University']} - {row['Course']}" for i, row in top_choices.reset_index(drop=True).iterrows()])
+        whatsapp_url = f"https://api.whatsapp.com/send?text=Hi!%20Here%20are%20my%20Top%203%20University%20Choices%20for%20WASSCE%20Aggregate%20{user_aggregate}:%0A{courses_text}"
+        
+        st.markdown(
+            f'<a href="{whatsapp_url}" target="_blank">'
+            '<button style="background-color:#25D366; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:0.95rem; margin-top:8px;">'
+            '💬 Share Top 3 via WhatsApp</button></a>',
+            unsafe_allow_html=True
+        )
+    else:
+        st.info("Unlock qualified courses above to generate your Top 3 choices.")
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# --- SECTION 5: CAMPUS HOSTEL & ACCOMMODATION GUIDE ---
+st.markdown("### 5️⃣ Campus Hostel & Accommodation Guide")
+st.caption("Explore popular halls and trusted off-campus student hostels across Ghana's major institutions:")
+
+with st.container():
+    st.markdown('<div class="section-card">', unsafe_allow_html=True)
+    hostel_uni = st.selectbox("Select Institution for Hostel Info:", [
+        "University of Ghana (Legon)",
+        "KNUST (Kumasi)",
+        "University of Cape Coast (UCC)",
+        "Ashesi University"
+    ], key="hostel_select")
+    
+    hostels_data = {
+        "University of Ghana (Legon)": [
+            {"name": "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", "type": "On-Campus Traditional", "price": "GHS 1,500 – 3,000 / year"},
+            {"name": "UGEL Hostels (Pentagon, Evandy, Bani, TF)", "type": "On-Campus Private", "price": "GHS 4,500 – 8,500 / year"}
+        ],
+        "KNUST (Kumasi)": [
+            {"name": "Traditional Halls (Katanga, Conti, Republic, Independence, Queens, Africa)", "type": "On-Campus Traditional", "price": "GHS 1,600 – 3,200 / year"},
+            {"name": "Ayeduase & Kotei Private Hostels (Frontline, Canam, Evandy)", "type": "Off-Campus Popular", "price": "GHS 4,000 – 8,000 / year"}
+        ],
+        "University of Cape Coast (UCC)": [
+            {"name": "Traditional Halls (Casford, Atlantic, Oguaa, Adehye, Valco)", "type": "On-Campus Traditional", "price": "GHS 1,400 – 2,800 / year"},
+            {"name": "Amamoma & Science Private Hostels", "type": "Off-Campus Popular", "price": "GHS 3,500 – 6,500 / year"}
+        ],
+        "Ashesi University": [
+            {"name": "On-Campus Residential Housing (Dufie, Sisulu, Wangari Maathai)", "type": "On-Campus Residential", "price": "Included / Billed per semester"},
+            {"name": "Berekuso Off-Campus Hostels (Tanko, Hosanna)", "type": "Off-Campus Walking Distance", "price": "GHS 4,500 – 7,500 / year"}
+        ]
+    }
+    
+    for h in hostels_data[hostel_uni]:
         st.markdown(f"""
-            <a href="{whatsapp_wish_url}" target="_blank">
-                <button style="background-color:#25D
+            <div class="info-box">
+                <h4 style="margin:0; color:#1b5e20;">🏠 {h['name']}</h4>
+                <p style="margin:4px 0; font-size:0.85rem;"><b>Category:</b> {h['type']}</p>
+                <p style="margin:0; font-size:0.85rem; color:#2e7d32;"><b>Est. Annual Cost:</b> {h['price']}</p>
+            </div>
+        """, unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# --- SECTION 6: SCHOLARSHIPS & FINANCIAL AID FINDER ---
+st.markdown("### 6️⃣ 2027 Scholarships & Financial Aid Finder")
+st.caption("Key funding opportunities available to incoming Ghanaian tertiary students:")
+
+with st.container():
+    st.markdown('<div class="section-card">', unsafe_allow_html=True)
+    scholarships = [
+        {
+            "title": "🇬🇭 GETFund Local Undergraduate Scholarship",
+            "coverage": "Tuition & Academic Facility User Fees",
+            "eligibility": "Ghanaian citizens admitted into accredited local tertiary institutions with strong academic records or financial need.",
+            "portal": "scholarships.getfund.gov.gh"
+        },
+        {
+            "title": "🌍 Mastercard Foundation Scholars Program (KNUST, UG & Ashesi)",
+            "coverage": "Full Tuition, Accommodation, Books & Monthly Stipend",
+            "eligibility": "Academically talented young Africans facing economic barriers with demonstrated leadership potential.",
+            "portal": "Partner university financial aid portals"
+        },
+        {
+            "title": "🛢️ GNPC Foundation Local Scholarship",
+            "coverage": "Tuition, Living Allowance & Dissertation Support",
+            "eligibility": "Ghanaian students pursuing STEM, Agriculture, or Vocational/Technical degrees at public universities.",
+            "portal": "gnpcfoundation.org"
+        },
+        {
+            "title": "🎓 MTN Ghana Foundation Bright Scholarship",
+            "coverage": "Tuition, Accommodation & Stipend for Books",
+            "eligibility": "Brilliant but needy Ghanaian students admitted to public tertiary institutions (priority for ICT & Engineering).",
+            "portal": "mtn.com.gh/foundation"
+        }
+    ]
+    
+    for s in scholarships:
+        st.markdown(f"""
+            <div class="info-box">
+                <h4 style="margin:0; color:#1b5e20;">{s['title']}</h4>
+                <p style="margin:4px 0; font-size:0.85rem;"><b>Coverage:</b> {s['coverage']}</p>
+                <p style="margin:4px 0; font-size:0.85rem;"><b>Who Qualifies:</b> {s['eligibility']}</p>
+                <p style="margin:0; font-size:0.8rem; color:#555;"><b>Official Portal:</b> {s['portal']}</p>
+            </div>
+        """, unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+st.markdown("---")
+st.markdown("<p style='text-align: center; color: gray; font-size: 0.8rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
