@@ -138,7 +138,7 @@ st.markdown("""
         border-radius: 6px;
         margin-bottom: 4px;
     }
-    /* Forced 2x2 Mobile Grid for Qualified Courses */
+    /* True 2x2 Mobile Grid for Qualified Courses */
     .course-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -155,6 +155,7 @@ st.markdown("""
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        min-height: 110px;
     }
     .course-uni {
         color: #1b5e20;
@@ -163,16 +164,16 @@ st.markdown("""
         margin-bottom: 4px;
     }
     .course-title {
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         font-weight: 600;
         color: #222;
         margin-bottom: 6px;
-        line-height: 1.25;
+        line-height: 1.2;
     }
     .course-meta {
         font-size: 0.68rem;
         color: #666;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
     }
     .course-status {
         font-size: 0.7rem;
@@ -345,7 +346,7 @@ with st.container():
         top_n = 12
         display_df = qualified_df.head(top_n).reset_index(drop=True)
         
-        # Build HTML for True 2x2 Mobile CSS Grid
+        # Build HTML for True 2x2 Mobile CSS Grid in a SINGLE markdown call
         cards_html = '<div class="course-grid">'
         course_options = []
         
@@ -540,13 +541,4 @@ with st.container():
     for s in scholarships:
         st.markdown(f"""
             <div class="info-box">
-                <h4 style="margin:0; color:#1b5e20;">{s['title']}</h4>
-                <p style="margin:4px 0; font-size:0.85rem;"><b>Coverage:</b> {s['coverage']}</p>
-                <p style="margin:4px 0; font-size:0.85rem;"><b>Who Qualifies:</b> {s['eligibility']}</p>
-                <p style="margin:0; font-size:0.8rem; color:#555;"><b>Official Portal:</b> {s['portal']}</p>
-            </div>
-        """, unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
-
-st.markdown("---")
-st.markdown("<p style='text-align: center; color: gray; font-size: 0.8rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
+                <h4 style="margin
