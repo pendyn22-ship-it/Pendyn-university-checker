@@ -14,23 +14,27 @@ st.markdown("""
     .main {
         background-color: #f8f9fa;
     }
-    .header-banner {
-        background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    .hero-banner {
+        background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(46, 125, 50, 0.85)), 
+                    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
         color: white;
-        padding: 1.5rem;
-        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        border-radius: 14px;
         margin-bottom: 1.2rem;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        text-align: center;
     }
-    .header-banner h1 {
+    .hero-banner h1 {
         color: white !important;
-        margin-bottom: 0.3rem;
-        font-size: 1.6rem;
+        margin-bottom: 0.4rem;
+        font-size: 1.8rem;
     }
-    .header-banner p {
+    .hero-banner p {
         color: #e8f5e9;
         margin: 0;
-        font-size: 0.85rem;
+        font-size: 0.9rem;
     }
     .filter-card {
         background-color: #ffffff;
@@ -109,7 +113,7 @@ st.markdown("""
     .stDownloadButton > button:hover {
         background-color: #1b5e20 !important;
     }
-    /* 2x2 Campus & Course Grid Styling */
+    /* 2x2 Grid Card Styling matching your sketch */
     .campus-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -134,23 +138,24 @@ st.markdown("""
         border-radius: 6px;
         margin-bottom: 4px;
     }
-    .course-grid-card {
+    .course-sketch-card {
         background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-top: 4px solid #2e7d32;
-        padding: 12px;
+        border: 1.5px solid #c8e6c9;
+        border-top: 5px solid #2e7d32;
+        padding: 14px;
         border-radius: 10px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
-        height: 100%;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        margin-bottom: 10px;
+        min-height: 130px;
     }
     </style>
 """, unsafe_allow_html=True)
 
-# Top Header Banner
+# Top Hero Welcome Banner with Graduate Background Image
 st.markdown("""
-    <div class="header-banner">
-        <h1>🎓 Pendyn's University Checker 2027</h1>
-        <p>Calculate aggregates, check prerequisites, explore hostels & scholarships, and share your choices via WhatsApp.</p>
+    <div class="hero-banner">
+        <h1>👋 WELCOME TO PENDYN'S 2027 CHECKER</h1>
+        <p>Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your admission.</p>
     </div>
 """, unsafe_allow_html=True)
 
@@ -172,9 +177,9 @@ except FileNotFoundError:
     st.error("Error: 'cutoffs.csv' file not found. Please make sure it is uploaded in your repository.")
     st.stop()
 
-# --- TOP CAMPUS SPOTLIGHT GALLERY (Forced 2x2 Grid) ---
-st.markdown("### 🏛️ Explore Top Campuses in Ghana")
-st.caption("Picture yourself on campus—here is a glimpse of Ghana's premier institutions:")
+# --- TOP CAMPUS GALLERY (Scrollable / Grid view of nice unis) ---
+st.markdown("### 🏛️ Explore Campus Photos & Vibes")
+st.caption("Scroll through snapshots of Ghana's premier institutions:")
 
 st.markdown("""
     <div class="campus-grid">
@@ -299,17 +304,17 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
-# --- SECTION 3: QUALIFIED COURSES (ARRANGED IN A 2X2 GRID) ---
-st.markdown(f"### 3️⃣ Qualified Courses ({len(qualified_df)})")
-st.caption("Showing top matches in a clean 2x2 card grid layout:")
+# --- SECTION 3: QUALIFIED UNIVERSITY CARDS ARRANGED IN 2x2 SKETCH GRID ---
+st.markdown(f"### 3️⃣ Qualified University Cards ({len(qualified_df)})")
+st.caption("Your matched courses arranged neatly in a 2x2 card grid layout:")
 
 with st.container():
     st.markdown('<div class="section-card">', unsafe_allow_html=True)
     if not qualified_df.empty:
-        top_n = 12  # Display top 12 in 2x2 card format
+        top_n = 12
         display_df = qualified_df.head(top_n).reset_index(drop=True)
         
-        # Loop through rows in pairs to build true 2-column rows (2x2 grid)
+        # True 2x2 Grid pairing rows
         for i in range(0, len(display_df), 2):
             col1, col2 = st.columns(2)
             
@@ -320,21 +325,20 @@ with st.container():
                 c_id1 = f"{row1['University']} — {row1['Course']} (Cut-off: {row1['Cutoff']})"
                 
                 st.markdown(f"""
-                    <div class="course-grid-card">
+                    <div class="course-sketch-card">
                         <b style="color:#1b5e20; font-size:0.85rem;">🏛️ {row1['University']}</b><br>
-                        <span style="font-size:0.8rem; font-weight:600;">{row1['Course']}</span><br>
+                        <span style="font-size:0.8rem; font-weight:600; color:#333;">{row1['Course']}</span><br>
                         <span style="font-size:0.75rem; color:#666;">Field: {row1['Category']}</span><br>
-                        <span style="font-size:0.75rem;">Status: {badge1}</span>
+                        <span style="font-size:0.75rem; font-weight:bold; color:#2e7d32;">Status: {badge1}</span>
                     </div>
                 """, unsafe_allow_html=True)
                 
                 if c_id1 in st.session_state.wishlist:
                     st.text("⭐ Saved in Wishlist")
                 else:
-                    if st.button("➕ Save", key=f"save_grid_{i}"):
+                    if st.button("➕ Save Card", key=f"save_sketch_{i}"):
                         st.session_state.wishlist.append(c_id1)
                         st.rerun()
-                st.write("") # spacing
 
             if i + 1 < len(display_df):
                 with col2:
@@ -344,21 +348,20 @@ with st.container():
                     c_id2 = f"{row2['University']} — {row2['Course']} (Cut-off: {row2['Cutoff']})"
                     
                     st.markdown(f"""
-                        <div class="course-grid-card">
+                        <div class="course-sketch-card">
                             <b style="color:#1b5e20; font-size:0.85rem;">🏛️ {row2['University']}</b><br>
-                            <span style="font-size:0.8rem; font-weight:600;">{row2['Course']}</span><br>
+                            <span style="font-size:0.8rem; font-weight:600; color:#333;">{row2['Course']}</span><br>
                             <span style="font-size:0.75rem; color:#666;">Field: {row2['Category']}</span><br>
-                            <span style="font-size:0.75rem;">Status: {badge2}</span>
+                            <span style="font-size:0.75rem; font-weight:bold; color:#2e7d32;">Status: {badge2}</span>
                         </div>
                     """, unsafe_allow_html=True)
                     
                     if c_id2 in st.session_state.wishlist:
                         st.text("⭐ Saved in Wishlist")
                     else:
-                        if st.button("➕ Save", key=f"save_grid_{i+1}"):
+                        if st.button("➕ Save Card", key=f"save_sketch_{i+1}"):
                             st.session_state.wishlist.append(c_id2)
                             st.rerun()
-                    st.write("") # spacing
 
         # Drawer for remaining courses if any exceed top 12
         if len(qualified_df) > top_n:
@@ -415,7 +418,7 @@ with st.container():
             unsafe_allow_html=True
         )
     else:
-        st.info("Your wishlist is empty. Tap '➕ Save' on any course card above.")
+        st.info("Your wishlist is empty. Tap '➕ Save Card' on any university card above.")
 
     st.markdown("---")
     st.markdown("#### 🏆 Auto-Ranked Top 3 Choices")
@@ -498,7 +501,7 @@ with st.container():
             "title": "🌍 Mastercard Foundation Scholars Program (KNUST, UG & Ashesi)",
             "coverage": "Full Tuition, Accommodation, Books & Monthly Stipend",
             "eligibility": "Academically talented young Africans facing economic barriers with demonstrated leadership potential.",
-            "portal": "Partner university financial aid portals"
+            "portal": "partner university financial aid portals"
         },
         {
             "title": "🛢️ GNPC Foundation Local Scholarship",
