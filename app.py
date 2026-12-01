@@ -176,7 +176,7 @@ st.markdown("""
 # Top Hero Welcome Banner with Graduate Background Image
 st.markdown(
     '<div class="hero-banner">'
-    '<h1>👋 WELCOME TO PENDYN\'S 2027 CHECKER</h1>'
+    '<h1>👋 WELCOME TO PENDYN\'S 2027 UNIVERSITY CHECKER</h1>'
     '<p>Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your admission.</p>'
     '</div>',
     unsafe_allow_html=True
