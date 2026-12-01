@@ -113,7 +113,6 @@ st.markdown("""
     .stDownloadButton > button:hover {
         background-color: #1b5e20 !important;
     }
-    /* Forced 2x2 Campus Grid */
     .campus-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -138,7 +137,6 @@ st.markdown("""
         border-radius: 6px;
         margin-bottom: 4px;
     }
-    /* True 2x2 Mobile Grid for Qualified Courses */
     .course-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -184,19 +182,21 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Top Hero Welcome Banner with Graduate Background Image
-st.markdown("""
-    <div class="hero-banner">
-        <h1>👋 WELCOME TO PENDYN'S 2027 CHECKER</h1>
-        <p>Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your admission.</p>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown(
+    '<div class="hero-banner">'
+    '<h1>👋 WELCOME TO PENDYN\'S 2027 CHECKER</h1>'
+    '<p>Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your admission.</p>'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 # 2027 Admission Countdown / Notification Banner
-st.markdown("""
-    <div class="deadline-card">
-        <b>📅 2027 Admissions Tracker:</b> WASSCE results window open. University portals expected to open for 2027/2028 admissions soon. Keep your grades and prerequisites ready!
-    </div>
-""", unsafe_allow_html=True)
+st.markdown(
+    '<div class="deadline-card">'
+    '<b>📅 2027 Admissions Tracker:</b> WASSCE results window open. University portals expected to open for 2027/2028 admissions soon. Keep your grades and prerequisites ready!'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 # Load Dataset
 @st.cache_data
@@ -213,26 +213,15 @@ except FileNotFoundError:
 st.markdown("### 🏛️ Explore Campus Photos & Vibes")
 st.caption("Scroll through snapshots of Ghana's premier institutions:")
 
-st.markdown("""
-    <div class="campus-grid">
-        <div class="campus-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg" alt="Legon">
-            University of Ghana (Legon)
-        </div>
-        <div class="campus-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg" alt="Ashesi">
-            Ashesi University
-        </div>
-        <div class="campus-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="KNUST">
-            KNUST (Kumasi)
-        </div>
-        <div class="campus-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg" alt="UCC">
-            University of Cape Coast
-        </div>
-    </div>
-""", unsafe_allow_html=True)
+st.markdown(
+    '<div class="campus-grid">'
+    '<div class="campus-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg" alt="Legon">University of Ghana (Legon)</div>'
+    '<div class="campus-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg" alt="Ashesi">Ashesi University</div>'
+    '<div class="campus-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="KNUST">KNUST (Kumasi)</div>'
+    '<div class="campus-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg" alt="UCC">University of Cape Coast</div>'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 st.markdown("---")
 
@@ -318,23 +307,14 @@ with st.container():
     st.markdown('</div>', unsafe_allow_html=True)
 
 # Metrics Row
-st.markdown(f"""
-    <div class="metric-container">
-        <div class="metric-box">
-            <p>🎯 Your Aggregate</p>
-            <h3>{user_aggregate}</h3>
-        </div>
-        <div class="metric-box">
-            <p>✅ Qualified Courses</p>
-            <h3>{len(qualified_df)}</h3>
-        </div>
-        <div class="metric-box">
-            <p>⭐ Saved Wishlist</p>
-            <h3>{len(st.session_state.wishlist)}</h3>
-        </div>
-    </div>
-""", unsafe_allow_html=True)
-
+st.markdown(
+    f'<div class="metric-container">'
+    f'<div class="metric-box"><p>🎯 Your Aggregate</p><h3>{user_aggregate}</h3></div>'
+    f'<div class="metric-box"><p>✅ Qualified Courses</p><h3>{len(qualified_df)}</h3></div>'
+    f'<div class="metric-box"><p>⭐ Saved Wishlist</p><h3>{len(st.session_state.wishlist)}</h3></div>'
+    f'</div>',
+    unsafe_allow_html=True
+)
 
 # --- SECTION 3: QUALIFIED UNIVERSITY CARDS (TRUE 2x2 MOBILE GRID) ---
 st.markdown(f"### 3️⃣ Qualified University Cards ({len(qualified_df)})")
@@ -346,7 +326,6 @@ with st.container():
         top_n = 12
         display_df = qualified_df.head(top_n).reset_index(drop=True)
         
-        # Build HTML for True 2x2 Mobile CSS Grid in a SINGLE markdown call
         cards_html = '<div class="course-grid">'
         course_options = []
         
@@ -356,35 +335,32 @@ with st.container():
             c_id = f"{row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"
             course_options.append(c_id)
             
-            cards_html += f"""
-                <div class="course-sketch-card">
-                    <div>
-                        <div class="course-uni">🏛️ {row['University']}</div>
-                        <div class="course-title">{row['Course']}</div>
-                    </div>
-                    <div>
-                        <div class="course-meta">Cut-off: ≤ {row['Cutoff']} • {row['Category']}</div>
-                        <div class="course-status">{badge}</div>
-                    </div>
-                </div>
-            """
+            cards_html += (
+                '<div class="course-sketch-card">'
+                '<div>'
+                f'<div class="course-uni">🏛️ {row["University"]}</div>'
+                f'<div class="course-title">{row["Course"]}</div>'
+                '</div>'
+                '<div>'
+                f'<div class="course-meta">Cut-off: ≤ {row["Cutoff"]} • {row["Category"]}</div>'
+                f'<div class="course-status">{badge}</div>'
+                '</div>'
+                '</div>'
+            )
         cards_html += '</div>'
         st.markdown(cards_html, unsafe_allow_html=True)
         
-        # Clean Selector to Save Any Displayed Card to Wishlist
         selected_to_save = st.multiselect(
             "⭐ Select courses from the cards above to save to your Wishlist:",
             options=course_options,
             default=[c for c in st.session_state.wishlist if c in course_options]
         )
         
-        # Sync selections with session state wishlist
         for item in selected_to_save:
             if item not in st.session_state.wishlist:
                 st.session_state.wishlist.append(item)
                 st.rerun()
 
-        # Drawer for remaining courses if any exceed top 12
         if len(qualified_df) > top_n:
             with st.expander(f"📂 View remaining {len(qualified_df) - top_n} qualified courses..."):
                 for idx, row in qualified_df.iloc[top_n:].iterrows():
@@ -410,7 +386,6 @@ with st.container():
     else:
         st.warning("No courses match your criteria or core subject prerequisites.")
     st.markdown('</div>', unsafe_allow_html=True)
-
 
 # --- SECTION 4: SAVED WISHLIST & TOP 3 CHOICE SHARE ---
 st.markdown("### 4️⃣ Your Saved Wishlist & Top 3 Choices")
@@ -461,7 +436,6 @@ with st.container():
         st.info("Unlock qualified courses above to generate your Top 3 choices.")
     st.markdown('</div>', unsafe_allow_html=True)
 
-
 # --- SECTION 5: CAMPUS HOSTEL & ACCOMMODATION GUIDE ---
 st.markdown("### 5️⃣ Campus Hostel & Accommodation Guide")
 st.caption("Explore popular halls and trusted off-campus student hostels across Ghana's major institutions:")
@@ -495,15 +469,15 @@ with st.container():
     }
     
     for h in hostels_data[hostel_uni]:
-        st.markdown(f"""
-            <div class="info-box">
-                <h4 style="margin:0; color:#1b5e20;">🏠 {h['name']}</h4>
-                <p style="margin:4px 0; font-size:0.85rem;"><b>Category:</b> {h['type']}</p>
-                <p style="margin:0; font-size:0.85rem; color:#2e7d32;"><b>Est. Annual Cost:</b> {h['price']}</p>
-            </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="info-box">'
+            f'<h4 style="margin:0; color:#1b5e20;">🏠 {h["name"]}</h4>'
+            f'<p style="margin:4px 0; font-size:0.85rem;"><b>Category:</b> {h["type"]}</p>'
+            f'<p style="margin:0; font-size:0.85rem; color:#2e7d32;"><b>Est. Annual Cost:</b> {h["price"]}</p>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
     st.markdown('</div>', unsafe_allow_html=True)
-
 
 # --- SECTION 6: SCHOLARSHIPS & FINANCIAL AID FINDER ---
 st.markdown("### 6️⃣ 2027 Scholarships & Financial Aid Finder")
@@ -539,6 +513,16 @@ with st.container():
     ]
     
     for s in scholarships:
-        st.markdown(f"""
-            <div class="info-box">
-                <h4 style="margin
+        st.markdown(
+            f'<div class="info-box">'
+            f'<h4 style="margin:0; color:#1b5e20;">{s["title"]}</h4>'
+            f'<p style="margin:4px 0; font-size:0.85rem;"><b>Coverage:</b> {s["coverage"]}</p>'
+            f'<p style="margin:4px 0; font-size:0.85rem;"><b>Who Qualifies:</b> {s["eligibility"]}</p>'
+            f'<p style="margin:0; font-size:0.8rem; color:#555;"><b>Official Portal:</b> {s["portal"]}</p>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    st.markdown('</div>', unsafe_allow_html=True)
+
+st.markdown("---")
+st.markdown("<p style='text-align: center; color: gray; font-size: 0.8rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
