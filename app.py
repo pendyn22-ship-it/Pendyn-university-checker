@@ -4,6 +4,10 @@ import pandas as pd
 # Page Configuration
 st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="🎓", layout="centered")
 
+# Initialize Session State for Saved Wishlist
+if "wishlist" not in st.session_state:
+    st.session_state.wishlist = []
+
 # Custom CSS for Modern Card UI & Green Branding
 st.markdown("""
     <style>
@@ -52,6 +56,14 @@ st.markdown("""
         margin-bottom: 1.2rem;
         font-size: 0.85rem;
         color: #5d4037;
+    }
+    .info-box {
+        background-color: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 0.8rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
     }
     .metric-container {
         display: flex;
@@ -122,7 +134,7 @@ st.markdown("""
 st.markdown("""
     <div class="header-banner">
         <h1>🎓 Pendyn's University Checker 2027</h1>
-        <p>Calculate aggregates, check prerequisites, analyze admission chances, and share your choices via WhatsApp.</p>
+        <p>Calculate aggregates, check prerequisites, compare hostels & scholarships, and share your choices via WhatsApp.</p>
     </div>
 """, unsafe_allow_html=True)
 
@@ -264,14 +276,25 @@ st.markdown(f"""
             <p>✅ Qualified Courses</p>
             <h3>{len(qualified_df)}</h3>
         </div>
+        <div class="metric-box">
+            <p>⭐ Saved Wishlist</p>
+            <h3>{len(st.session_state.wishlist)}</h3>
+        </div>
     </div>
 """, unsafe_allow_html=True)
 
-# Inner Tabs
-tab1, tab2 = st.tabs(["✅ Qualified Cards (" + str(len(qualified_df)) + ")", "🏆 Top 3 Choices & Share"])
+# Expanded Tabs with Wishlist, Hostels & Scholarships
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    f"✅ Qualified ({len(qualified_df)})",
+    f"⭐ Wishlist ({len(st.session_state.wishlist)})",
+    "🏆 Top 3 & Share",
+    "🛏️ Hostels Guide",
+    "💰 Scholarships"
+])
 
+# --- TAB 1: QUALIFIED CARDS WITH SAVE BUTTON ---
 with tab1:
-    st.markdown("Tap any course below to check admission chances:")
+    st.markdown("Tap any course below to check admission chances or save it to your wishlist:")
     
     if not qualified_df.empty:
         for idx, row in qualified_df.iterrows():
@@ -283,11 +306,19 @@ with tab1:
             else:
                 chance_badge = "🔴 **Reach Zone**"
 
-            with st.expander(f"🏛️ {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"):
+            course_id = f"{row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"
+            
+            with st.expander(f"🏛️ {course_id}"):
                 st.write(f"**Field of Study:** {row['Category']}")
                 st.write(f"**Your Aggregate:** {user_aggregate} (Eligible requirement: ≤ {row['Cutoff']})")
                 st.markdown(f"**Admission Outlook:** {chance_badge}")
-                st.success("Core prerequisites verified successfully!")
+                
+                if course_id in st.session_state.wishlist:
+                    st.info("⭐ Saved in your Wishlist")
+                else:
+                    if st.button("➕ Save to Wishlist", key=f"save_{idx}"):
+                        st.session_state.wishlist.append(course_id)
+                        st.rerun()
         
         st.markdown("---")
         csv_export = qualified_df[["University", "Course", "Category", "Cutoff"]].to_csv(index=False).encode("utf-8")
@@ -300,9 +331,40 @@ with tab1:
     else:
         st.warning("No courses match your criteria or core subject prerequisites.")
 
+# --- TAB 2: CUSTOM SAVED FAVORITES WISHLIST ---
 with tab2:
+    st.markdown("### ⭐ Your Saved Courses Wishlist")
+    st.caption("Compare your top bookmarked programmes before locking in your application choices:")
+    
+    if st.session_state.wishlist:
+        for i, item in enumerate(st.session_state.wishlist):
+            col_item, col_del = st.columns([4, 1])
+            with col_item:
+                st.markdown(f"**{i+1}.** {item}")
+            with col_del:
+                if st.button("🗑️", key=f"del_{i}"):
+                    st.session_state.wishlist.pop(i)
+                    st.rerun()
+        
+        st.markdown("---")
+        # Share Wishlist directly via WhatsApp
+        wishlist_text = "%0A".join([f"{i+1}. {item}" for i, item in enumerate(st.session_state.wishlist)])
+        whatsapp_wish_url = f"https://api.whatsapp.com/send?text=Hi!%20Here%20is%20my%20Saved%20University%20Wishlist%20for%20WASSCE%20Aggregate%20{user_aggregate}:%0A{wishlist_text}"
+        
+        st.markdown(f"""
+            <a href="{whatsapp_wish_url}" target="_blank">
+                <button style="background-color:#25D366; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:0.95rem;">
+                    💬 Share Wishlist via WhatsApp
+                </button>
+            </a>
+        """, unsafe_allow_html=True)
+    else:
+        st.info("Your wishlist is empty. Tap any course in the 'Qualified' tab and click '➕ Save to Wishlist'!")
+
+# --- TAB 3: TOP 3 SELECTION & SHARE ---
+with tab3:
     st.markdown("### 🏆 Your Top 3 Selection & WhatsApp Share")
-    st.markdown("Select and lock in your top choices to share with parents or advisors:")
+    st.markdown("Auto-ranked top 3 matches based on your aggregate:")
     
     if not qualified_df.empty:
         top_choices = qualified_df.head(3)
@@ -321,6 +383,88 @@ with tab2:
         """, unsafe_allow_html=True)
     else:
         st.info("Unlock qualified courses above to generate your Top 3 choices.")
+
+# --- TAB 4: CAMPUS HOSTEL & ACCOMMODATION GUIDE ---
+with tab4:
+    st.markdown("### 🛏️ Campus Hostel & Accommodation Guide")
+    st.caption("Explore popular halls and trusted off-campus student hostels across Ghana's major institutions:")
+    
+    hostel_uni = st.selectbox("Select Institution for Hostel Info:", [
+        "University of Ghana (Legon)",
+        "KNUST (Kumasi)",
+        "University of Cape Coast (UCC)",
+        "Ashesi University"
+    ])
+    
+    hostels_data = {
+        "University of Ghana (Legon)": [
+            {"name": "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", "type": "On-Campus Traditional", "price": "GHS 1,500 – 3,000 / year"},
+            {"name": "UGEL Hostels (Pentagon, Evandy, Bani, TF)", "type": "On-Campus Private", "price": "GHS 4,500 – 8,500 / year"}
+        ],
+        "KNUST (Kumasi)": [
+            {"name": "Traditional Halls (Katanga, Conti, Republic, Independence, Queens, Africa)", "type": "On-Campus Traditional", "price": "GHS 1,600 – 3,200 / year"},
+            {"name": "Ayeduase & Kotei Private Hostels (Frontline, Canam, Evandy)", "type": "Off-Campus Popular", "price": "GHS 4,000 – 8,000 / year"}
+        ],
+        "University of Cape Coast (UCC)": [
+            {"name": "Traditional Halls (Casford, Atlantic, Oguaa, Adehye, Valco)", "type": "On-Campus Traditional", "price": "GHS 1,400 – 2,800 / year"},
+            {"name": "Amamoma & Science Private Hostels", "type": "Off-Campus Popular", "price": "GHS 3,500 – 6,500 / year"}
+        ],
+        "Ashesi University": [
+            {"name": "On-Campus Residential Housing (Dufie, Sisulu, Wangari Maathai)", "type": "On-Campus Residential", "price": "Included / Billed per semester"},
+            {"name": "Berekuso Off-Campus Hostels (Tanko, Hosanna)", "type": "Off-Campus Walking Distance", "price": "GHS 4,500 – 7,500 / year"}
+        ]
+    }
+    
+    for h in hostels_data[hostel_uni]:
+        st.markdown(f"""
+            <div class="info-box">
+                <h4 style="margin:0; color:#1b5e20;">🏠 {h['name']}</h4>
+                <p style="margin:4px 0; font-size:0.85rem;"><b>Category:</b> {h['type']}</p>
+                <p style="margin:0; font-size:0.85rem; color:#2e7d32;"><b>Est. Annual Cost:</b> {h['price']}</p>
+            </div>
+        """, unsafe_allow_html=True)
+
+# --- TAB 5: SCHOLARSHIP & FINANCIAL AID FINDER ---
+with tab5:
+    st.markdown("### 💰 2027 Scholarships & Financial Aid Finder")
+    st.caption("Key funding opportunities available to incoming Ghanaian tertiary students:")
+    
+    scholarships = [
+        {
+            "title": "🇬🇭 GETFund Local Undergraduate Scholarship",
+            "coverage": "Tuition & Academic Facility User Fees",
+            "eligibility": "Ghanaian citizens admitted into accredited local tertiary institutions with strong academic records or financial need.",
+            "portal": "scholarships.getfund.gov.gh"
+        },
+        {
+            "title": "🌍 Mastercard Foundation Scholars Program (KNUST, UG & Ashesi)",
+            "coverage": "Full Tuition, Accommodation, Books & Monthly Stipend",
+            "eligibility": "Academically talented young Africans facing economic barriers with demonstrated leadership potential.",
+            "portal": "Partner university financial aid portals"
+        },
+        {
+            "title": "🛢️ GNPC Foundation Local Scholarship",
+            "coverage": "Tuition, Living Allowance & Dissertation Support",
+            "eligibility": "Ghanaian students pursuing STEM, Agriculture, or Vocational/Technical degrees at public universities.",
+            "portal": "gnpcfoundation.org"
+        },
+        {
+            "title": "🎓 MTN Ghana Foundation Bright Scholarship",
+            "coverage": "Tuition, Accommodation & Stipend for Books",
+            "eligibility": "Brilliant but needy Ghanaian students admitted to public tertiary institutions (priority for ICT & Engineering).",
+            "portal": "mtn.com.gh/foundation"
+        }
+    ]
+    
+    for s in scholarships:
+        st.markdown(f"""
+            <div class="info-box">
+                <h4 style="margin:0; color:#1b5e20;">{s['title']}</h4>
+                <p style="margin:4px 0; font-size:0.85rem;"><b>Coverage:</b> {s['coverage']}</p>
+                <p style="margin:4px 0; font-size:0.85rem;"><b>Who Qualifies:</b> {s['eligibility']}</p>
+                <p style="margin:0; font-size:0.8rem; color:#555;"><b>Official Portal:</b> {s['portal']}</p>
+            </div>
+        """, unsafe_allow_html=True)
 
 st.markdown("---")
 st.markdown("<p style='text-align: center; color: gray; font-size: 0.8rem;'>Built by Pendyn • Always verify final cut-offs against official 2027 university admission brochures.</p>", unsafe_allow_html=True)
