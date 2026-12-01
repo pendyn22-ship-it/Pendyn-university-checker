@@ -8,7 +8,7 @@ st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="�
 if "wishlist" not in st.session_state:
     st.session_state.wishlist = []
 
-# Custom CSS for Modern Card UI & 2x2 Grid Layout
+# Custom CSS for Modern Card UI & True Mobile 2x2 Grids
 st.markdown("""
     <style>
     .main {
@@ -113,7 +113,7 @@ st.markdown("""
     .stDownloadButton > button:hover {
         background-color: #1b5e20 !important;
     }
-    /* 2x2 Grid Card Styling matching your sketch */
+    /* Forced 2x2 Campus Grid */
     .campus-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -138,15 +138,46 @@ st.markdown("""
         border-radius: 6px;
         margin-bottom: 4px;
     }
+    /* Forced 2x2 Mobile Grid for Qualified Courses */
+    .course-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 1rem;
+    }
     .course-sketch-card {
         background: #ffffff;
         border: 1.5px solid #c8e6c9;
-        border-top: 5px solid #2e7d32;
-        padding: 14px;
+        border-top: 4px solid #2e7d32;
+        padding: 10px;
         border-radius: 10px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        margin-bottom: 10px;
-        min-height: 130px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .course-uni {
+        color: #1b5e20;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    .course-title {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 6px;
+        line-height: 1.25;
+    }
+    .course-meta {
+        font-size: 0.68rem;
+        color: #666;
+        margin-bottom: 4px;
+    }
+    .course-status {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #2e7d32;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -177,7 +208,7 @@ except FileNotFoundError:
     st.error("Error: 'cutoffs.csv' file not found. Please make sure it is uploaded in your repository.")
     st.stop()
 
-# --- TOP CAMPUS GALLERY (Scrollable / Grid view of nice unis) ---
+# --- TOP CAMPUS GALLERY (2x2 Grid) ---
 st.markdown("### 🏛️ Explore Campus Photos & Vibes")
 st.caption("Scroll through snapshots of Ghana's premier institutions:")
 
@@ -304,9 +335,9 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
-# --- SECTION 3: QUALIFIED UNIVERSITY CARDS ARRANGED IN 2x2 SKETCH GRID ---
+# --- SECTION 3: QUALIFIED UNIVERSITY CARDS (TRUE 2x2 MOBILE GRID) ---
 st.markdown(f"### 3️⃣ Qualified University Cards ({len(qualified_df)})")
-st.caption("Your matched courses arranged neatly in a 2x2 card grid layout:")
+st.caption("Your matched courses arranged side-by-side in a 2x2 card grid:")
 
 with st.container():
     st.markdown('<div class="section-card">', unsafe_allow_html=True)
@@ -314,54 +345,43 @@ with st.container():
         top_n = 12
         display_df = qualified_df.head(top_n).reset_index(drop=True)
         
-        # True 2x2 Grid pairing rows
-        for i in range(0, len(display_df), 2):
-            col1, col2 = st.columns(2)
+        # Build HTML for True 2x2 Mobile CSS Grid
+        cards_html = '<div class="course-grid">'
+        course_options = []
+        
+        for i, row in display_df.iterrows():
+            diff = row['Cutoff'] - user_aggregate
+            badge = "🟢 Safe" if diff >= 3 else ("🟡 Competitive" if diff >= 0 else "🔴 Reach")
+            c_id = f"{row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"
+            course_options.append(c_id)
             
-            with col1:
-                row1 = display_df.iloc[i]
-                diff1 = row1['Cutoff'] - user_aggregate
-                badge1 = "🟢 Safe" if diff1 >= 3 else ("🟡 Competitive" if diff1 >= 0 else "🔴 Reach")
-                c_id1 = f"{row1['University']} — {row1['Course']} (Cut-off: {row1['Cutoff']})"
-                
-                st.markdown(f"""
-                    <div class="course-sketch-card">
-                        <b style="color:#1b5e20; font-size:0.85rem;">🏛️ {row1['University']}</b><br>
-                        <span style="font-size:0.8rem; font-weight:600; color:#333;">{row1['Course']}</span><br>
-                        <span style="font-size:0.75rem; color:#666;">Field: {row1['Category']}</span><br>
-                        <span style="font-size:0.75rem; font-weight:bold; color:#2e7d32;">Status: {badge1}</span>
+            cards_html += f"""
+                <div class="course-sketch-card">
+                    <div>
+                        <div class="course-uni">🏛️ {row['University']}</div>
+                        <div class="course-title">{row['Course']}</div>
                     </div>
-                """, unsafe_allow_html=True)
-                
-                if c_id1 in st.session_state.wishlist:
-                    st.text("⭐ Saved in Wishlist")
-                else:
-                    if st.button("➕ Save Card", key=f"save_sketch_{i}"):
-                        st.session_state.wishlist.append(c_id1)
-                        st.rerun()
-
-            if i + 1 < len(display_df):
-                with col2:
-                    row2 = display_df.iloc[i+1]
-                    diff2 = row2['Cutoff'] - user_aggregate
-                    badge2 = "🟢 Safe" if diff2 >= 3 else ("🟡 Competitive" if diff2 >= 0 else "🔴 Reach")
-                    c_id2 = f"{row2['University']} — {row2['Course']} (Cut-off: {row2['Cutoff']})"
-                    
-                    st.markdown(f"""
-                        <div class="course-sketch-card">
-                            <b style="color:#1b5e20; font-size:0.85rem;">🏛️ {row2['University']}</b><br>
-                            <span style="font-size:0.8rem; font-weight:600; color:#333;">{row2['Course']}</span><br>
-                            <span style="font-size:0.75rem; color:#666;">Field: {row2['Category']}</span><br>
-                            <span style="font-size:0.75rem; font-weight:bold; color:#2e7d32;">Status: {badge2}</span>
-                        </div>
-                    """, unsafe_allow_html=True)
-                    
-                    if c_id2 in st.session_state.wishlist:
-                        st.text("⭐ Saved in Wishlist")
-                    else:
-                        if st.button("➕ Save Card", key=f"save_sketch_{i+1}"):
-                            st.session_state.wishlist.append(c_id2)
-                            st.rerun()
+                    <div>
+                        <div class="course-meta">Cut-off: ≤ {row['Cutoff']} • {row['Category']}</div>
+                        <div class="course-status">{badge}</div>
+                    </div>
+                </div>
+            """
+        cards_html += '</div>'
+        st.markdown(cards_html, unsafe_allow_html=True)
+        
+        # Clean Selector to Save Any Displayed Card to Wishlist
+        selected_to_save = st.multiselect(
+            "⭐ Select courses from the cards above to save to your Wishlist:",
+            options=course_options,
+            default=[c for c in st.session_state.wishlist if c in course_options]
+        )
+        
+        # Sync selections with session state wishlist
+        for item in selected_to_save:
+            if item not in st.session_state.wishlist:
+                st.session_state.wishlist.append(item)
+                st.rerun()
 
         # Drawer for remaining courses if any exceed top 12
         if len(qualified_df) > top_n:
@@ -418,7 +438,7 @@ with st.container():
             unsafe_allow_html=True
         )
     else:
-        st.info("Your wishlist is empty. Tap '➕ Save Card' on any university card above.")
+        st.info("Your wishlist is empty. Use the selector below the cards above to bookmark courses.")
 
     st.markdown("---")
     st.markdown("#### 🏆 Auto-Ranked Top 3 Choices")
@@ -501,7 +521,7 @@ with st.container():
             "title": "🌍 Mastercard Foundation Scholars Program (KNUST, UG & Ashesi)",
             "coverage": "Full Tuition, Accommodation, Books & Monthly Stipend",
             "eligibility": "Academically talented young Africans facing economic barriers with demonstrated leadership potential.",
-            "portal": "partner university financial aid portals"
+            "portal": "Partner university financial aid portals"
         },
         {
             "title": "🛢️ GNPC Foundation Local Scholarship",
