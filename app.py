@@ -8,7 +8,7 @@ st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="�
 if "wishlist" not in st.session_state:
     st.session_state.wishlist = []
 
-# Custom CSS for Modern Card UI & Green Branding
+# Custom CSS for Modern Card UI & 2x2 Grid Layout
 st.markdown("""
     <style>
     .main {
@@ -109,7 +109,7 @@ st.markdown("""
     .stDownloadButton > button:hover {
         background-color: #1b5e20 !important;
     }
-    /* True 2x2 Mobile-Friendly Campus Grid */
+    /* 2x2 Campus & Course Grid Styling */
     .campus-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -133,6 +133,15 @@ st.markdown("""
         object-fit: cover;
         border-radius: 6px;
         margin-bottom: 4px;
+    }
+    .course-grid-card {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-top: 4px solid #2e7d32;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        height: 100%;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -290,40 +299,86 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
-# --- SECTION 3: QUALIFIED COURSES ---
+# --- SECTION 3: QUALIFIED COURSES (ARRANGED IN A 2X2 GRID) ---
 st.markdown(f"### 3️⃣ Qualified Courses ({len(qualified_df)})")
-st.caption("Tap any course below to check admission chances or save it to your wishlist:")
+st.caption("Showing top matches in a clean 2x2 card grid layout:")
 
 with st.container():
     st.markdown('<div class="section-card">', unsafe_allow_html=True)
     if not qualified_df.empty:
-        for idx, row in qualified_df.iterrows():
-            diff = row['Cutoff'] - user_aggregate
-            if diff >= 3:
-                chance_badge = "🟢 **Safe Zone** (Your aggregate is well below the cut-off)"
-            elif diff >= 0:
-                chance_badge = "🟡 **Competitive Zone** (You match the target cut-off)"
-            else:
-                chance_badge = "🔴 **Reach Zone**"
-
-            course_id = f"{row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"
+        top_n = 12  # Display top 12 in 2x2 card format
+        display_df = qualified_df.head(top_n).reset_index(drop=True)
+        
+        # Loop through rows in pairs to build true 2-column rows (2x2 grid)
+        for i in range(0, len(display_df), 2):
+            col1, col2 = st.columns(2)
             
-            with st.expander(f"🏛️ {course_id}"):
-                st.write(f"**Field of Study:** {row['Category']}")
-                st.write(f"**Your Aggregate:** {user_aggregate} (Eligible requirement: ≤ {row['Cutoff']})")
-                st.markdown(f"**Admission Outlook:** {chance_badge}")
+            with col1:
+                row1 = display_df.iloc[i]
+                diff1 = row1['Cutoff'] - user_aggregate
+                badge1 = "🟢 Safe" if diff1 >= 3 else ("🟡 Competitive" if diff1 >= 0 else "🔴 Reach")
+                c_id1 = f"{row1['University']} — {row1['Course']} (Cut-off: {row1['Cutoff']})"
                 
-                if course_id in st.session_state.wishlist:
-                    st.info("⭐ Saved in your Wishlist")
+                st.markdown(f"""
+                    <div class="course-grid-card">
+                        <b style="color:#1b5e20; font-size:0.85rem;">🏛️ {row1['University']}</b><br>
+                        <span style="font-size:0.8rem; font-weight:600;">{row1['Course']}</span><br>
+                        <span style="font-size:0.75rem; color:#666;">Field: {row1['Category']}</span><br>
+                        <span style="font-size:0.75rem;">Status: {badge1}</span>
+                    </div>
+                """, unsafe_allow_html=True)
+                
+                if c_id1 in st.session_state.wishlist:
+                    st.text("⭐ Saved in Wishlist")
                 else:
-                    if st.button("➕ Save to Wishlist", key=f"save_{idx}"):
-                        st.session_state.wishlist.append(course_id)
+                    if st.button("➕ Save", key=f"save_grid_{i}"):
+                        st.session_state.wishlist.append(c_id1)
                         st.rerun()
+                st.write("") # spacing
+
+            if i + 1 < len(display_df):
+                with col2:
+                    row2 = display_df.iloc[i+1]
+                    diff2 = row2['Cutoff'] - user_aggregate
+                    badge2 = "🟢 Safe" if diff2 >= 3 else ("🟡 Competitive" if diff2 >= 0 else "🔴 Reach")
+                    c_id2 = f"{row2['University']} — {row2['Course']} (Cut-off: {row2['Cutoff']})"
+                    
+                    st.markdown(f"""
+                        <div class="course-grid-card">
+                            <b style="color:#1b5e20; font-size:0.85rem;">🏛️ {row2['University']}</b><br>
+                            <span style="font-size:0.8rem; font-weight:600;">{row2['Course']}</span><br>
+                            <span style="font-size:0.75rem; color:#666;">Field: {row2['Category']}</span><br>
+                            <span style="font-size:0.75rem;">Status: {badge2}</span>
+                        </div>
+                    """, unsafe_allow_html=True)
+                    
+                    if c_id2 in st.session_state.wishlist:
+                        st.text("⭐ Saved in Wishlist")
+                    else:
+                        if st.button("➕ Save", key=f"save_grid_{i+1}"):
+                            st.session_state.wishlist.append(c_id2)
+                            st.rerun()
+                    st.write("") # spacing
+
+        # Drawer for remaining courses if any exceed top 12
+        if len(qualified_df) > top_n:
+            with st.expander(f"📂 View remaining {len(qualified_df) - top_n} qualified courses..."):
+                for idx, row in qualified_df.iloc[top_n:].iterrows():
+                    diff = row['Cutoff'] - user_aggregate
+                    cb = "🟢 Safe" if diff >= 3 else ("🟡 Competitive" if diff >= 0 else "🔴 Reach")
+                    c_id = f"{row['University']} — {row['Course']} ({cb}, Cut-off: {row['Cutoff']})"
+                    st.markdown(f"- {c_id}")
+                    if c_id not in st.session_state.wishlist:
+                        if st.button("➕ Save", key=f"save_rem_{idx}"):
+                            st.session_state.wishlist.append(c_id)
+                            st.rerun()
+                    else:
+                        st.text("⭐ Saved")
         
         st.markdown("---")
         csv_export = qualified_df[["University", "Course", "Category", "Cutoff"]].to_csv(index=False).encode("utf-8")
         st.download_button(
-            label="📥 Download Qualified Courses (CSV)",
+            label="📥 Download All Qualified Courses (CSV)",
             data=csv_export,
             file_name=f"Pendyn_Qualified_Courses_Agg_{user_aggregate}.csv",
             mime="text/csv"
@@ -360,7 +415,7 @@ with st.container():
             unsafe_allow_html=True
         )
     else:
-        st.info("Your wishlist is empty. Tap any course in Section 3 and click '➕ Save to Wishlist'.")
+        st.info("Your wishlist is empty. Tap '➕ Save' on any course card above.")
 
     st.markdown("---")
     st.markdown("#### 🏆 Auto-Ranked Top 3 Choices")
