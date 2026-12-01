@@ -36,14 +36,6 @@ st.markdown("""
         margin: 0;
         font-size: 0.9rem;
     }
-    .filter-card {
-        background-color: #ffffff;
-        padding: 1.2rem;
-        border-radius: 12px;
-        border: 1px solid #e0e0e0;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-        margin-bottom: 1.2rem;
-    }
     .ai-advisor-card {
         background-color: #f1f8f5;
         border-left: 5px solid #2e7d32;
@@ -184,7 +176,7 @@ st.markdown("""
 # Top Hero Welcome Banner with Graduate Background Image
 st.markdown(
     '<div class="hero-banner">'
-    '<h1>👋 WELCOME TO PENDYN\'S 2027 UNIVERSITY CHECKER</h1>'
+    '<h1>👋 WELCOME TO PENDYN\'S 2027 CHECKER</h1>'
     '<p>Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your admission.</p>'
     '</div>',
     unsafe_allow_html=True
@@ -229,7 +221,7 @@ st.markdown("---")
 st.markdown("### 1️⃣ Enter Aggregate, Core Grades & Filter")
 
 with st.container():
-    st.markdown('<div class="filter-card">', unsafe_allow_html=True)
+    st.markdown('<div class="section-card">', unsafe_allow_html=True)
     
     user_aggregate = st.number_input("Your Best 6 WASSCE Aggregate (6 to 36)", min_value=6, max_value=36, value=6, step=1)
     
