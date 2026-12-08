@@ -22,7 +22,10 @@ st.markdown("""
     .profile-banner {
         width: 100%;
         height: 140px;
-        object-fit: cover;
+        background: linear-gradient(135deg, rgba(27, 94, 32, 0.75) 0%, rgba(46, 125, 50, 0.75) 100%),
+                    url('https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg');
+        background-size: cover;
+        background-position: center;
         border-radius: 12px;
         box-shadow: 0 3px 8px rgba(0,0,0,0.1);
     }
@@ -202,9 +205,9 @@ st.markdown("""
 # --- TIKTOK / SOCIAL STYLE PROFILE HEADER AT THE VERY TOP ---
 st.markdown("""
     <div class="profile-header-container">
-        <img class="profile-banner" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop" alt="Campus Banner">
+        <div class="profile-banner"></div>
         <div class="profile-avatar-wrapper">
-            <img class="profile-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop" alt="Avatar">
+            <img class="profile-avatar" src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="Avatar">
         </div>
         <div class="profile-info">
             <h2 class="profile-title">🎓 Pendyn's University Checker</h2>
