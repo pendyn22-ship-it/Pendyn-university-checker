@@ -8,33 +8,59 @@ st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="�
 if "wishlist" not in st.session_state:
     st.session_state.wishlist = []
 
-# Custom CSS for Modern Card UI & True Mobile 2x2 Grids
+# Custom CSS for Profile Header Style & True Mobile 2x2 Grids
 st.markdown("""
     <style>
     .main {
         background-color: #f8f9fa;
     }
-    .hero-banner {
-        background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(46, 125, 50, 0.85)), 
-                    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop');
-        background-size: cover;
-        background-position: center;
-        color: white;
-        padding: 2rem 1.5rem;
-        border-radius: 14px;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    /* TikTok / Instagram Style Profile Header */
+    .profile-header-container {
+        position: relative;
+        margin-bottom: 2.5rem;
+    }
+    .profile-banner {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .profile-avatar-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: -45px;
+    }
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 4px solid white;
+        object-fit: cover;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        background-color: white;
+    }
+    .profile-info {
         text-align: center;
+        margin-top: 8px;
     }
-    .hero-banner h1 {
-        color: white !important;
-        margin-bottom: 0.4rem;
-        font-size: 1.8rem;
-    }
-    .hero-banner p {
-        color: #e8f5e9;
+    .profile-title {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #1b5e20;
         margin: 0;
-        font-size: 0.9rem;
+    }
+    .profile-handle {
+        font-size: 0.82rem;
+        color: #666;
+        margin-bottom: 6px;
+    }
+    .profile-bio {
+        font-size: 0.82rem;
+        color: #444;
+        max-width: 400px;
+        margin: 0 auto;
+        line-height: 1.3;
     }
     .ai-advisor-card {
         background-color: #f1f8f5;
@@ -173,14 +199,20 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# Top Hero Welcome Banner with Graduate Background Image
-st.markdown(
-    '<div class="hero-banner">'
-    '<h1>👋 WELCOME TO PENDYN\'S 2027 UNIVERSITY CHECKER</h1>'
-    '<p>Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your admission.</p>'
-    '</div>',
-    unsafe_allow_html=True
-)
+# --- TIKTOK / SOCIAL STYLE PROFILE HEADER AT THE VERY TOP ---
+st.markdown("""
+    <div class="profile-header-container">
+        <img class="profile-banner" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop" alt="Campus Banner">
+        <div class="profile-avatar-wrapper">
+            <img class="profile-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop" alt="Avatar">
+        </div>
+        <div class="profile-info">
+            <h2 class="profile-title">🎓 Pendyn's University Checker</h2>
+            <div class="profile-handle">@pendyn.2027 • Official Admissions Hub</div>
+            <p class="profile-bio">Your ultimate companion for calculating WASSCE aggregates, exploring top university campuses, and securing your 2027 admission! 🇬🇭✨</p>
+        </div>
+    </div>
+""", unsafe_allow_html=True)
 
 # 2027 Admission Countdown / Notification Banner
 st.markdown(
