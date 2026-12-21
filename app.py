@@ -4,10 +4,7 @@ import pandas as pd
 # Page Configuration
 st.set_page_config(page_title="Pendyn's University Checker 2027", page_icon="🎓", layout="centered")
 
-# Initialize Session State for Saved Wishlist
-if "wishlist" not in st.session_state:
-    st.session_state.wishlist = []
-
+GRADE_CHOICES = ["A1", "B2", "B3", "C4", "C5", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"]
 GRADE_POINTS = {
     "A1": 1,
     "B2": 2,
@@ -19,6 +16,59 @@ GRADE_POINTS = {
     "E8 (Fail)": 8,
     "F9 (Fail)": 9,
 }
+
+# Initialize Session State
+if "wishlist" not in st.session_state:
+    st.session_state.wishlist = []
+if "user_aggregate_input" not in st.session_state:
+    st.session_state.user_aggregate_input = 6
+if "search_query_input" not in st.session_state:
+    st.session_state.search_query_input = ""
+if "selected_uni_input" not in st.session_state:
+    st.session_state.selected_uni_input = "All Universities"
+if "selected_cat_input" not in st.session_state:
+    st.session_state.selected_cat_input = "All Fields"
+if "use_subject_calc" not in st.session_state:
+    st.session_state.use_subject_calc = False
+if "check_cores" not in st.session_state:
+    st.session_state.check_cores = False
+
+
+def apply_sample_preset():
+    st.session_state.use_subject_calc = True
+    st.session_state.check_cores = True
+    st.session_state.calc_eng = "B2"
+    st.session_state.calc_math = "B3"
+    st.session_state.calc_sci = "B3"
+    st.session_state.el1 = "B2"
+    st.session_state.el2 = "B3"
+    st.session_state.el3 = "C4"
+    st.session_state.chk_eng = "B2"
+    st.session_state.chk_math = "B3"
+    st.session_state.chk_sci = "B3"
+    st.session_state.user_aggregate_input = 14
+    st.session_state.search_query_input = ""
+    st.session_state.selected_uni_input = "All Universities"
+    st.session_state.selected_cat_input = "All Fields"
+
+
+def reset_all_inputs():
+    st.session_state.use_subject_calc = False
+    st.session_state.check_cores = False
+    st.session_state.calc_eng = "C4"
+    st.session_state.calc_math = "C4"
+    st.session_state.calc_sci = "C4"
+    st.session_state.el1 = "C4"
+    st.session_state.el2 = "C4"
+    st.session_state.el3 = "C4"
+    st.session_state.chk_eng = "C4"
+    st.session_state.chk_math = "C4"
+    st.session_state.chk_sci = "C4"
+    st.session_state.user_aggregate_input = 6
+    st.session_state.search_query_input = ""
+    st.session_state.selected_uni_input = "All Universities"
+    st.session_state.selected_cat_input = "All Fields"
+
 
 # Custom CSS for Profile Header Style & True Mobile 2x2 Grids
 st.markdown("""
@@ -287,35 +337,38 @@ st.markdown("---")
 
 # --- SECTION 1: START WITH AGGREGATE & UNIVERSITY ---
 st.markdown("### 1️⃣ Enter Aggregate & Choose University")
-st.caption("Start with your aggregate (6 to 36) and pick a university or field below:")
-
-grade_choices = ["A1", "B2", "B3", "C4", "C5", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"]
+st.caption("Start with your aggregate (6 to 36) or try a sample preset, then pick a university or field:")
 
 with st.container():
     st.markdown('<div class="section-card">', unsafe_allow_html=True)
 
-    # Step 1 Spotlight: Aggregate Input
+    btn_col1, btn_col2 = st.columns(2)
+    with btn_col1:
+        st.button("🧪 Try Sample (Agg 14)", on_click=apply_sample_preset, use_container_width=True)
+    with btn_col2:
+        st.button("🔄 Reset Inputs", on_click=reset_all_inputs, use_container_width=True)
+
     st.markdown('<div class="spotlight-box"><span class="step-badge">STEP 1 • YOUR AGGREGATE</span></div>', unsafe_allow_html=True)
-    use_subject_calc = st.checkbox("Calculate aggregate from 3 electives + 3 cores instead")
+    use_subject_calc = st.checkbox("Calculate aggregate from 3 electives + 3 cores instead", key="use_subject_calc")
 
     if use_subject_calc:
         st.markdown("**Core Subjects:**")
         c1, c2, c3 = st.columns(3)
         with c1:
-            eng_grade = st.selectbox("English", grade_choices, index=3, key="calc_eng")
+            eng_grade = st.selectbox("English", GRADE_CHOICES, key="calc_eng")
         with c2:
-            math_grade = st.selectbox("Core Math", grade_choices, index=3, key="calc_math")
+            math_grade = st.selectbox("Core Math", GRADE_CHOICES, key="calc_math")
         with c3:
-            sci_grade = st.selectbox("Science / Social", grade_choices, index=3, key="calc_sci")
+            sci_grade = st.selectbox("Science / Social", GRADE_CHOICES, key="calc_sci")
 
         st.markdown("**3 Best Electives:**")
         e1, e2, e3 = st.columns(3)
         with e1:
-            el1 = st.selectbox("Elective 1", grade_choices, index=3, key="el1")
+            el1 = st.selectbox("Elective 1", GRADE_CHOICES, key="el1")
         with e2:
-            el2 = st.selectbox("Elective 2", grade_choices, index=3, key="el2")
+            el2 = st.selectbox("Elective 2", GRADE_CHOICES, key="el2")
         with e3:
-            el3 = st.selectbox("Elective 3", grade_choices, index=3, key="el3")
+            el3 = st.selectbox("Elective 3", GRADE_CHOICES, key="el3")
 
         core_pts = GRADE_POINTS[eng_grade] + GRADE_POINTS[math_grade] + GRADE_POINTS[sci_grade]
         elective_pts = GRADE_POINTS[el1] + GRADE_POINTS[el2] + GRADE_POINTS[el3]
@@ -329,37 +382,45 @@ with st.container():
             "Your Best 6 WASSCE Aggregate (6 to 36)",
             min_value=6,
             max_value=36,
-            value=6,
-            step=1
+            step=1,
+            key="user_aggregate_input"
         )
 
     st.markdown("---")
 
-    # Step 2 Spotlight: University & Field Filters
     st.markdown('<div class="spotlight-box"><span class="step-badge">STEP 2 • UNIVERSITY & COURSE</span></div>', unsafe_allow_html=True)
+    universities = ["All Universities"] + sorted(df["University"].dropna().unique().tolist())
+    categories = ["All Fields"] + sorted(df["Category"].dropna().unique().tolist())
+
+    if st.session_state.selected_uni_input not in universities:
+        st.session_state.selected_uni_input = "All Universities"
+    if st.session_state.selected_cat_input not in categories:
+        st.session_state.selected_cat_input = "All Fields"
+
     col1, col2 = st.columns(2)
     with col1:
-        universities = ["All Universities"] + sorted(df["University"].dropna().unique().tolist())
-        selected_uni = st.selectbox("Select University", universities)
+        selected_uni = st.selectbox("Select University", universities, key="selected_uni_input")
 
     with col2:
-        categories = ["All Fields"] + sorted(df["Category"].dropna().unique().tolist())
-        selected_cat = st.selectbox("Select Field of Study", categories)
+        selected_cat = st.selectbox("Select Field of Study", categories, key="selected_cat_input")
 
-    search_query = st.text_input("🔍 Search Course Name (Optional)", placeholder="e.g., Computer science, Nursing, Building Technology")
+    search_query = st.text_input(
+        "🔍 Search Course Name (Optional)",
+        placeholder="e.g., Computer science, Nursing, Building Technology",
+        key="search_query_input"
+    )
 
-    # Optional Core Prerequisite Check tucked cleanly in an expander
     with st.expander("Optional: Check Core Subject Pass Grades (C6+ check)"):
         st.caption("Turn on if you want to test whether a D7, E8, or F9 in a core subject blocks degree matches.")
-        check_cores = st.checkbox("Enable Core Subject Prerequisite Check", value=False)
+        check_cores = st.checkbox("Enable Core Subject Prerequisite Check", key="check_cores")
         if check_cores:
             p1, p2, p3 = st.columns(3)
             with p1:
-                eng_grade = st.selectbox("English Language", grade_choices, index=3, key="chk_eng")
+                eng_grade = st.selectbox("English Language", GRADE_CHOICES, key="chk_eng")
             with p2:
-                math_grade = st.selectbox("Core Mathematics", grade_choices, index=3, key="chk_math")
+                math_grade = st.selectbox("Core Mathematics", GRADE_CHOICES, key="chk_math")
             with p3:
-                sci_grade = st.selectbox("Integrated Science / Social", grade_choices, index=3, key="chk_sci")
+                sci_grade = st.selectbox("Integrated Science / Social", GRADE_CHOICES, key="chk_sci")
             has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade])
         else:
             has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade]) if use_subject_calc else False
