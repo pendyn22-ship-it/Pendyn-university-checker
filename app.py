@@ -35,8 +35,8 @@ if "check_cores" not in st.session_state:
 
 
 def apply_sample_preset():
-    st.session_state.use_subject_calc = True
-    st.session_state.check_cores = True
+    st.session_state.use_subject_calc = False
+    st.session_state.check_cores = False
     st.session_state.calc_eng = "B2"
     st.session_state.calc_math = "B3"
     st.session_state.calc_sci = "B3"
@@ -337,7 +337,6 @@ st.markdown("---")
 
 # --- SECTION 1: START WITH AGGREGATE & UNIVERSITY ---
 st.markdown("### 1️⃣ Enter Aggregate & Choose University")
-st.caption("Start with your aggregate (6 to 36) or try a sample preset, then pick a university or field:")
 
 with st.container():
     st.markdown('<div class="section-card">', unsafe_allow_html=True)
@@ -348,11 +347,17 @@ with st.container():
     with btn_col2:
         st.button("🔄 Reset Inputs", on_click=reset_all_inputs, use_container_width=True)
 
-    st.markdown('<div class="spotlight-box"><span class="step-badge">STEP 1 • YOUR AGGREGATE</span></div>', unsafe_allow_html=True)
-    use_subject_calc = st.checkbox("Calculate aggregate from 3 electives + 3 cores instead", key="use_subject_calc")
+    st.markdown('<div class="spotlight-box"><span class="step-badge">STEP 1 • AGGREGATE (6–36)</span></div>', unsafe_allow_html=True)
+    user_aggregate = st.number_input(
+        "Your Best 6 WASSCE Aggregate",
+        min_value=6,
+        max_value=36,
+        step=1,
+        key="user_aggregate_input"
+    )
 
-    if use_subject_calc:
-        st.markdown("**Core Subjects:**")
+    with st.expander("Optional: Calculate aggregate from 3 cores + 3 electives"):
+        use_subject_calc = st.checkbox("Use subject grades to set aggregate", key="use_subject_calc")
         c1, c2, c3 = st.columns(3)
         with c1:
             eng_grade = st.selectbox("English", GRADE_CHOICES, key="calc_eng")
@@ -361,7 +366,6 @@ with st.container():
         with c3:
             sci_grade = st.selectbox("Science / Social", GRADE_CHOICES, key="calc_sci")
 
-        st.markdown("**3 Best Electives:**")
         e1, e2, e3 = st.columns(3)
         with e1:
             el1 = st.selectbox("Elective 1", GRADE_CHOICES, key="el1")
@@ -370,21 +374,14 @@ with st.container():
         with e3:
             el3 = st.selectbox("Elective 3", GRADE_CHOICES, key="el3")
 
-        core_pts = GRADE_POINTS[eng_grade] + GRADE_POINTS[math_grade] + GRADE_POINTS[sci_grade]
-        elective_pts = GRADE_POINTS[el1] + GRADE_POINTS[el2] + GRADE_POINTS[el3]
-        user_aggregate = core_pts + elective_pts
-        st.info(f"Calculated Best-6 Aggregate: **{user_aggregate}** (Cores: {core_pts} + Electives: {elective_pts})")
-    else:
-        eng_grade = "C4"
-        math_grade = "C4"
-        sci_grade = "C4"
-        user_aggregate = st.number_input(
-            "Your Best 6 WASSCE Aggregate (6 to 36)",
-            min_value=6,
-            max_value=36,
-            step=1,
-            key="user_aggregate_input"
-        )
+        if use_subject_calc:
+            core_pts = GRADE_POINTS[eng_grade] + GRADE_POINTS[math_grade] + GRADE_POINTS[sci_grade]
+            elective_pts = GRADE_POINTS[el1] + GRADE_POINTS[el2] + GRADE_POINTS[el3]
+            calc_agg = core_pts + elective_pts
+            st.caption(f"Subject total: {calc_agg} (Cores: {core_pts} + Electives: {elective_pts})")
+            if st.button("Apply Calculated Aggregate", key="apply_calc_agg"):
+                st.session_state.user_aggregate_input = calc_agg
+                st.rerun()
 
     st.markdown("---")
 
@@ -400,7 +397,6 @@ with st.container():
     col1, col2 = st.columns(2)
     with col1:
         selected_uni = st.selectbox("Select University", universities, key="selected_uni_input")
-
     with col2:
         selected_cat = st.selectbox("Select Field of Study", categories, key="selected_cat_input")
 
@@ -410,298 +406,4 @@ with st.container():
         key="search_query_input"
     )
 
-    with st.expander("Optional: Check Core Subject Pass Grades (C6+ check)"):
-        st.caption("Turn on if you want to test whether a D7, E8, or F9 in a core subject blocks degree matches.")
-        check_cores = st.checkbox("Enable Core Subject Prerequisite Check", key="check_cores")
-        if check_cores:
-            p1, p2, p3 = st.columns(3)
-            with p1:
-                eng_grade = st.selectbox("English Language", GRADE_CHOICES, key="chk_eng")
-            with p2:
-                math_grade = st.selectbox("Core Mathematics", GRADE_CHOICES, key="chk_math")
-            with p3:
-                sci_grade = st.selectbox("Integrated Science / Social", GRADE_CHOICES, key="chk_sci")
-            has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade])
-        else:
-            has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade]) if use_subject_calc else False
-
-    st.markdown('</div>', unsafe_allow_html=True)
-
-# --- FILTERING LOGIC ---
-filtered_df = df.copy()
-
-cleaned_query = search_query.strip()
-if cleaned_query:
-    keywords = cleaned_query.split()
-    pattern = "|".join(keywords)
-    filtered_df = filtered_df[filtered_df["Course"].str.contains(pattern, case=False, na=False)]
-
-if selected_uni != "All Universities":
-    filtered_df = filtered_df[filtered_df["University"] == selected_uni]
-
-if selected_cat != "All Fields":
-    filtered_df = filtered_df[filtered_df["Category"] == selected_cat]
-
-if has_failed_core:
-    qualified_df = pd.DataFrame(columns=df.columns)
-else:
-    qualified_df = filtered_df[user_aggregate <= filtered_df["Cutoff"]].sort_values(by=["Cutoff", "University"])
-
-# --- SECTION 2: ADVISOR ANALYSIS & METRICS ---
-st.markdown("### 2️⃣ Aggregate Summary & Cut-Off Comparison")
-
-if has_failed_core:
-    st.warning("⚠️ **Core Prerequisite Notice:** One or more selected core subjects is marked D7, E8, or F9. Most degree programs require C6 or better in core subjects.")
-
-unique_unis = qualified_df["University"].nunique() if not qualified_df.empty else 0
-top_fields = ", ".join(qualified_df["Category"].value_counts().head(3).index.tolist()) if not qualified_df.empty else "N/A"
-
-with st.container():
-    st.markdown('<div class="ai-advisor-card">', unsafe_allow_html=True)
-    st.markdown(f"<h4 style='margin-top:0; color:#1b5e20;'>💬 Summary for Aggregate {user_aggregate}</h4>", unsafe_allow_html=True)
-    if has_failed_core:
-        st.write("Qualified programs are hidden while a core grade below C6 is selected.")
-    else:
-        st.write(
-            f"With **Aggregate {user_aggregate}**, you match **{len(qualified_df)}** listed program(s) across "
-            f"**{unique_unis}** institution(s) under your current filters. Cut-off scores can shift each admission cycle."
-        )
-        st.markdown("🏛️ **Matched Institutions (up to 5):**")
-        if not qualified_df.empty:
-            uni_summary_list = qualified_df[["University", "Cutoff"]].drop_duplicates().head(5)
-            for _, row in uni_summary_list.iterrows():
-                st.markdown(f"- **{row['University']}** (Cut-off: ≤ {row['Cutoff']})")
-        else:
-            st.write("No programs match your current aggregate and filter selection.")
-
-        st.markdown(f"📂 **Top Categories in Matches:** {top_fields}")
-    st.markdown('</div>', unsafe_allow_html=True)
-
-# Metrics Row
-st.markdown(
-    f'<div class="metric-container">'
-    f'<div class="metric-box"><p>🎯 Aggregate</p><h3>{user_aggregate}</h3></div>'
-    f'<div class="metric-box"><p>✅ Matched Programs</p><h3>{len(qualified_df)}</h3></div>'
-    f'<div class="metric-box"><p>⭐ Saved Wishlist</p><h3>{len(st.session_state.wishlist)}</h3></div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
-
-# --- SECTION 3: QUALIFIED UNIVERSITY CARDS (TRUE 2x2 MOBILE GRID) ---
-st.markdown(f"### 3️⃣ Matched University Programs ({len(qualified_df)})")
-st.caption("Comparison shows how many aggregate points of buffer you have relative to each listed cut-off:")
-
-with st.container():
-    st.markdown('<div class="section-card">', unsafe_allow_html=True)
-    if not qualified_df.empty:
-        top_n = 12
-        display_df = qualified_df.head(top_n).reset_index(drop=True)
-
-        cards_html = '<div class="course-grid">'
-        course_options = []
-
-        for i, row in display_df.iterrows():
-            buffer_pts = int(row["Cutoff"]) - int(user_aggregate)
-            if buffer_pts >= 3:
-                status_label = f"🟢 {buffer_pts} pts buffer"
-            elif buffer_pts >= 1:
-                status_label = f"🟡 {buffer_pts} pt buffer"
-            else:
-                status_label = "🟠 At cut-off (0 buffer)"
-
-            c_id = f"{row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})"
-            course_options.append(c_id)
-
-            cards_html += (
-                '<div class="course-sketch-card">'
-                '<div>'
-                f'<div class="course-uni">🏛️ {row["University"]}</div>'
-                f'<div class="course-title">{row["Course"]}</div>'
-                '</div>'
-                '<div>'
-                f'<div class="course-meta">Cut-off: ≤ {row["Cutoff"]} • {row["Category"]}</div>'
-                f'<div class="course-status">{status_label}</div>'
-                '</div>'
-                '</div>'
-            )
-        cards_html += '</div>'
-        st.markdown(cards_html, unsafe_allow_html=True)
-
-        selected_to_save = st.multiselect(
-            "⭐ Select programs from the cards above to save to your Wishlist:",
-            options=course_options,
-            default=[c for c in st.session_state.wishlist if c in course_options]
-        )
-
-        added_any = False
-        for item in selected_to_save:
-            if item not in st.session_state.wishlist:
-                st.session_state.wishlist.append(item)
-                added_any = True
-        if added_any:
-            st.rerun()
-
-        if len(qualified_df) > top_n:
-            with st.expander(f"📂 View remaining {len(qualified_df) - top_n} matched programs..."):
-                for idx, row in qualified_df.iloc[top_n:].iterrows():
-                    buffer_pts = int(row["Cutoff"]) - int(user_aggregate)
-                    cb = f"🟢 {buffer_pts} pts buffer" if buffer_pts >= 3 else (f"🟡 {buffer_pts} pt buffer" if buffer_pts >= 1 else "🟠 At cut-off")
-                    c_id = f"{row['University']} — {row['Course']} ({cb}, Cut-off: {row['Cutoff']})"
-                    st.markdown(f"- {c_id}")
-                    if c_id not in st.session_state.wishlist:
-                        if st.button("➕ Save", key=f"save_rem_{idx}"):
-                            st.session_state.wishlist.append(c_id)
-                            st.rerun()
-                    else:
-                        st.text("⭐ Saved")
-
-        st.markdown("---")
-        csv_export = qualified_df[["University", "Course", "Category", "Cutoff"]].to_csv(index=False).encode("utf-8")
-        st.download_button(
-            label="📥 Download Matched Programs (CSV)",
-            data=csv_export,
-            file_name=f"Pendyn_Matched_Programs_Agg_{user_aggregate}.csv",
-            mime="text/csv"
-        )
-    else:
-        st.info("No programs match your current aggregate, core grades, or filters.")
-    st.markdown('</div>', unsafe_allow_html=True)
-
-# --- SECTION 4: SAVED WISHLIST & TOP 3 CHOICE SHARE ---
-st.markdown("### 4️⃣ Your Saved Wishlist & Top 3 Choices")
-st.caption("Review saved programs and share your list via WhatsApp:")
-
-with st.container():
-    st.markdown('<div class="section-card">', unsafe_allow_html=True)
-    st.markdown("#### ⭐ Bookmarked Wishlist")
-    if st.session_state.wishlist:
-        for i, item in enumerate(st.session_state.wishlist):
-            col_item, col_del = st.columns([4, 1])
-            with col_item:
-                st.markdown(f"**{i+1}.** {item}")
-            with col_del:
-                if st.button("🗑️", key=f"del_{i}"):
-                    st.session_state.wishlist.pop(i)
-                    st.rerun()
-
-        wishlist_text = "%0A".join([f"{i+1}. {item}" for i, item in enumerate(st.session_state.wishlist)])
-        whatsapp_wish_url = f"https://api.whatsapp.com/send?text=My%20Saved%20University%20Wishlist%20(Aggregate%20{user_aggregate}):%0A{wishlist_text}"
-
-        st.markdown(
-            f'<a href="{whatsapp_wish_url}" target="_blank">'
-            '<button style="background-color:#25D366; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:0.95rem; margin-top:8px; margin-bottom:15px;">'
-            '💬 Share Wishlist via WhatsApp</button></a>',
-            unsafe_allow_html=True
-        )
-    else:
-        st.info("Your wishlist is empty. Use the selector below the cards above to bookmark programs.")
-
-    st.markdown("---")
-    st.markdown("#### 🏆 First 3 Matched Programs")
-    if not qualified_df.empty:
-        top_choices = qualified_df.head(3)
-        for i, row in top_choices.reset_index(drop=True).iterrows():
-            st.markdown(f"**{i+1}.** {row['University']} — {row['Course']} (Cut-off: {row['Cutoff']})")
-
-        courses_text = "%0A".join([f"{i+1}. {row['University']} - {row['Course']}" for i, row in top_choices.reset_index(drop=True).iterrows()])
-        whatsapp_url = f"https://api.whatsapp.com/send?text=First%203%20Matched%20Programs%20(Aggregate%20{user_aggregate}):%0A{courses_text}"
-
-        st.markdown(
-            f'<a href="{whatsapp_url}" target="_blank">'
-            '<button style="background-color:#25D366; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:0.95rem; margin-top:8px;">'
-            '💬 Share Top 3 via WhatsApp</button></a>',
-            unsafe_allow_html=True
-        )
-    else:
-        st.info("Matched programs will appear here once criteria are met.")
-    st.markdown('</div>', unsafe_allow_html=True)
-
-# --- SECTION 5: CAMPUS ACCOMMODATION OVERVIEW ---
-st.markdown("### 5️⃣ Campus Hall & Accommodation Overview")
-st.caption("Common halls and student housing areas near major universities:")
-
-with st.container():
-    st.markdown('<div class="section-card">', unsafe_allow_html=True)
-    hostel_uni = st.selectbox("Select Institution:", [
-        "University of Ghana (Legon)",
-        "KNUST (Kumasi)",
-        "University of Cape Coast (UCC)",
-        "Ashesi University"
-    ], key="hostel_select")
-
-    hostels_data = {
-        "University of Ghana (Legon)": [
-            {"name": "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", "type": "On-Campus Traditional"},
-            {"name": "Hostel Options (Pentagon, Evandy, Bani, TF)", "type": "Campus / Nearby"}
-        ],
-        "KNUST (Kumasi)": [
-            {"name": "Traditional Halls (Katanga, Conti, Republic, Independence, Queens, Africa)", "type": "On-Campus Traditional"},
-            {"name": "Ayeduase & Kotei Student Hostels", "type": "Nearby Off-Campus"}
-        ],
-        "University of Cape Coast (UCC)": [
-            {"name": "Traditional Halls (Casford, Atlantic, Oguaa, Adehye, Valco)", "type": "On-Campus Traditional"},
-            {"name": "Amamoma & Science Student Hostels", "type": "Nearby Off-Campus"}
-        ],
-        "Ashesi University": [
-            {"name": "On-Campus Residential Housing (Dufie, Sisulu, Wangari Maathai)", "type": "On-Campus Residential"},
-            {"name": "Berekuso Student Hostels", "type": "Nearby Off-Campus"}
-        ]
-    }
-
-    for h in hostels_data[hostel_uni]:
-        st.markdown(
-            f'<div class="info-box">'
-            f'<h4 style="margin:0; color:#1b5e20;">🏠 {h["name"]}</h4>'
-            f'<p style="margin:4px 0 0 0; font-size:0.85rem;"><b>Type:</b> {h["type"]}</p>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    st.markdown('</div>', unsafe_allow_html=True)
-
-# --- SECTION 6: SCHOLARSHIPS & FINANCIAL AID ---
-st.markdown("### 6️⃣ Scholarships & Financial Aid Programs")
-st.caption("Official scholarship and financial aid portals for Ghanaian students:")
-
-with st.container():
-    st.markdown('<div class="section-card">', unsafe_allow_html=True)
-    scholarships = [
-        {
-            "title": "🇬🇭 GETFund Undergraduate Scholarship",
-            "coverage": "Tuition & Academic Facility Fees (per program guidelines)",
-            "eligibility": "Ghanaian students admitted into accredited tertiary institutions meeting program criteria.",
-            "portal": "scholarships.getfund.gov.gh"
-        },
-        {
-            "title": "🌍 Mastercard Foundation Scholars Program",
-            "coverage": "Academic & Residential Support (per partner university terms)",
-            "eligibility": "Applicants meeting partner university and program requirements.",
-            "portal": "Partner university financial aid portals"
-        },
-        {
-            "title": "🛢️ GNPC Foundation Scholarship",
-            "coverage": "Academic Support (per scheme guidelines)",
-            "eligibility": "Ghanaian students in eligible programs at accredited institutions.",
-            "portal": "gnpcfoundation.org"
-        },
-        {
-            "title": "🎓 MTN Ghana Foundation Scholarship",
-            "coverage": "Academic Support (per foundation guidelines)",
-            "eligibility": "Ghanaian students admitted to accredited public tertiary institutions meeting criteria.",
-            "portal": "mtn.com.gh/foundation"
-        }
-    ]
-
-    for s in scholarships:
-        st.markdown(
-            f'<div class="info-box">'
-            f'<h4 style="margin:0; color:#1b5e20;">{s["title"]}</h4>'
-            f'<p style="margin:4px 0; font-size:0.85rem;"><b>Support:</b> {s["coverage"]}</p>'
-            f'<p style="margin:4px 0; font-size:0.85rem;"><b>Eligibility:</b> {s["eligibility"]}</p>'
-            f'<p style="margin:0; font-size:0.8rem; color:#555;"><b>Official Portal:</b> {s["portal"]}</p>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    st.markdown('</div>', unsafe_allow_html=True)
-
-st.markdown("---")
-st.markdown("<p style='text-align: center; color: gray; font-size: 0.8rem;'>Built by Pendyn • Always confirm final cut-offs with official university admission notices.</p>", unsafe_allow_html=True)
+    with st.expander("Optional
