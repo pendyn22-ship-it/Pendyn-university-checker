@@ -321,84 +321,79 @@ st.markdown("---")
 # --- SECTION 1: COMPACT AGGREGATE-FIRST INPUTS ---
 st.markdown("### 1️⃣ Enter Aggregate & Choose University")
 
-with st.container():
-    st.markdown('<div class="section-card">', unsafe_allow_html=True)
+btn_col1, btn_col2 = st.columns(2)
+with btn_col1:
+    st.button("🧪 Sample (Agg 14)", on_click=apply_sample_preset, use_container_width=True)
+with btn_col2:
+    st.button("🔄 Reset", on_click=reset_all_inputs, use_container_width=True)
 
-    btn_col1, btn_col2 = st.columns(2)
-    with btn_col1:
-        st.button("🧪 Try Sample (Agg 14)", on_click=apply_sample_preset, use_container_width=True)
-    with btn_col2:
-        st.button("🔄 Reset Inputs", on_click=reset_all_inputs, use_container_width=True)
+user_aggregate = st.number_input(
+    "Your Best 6 WASSCE Aggregate (6 to 36)",
+    min_value=6,
+    max_value=36,
+    step=1,
+    key="user_aggregate_input"
+)
 
-    user_aggregate = st.number_input(
-        "Your Best 6 WASSCE Aggregate (6 to 36)",
-        min_value=6,
-        max_value=36,
-        step=1,
-        key="user_aggregate_input"
-    )
+universities = ["All Universities"] + sorted(df["University"].dropna().unique().tolist())
+categories = ["All Fields"] + sorted(df["Category"].dropna().unique().tolist())
 
-    universities = ["All Universities"] + sorted(df["University"].dropna().unique().tolist())
-    categories = ["All Fields"] + sorted(df["Category"].dropna().unique().tolist())
+if st.session_state.selected_uni_input not in universities:
+    st.session_state.selected_uni_input = "All Universities"
+if st.session_state.selected_cat_input not in categories:
+    st.session_state.selected_cat_input = "All Fields"
 
-    if st.session_state.selected_uni_input not in universities:
-        st.session_state.selected_uni_input = "All Universities"
-    if st.session_state.selected_cat_input not in categories:
-        st.session_state.selected_cat_input = "All Fields"
+col1, col2 = st.columns(2)
+with col1:
+    selected_uni = st.selectbox("University", universities, key="selected_uni_input")
+with col2:
+    selected_cat = st.selectbox("Field of Study", categories, key="selected_cat_input")
 
-    col1, col2 = st.columns(2)
-    with col1:
-        selected_uni = st.selectbox("University", universities, key="selected_uni_input")
-    with col2:
-        selected_cat = st.selectbox("Field of Study", categories, key="selected_cat_input")
+search_query = st.text_input(
+    "🔍 Search Course Name (Optional)",
+    placeholder="e.g., Computer science, Nursing, Building Technology",
+    key="search_query_input"
+)
 
-    search_query = st.text_input(
-        "🔍 Search Course Name (Optional)",
-        placeholder="e.g., Computer science, Nursing, Building Technology",
-        key="search_query_input"
-    )
+with st.expander("More options: Subject calculator & core check"):
+    use_subject_calc = st.checkbox("Calculate aggregate from 3 cores + 3 electives", key="use_subject_calc")
+    if use_subject_calc:
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            eng_grade = st.selectbox("English", GRADE_CHOICES, key="calc_eng")
+        with c2:
+            math_grade = st.selectbox("Core Math", GRADE_CHOICES, key="calc_math")
+        with c3:
+            sci_grade = st.selectbox("Science / Social", GRADE_CHOICES, key="calc_sci")
 
-    with st.expander("More options: Subject calculator & core check"):
-        use_subject_calc = st.checkbox("Calculate aggregate from 3 cores + 3 electives", key="use_subject_calc")
-        if use_subject_calc:
-            c1, c2, c3 = st.columns(3)
-            with c1:
-                eng_grade = st.selectbox("English", GRADE_CHOICES, key="calc_eng")
-            with c2:
-                math_grade = st.selectbox("Core Math", GRADE_CHOICES, key="calc_math")
-            with c3:
-                sci_grade = st.selectbox("Science / Social", GRADE_CHOICES, key="calc_sci")
+        e1, e2, e3 = st.columns(3)
+        with e1:
+            el1 = st.selectbox("Elective 1", GRADE_CHOICES, key="el1")
+        with e2:
+            el2 = st.selectbox("Elective 2", GRADE_CHOICES, key="el2")
+        with e3:
+            el3 = st.selectbox("Elective 3", GRADE_CHOICES, key="el3")
 
-            e1, e2, e3 = st.columns(3)
-            with e1:
-                el1 = st.selectbox("Elective 1", GRADE_CHOICES, key="el1")
-            with e2:
-                el2 = st.selectbox("Elective 2", GRADE_CHOICES, key="el2")
-            with e3:
-                el3 = st.selectbox("Elective 3", GRADE_CHOICES, key="el3")
+        core_pts = GRADE_POINTS[eng_grade] + GRADE_POINTS[math_grade] + GRADE_POINTS[sci_grade]
+        elective_pts = GRADE_POINTS[el1] + GRADE_POINTS[el2] + GRADE_POINTS[el3]
+        calc_agg = core_pts + elective_pts
+        st.caption(f"Subject total: {calc_agg} (Cores: {core_pts} + Electives: {elective_pts})")
+        if st.button("Apply Calculated Aggregate", key="apply_calc_agg"):
+            st.session_state.user_aggregate_input = calc_agg
+            st.rerun()
 
-            core_pts = GRADE_POINTS[eng_grade] + GRADE_POINTS[math_grade] + GRADE_POINTS[sci_grade]
-            elective_pts = GRADE_POINTS[el1] + GRADE_POINTS[el2] + GRADE_POINTS[el3]
-            calc_agg = core_pts + elective_pts
-            st.caption(f"Subject total: {calc_agg} (Cores: {core_pts} + Electives: {elective_pts})")
-            if st.button("Apply Calculated Aggregate", key="apply_calc_agg"):
-                st.session_state.user_aggregate_input = calc_agg
-                st.rerun()
-
-        check_cores = st.checkbox("Check core subject pass grades (C6+ check)", key="check_cores")
-        if check_cores:
-            p1, p2, p3 = st.columns(3)
-            with p1:
-                chk_eng = st.selectbox("English Language", GRADE_CHOICES, key="chk_eng")
-            with p2:
-                chk_math = st.selectbox("Core Mathematics", GRADE_CHOICES, key="chk_math")
-            with p3:
-                chk_sci = st.selectbox("Science / Social", GRADE_CHOICES, key="chk_sci")
-            has_failed_core = any("Fail" in g for g in [chk_eng, chk_math, chk_sci])
-        else:
-            has_failed_core = False
-
-    st.markdown('</div>', unsafe_allow_html=True)
+    check_cores = st.checkbox("Check core subject pass grades (C6+ check)", key="check_cores")
+    if check_cores:
+        p1, p2, p3 = st.columns(3)
+        with p1:
+            chk_eng = st.selectbox("English Language", GRADE_CHOICES, key="chk_eng")
+        with p2:
+            chk_math = st.selectbox("Core Mathematics", GRADE_CHOICES, key="chk_math")
+        with p3:
+            chk_sci = st.selectbox("Science / Social", GRADE_CHOICES, key="chk_sci")
+        has_failed_core = any("Fail" in g for g in [chk_eng, chk_math, chk_sci])
+    else:
+        has_failed_core = False
 
 # --- FILTERING LOGIC ---
 filtered_df = df.copy()
