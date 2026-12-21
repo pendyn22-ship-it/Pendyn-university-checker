@@ -92,6 +92,23 @@ st.markdown("""
         margin-bottom: 1.5rem;
         box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
+    .spotlight-box {
+        background-color: #f1f8f5;
+        border: 1.5px solid #a5d6a7;
+        border-radius: 10px;
+        padding: 0.9rem 1rem;
+        margin-bottom: 1rem;
+    }
+    .step-badge {
+        display: inline-block;
+        background-color: #1b5e20;
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-bottom: 6px;
+    }
     .deadline-card {
         background-color: #fff8e1;
         border-left: 5px solid #f57f17;
@@ -268,26 +285,30 @@ st.markdown(
 
 st.markdown("---")
 
-# --- SECTION 1: ENTER AGGREGATE, PREREQUISITES & FILTER ---
-st.markdown("### 1️⃣ Enter Aggregate, Core Grades & Filter")
+# --- SECTION 1: START WITH AGGREGATE & UNIVERSITY ---
+st.markdown("### 1️⃣ Enter Aggregate & Choose University")
+st.caption("Start with your aggregate (6 to 36) and pick a university or field below:")
+
+grade_choices = ["A1", "B2", "B3", "C4", "C5", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"]
 
 with st.container():
     st.markdown('<div class="section-card">', unsafe_allow_html=True)
 
-    st.markdown("**Core Subject Prerequisite Check (Typically C6 or better for degree entry):**")
-    c1, c2, c3 = st.columns(3)
-    grade_choices = ["A1", "B2", "B3", "C4", "C5", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"]
-    with c1:
-        eng_grade = st.selectbox("English Language", grade_choices, index=3)
-    with c2:
-        math_grade = st.selectbox("Core Mathematics", grade_choices, index=3)
-    with c3:
-        sci_grade = st.selectbox("Integrated Science / Social", grade_choices, index=3)
+    # Step 1 Spotlight: Aggregate Input
+    st.markdown('<div class="spotlight-box"><span class="step-badge">STEP 1 • YOUR AGGREGATE</span></div>', unsafe_allow_html=True)
+    use_subject_calc = st.checkbox("Calculate aggregate from 3 electives + 3 cores instead")
 
-    has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade])
-
-    use_subject_calc = st.checkbox("Calculate aggregate from 3 electives + 3 cores")
     if use_subject_calc:
+        st.markdown("**Core Subjects:**")
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            eng_grade = st.selectbox("English", grade_choices, index=3, key="calc_eng")
+        with c2:
+            math_grade = st.selectbox("Core Math", grade_choices, index=3, key="calc_math")
+        with c3:
+            sci_grade = st.selectbox("Science / Social", grade_choices, index=3, key="calc_sci")
+
+        st.markdown("**3 Best Electives:**")
         e1, e2, e3 = st.columns(3)
         with e1:
             el1 = st.selectbox("Elective 1", grade_choices, index=3, key="el1")
@@ -299,8 +320,11 @@ with st.container():
         core_pts = GRADE_POINTS[eng_grade] + GRADE_POINTS[math_grade] + GRADE_POINTS[sci_grade]
         elective_pts = GRADE_POINTS[el1] + GRADE_POINTS[el2] + GRADE_POINTS[el3]
         user_aggregate = core_pts + elective_pts
-        st.info(f"Calculated Best-6 Points: **{user_aggregate}** (Core total: {core_pts} + 3 Electives total: {elective_pts})")
+        st.info(f"Calculated Best-6 Aggregate: **{user_aggregate}** (Cores: {core_pts} + Electives: {elective_pts})")
     else:
+        eng_grade = "C4"
+        math_grade = "C4"
+        sci_grade = "C4"
         user_aggregate = st.number_input(
             "Your Best 6 WASSCE Aggregate (6 to 36)",
             min_value=6,
@@ -310,16 +334,35 @@ with st.container():
         )
 
     st.markdown("---")
-    search_query = st.text_input("🔍 Search Course Name (Optional)", placeholder="e.g., Computer science, Nursing, Building Technology")
 
+    # Step 2 Spotlight: University & Field Filters
+    st.markdown('<div class="spotlight-box"><span class="step-badge">STEP 2 • UNIVERSITY & COURSE</span></div>', unsafe_allow_html=True)
     col1, col2 = st.columns(2)
     with col1:
         universities = ["All Universities"] + sorted(df["University"].dropna().unique().tolist())
-        selected_uni = st.selectbox("Filter by University", universities)
+        selected_uni = st.selectbox("Select University", universities)
 
     with col2:
         categories = ["All Fields"] + sorted(df["Category"].dropna().unique().tolist())
-        selected_cat = st.selectbox("Filter by Field of Study", categories)
+        selected_cat = st.selectbox("Select Field of Study", categories)
+
+    search_query = st.text_input("🔍 Search Course Name (Optional)", placeholder="e.g., Computer science, Nursing, Building Technology")
+
+    # Optional Core Prerequisite Check tucked cleanly in an expander
+    with st.expander("Optional: Check Core Subject Pass Grades (C6+ check)"):
+        st.caption("Turn on if you want to test whether a D7, E8, or F9 in a core subject blocks degree matches.")
+        check_cores = st.checkbox("Enable Core Subject Prerequisite Check", value=False)
+        if check_cores:
+            p1, p2, p3 = st.columns(3)
+            with p1:
+                eng_grade = st.selectbox("English Language", grade_choices, index=3, key="chk_eng")
+            with p2:
+                math_grade = st.selectbox("Core Mathematics", grade_choices, index=3, key="chk_math")
+            with p3:
+                sci_grade = st.selectbox("Integrated Science / Social", grade_choices, index=3, key="chk_sci")
+            has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade])
+        else:
+            has_failed_core = any("Fail" in g for g in [eng_grade, math_grade, sci_grade]) if use_subject_calc else False
 
     st.markdown('</div>', unsafe_allow_html=True)
 
