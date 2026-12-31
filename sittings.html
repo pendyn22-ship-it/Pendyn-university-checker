@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Sitting Checker | Pendyn's University Checker 2027</title>
+  <meta name="description" content="Combine WASSCE and NOVDEC/resit grades to find your best grade per subject and calculate your combined aggregate." />
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green-main: #2e7d32;
+      --green-light: #c8e6c9;
+      --green-bg: #f1f8f5;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #e0e0e0;
+      --text: #222222;
+      --muted: #666666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .back-link {
+      display: inline-block;
+      text-decoration: none;
+      background: #fff;
+      color: var(--green-dark);
+      border: 1px solid var(--green-light);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 4px;
+      color: var(--green-dark);
+    }
+    .caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .sub-row {
+      border-bottom: 1px solid #eeeeee;
+      padding: 10px 0;
+    }
+    .sub-row:last-child { border-bottom: none; }
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .best-badge {
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border: 1px solid var(--green-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 4px;
+    }
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .summary-box {
+      background: var(--green-bg);
+      border-left: 5px solid var(--green-main);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .summary-agg {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin: 4px 0;
+    }
+    button.btn-primary {
+      width: 100%;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--green-main);
+      color: #fff;
+    }
+    button.btn-primary:hover { background: var(--green-dark); }
+    .note-box {
+      background: #fffdf5;
+      border-left: 4px solid #f57f17;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #5d4037;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="checker.html">← Back to Checker</a>
+      <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">@pendyn.2027</span>
+    </div>
+
+    <h1>🔁 Multi-Sitting Combiner (WASSCE + NOVDEC)</h1>
+    <p class="caption">Enter grades from your first sitting and any resit/NOVDEC sitting. The best grade per subject (lower points = stronger grade) is selected automatically.</p>
+
+    <div class="note-box">
+      <b>📌 How best-grade selection works:</b> A1 = 1 pt, B2 = 2 pts, B3 = 3 pts, C4 = 4 pts, C5 = 5 pts, C6 = 6 pts, D7 = 7 pts, E8 = 8 pts, F9 = 9 pts. Always verify exact multi-sitting rules with your target university.
+    </div>
+
+    <div class="section-card" id="subjectsContainer"></div>
+
+    <div class="summary-box">
+      <div style="font-size:0.84rem; font-weight:700; color:var(--green-dark);">Combined Best-6 Aggregate</div>
+      <div class="summary-agg" id="combinedAggDisplay">24</div>
+      <div style="font-size:0.84rem;" id="improvedSummary">Improved subjects: None selected yet.</div>
+    </div>
+
+    <button type="button" class="btn-primary" id="applyToCheckerBtn">✅ Use This Aggregate in Checker</button>
+  </div>
+
+  <script>
+    const GRADE_CHOICES = ["A1", "B2", "B3", "C4", "C5", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"];
+    const GRADE_POINTS = {
+      "A1": 1, "B2": 2, "B3": 3, "C4": 4, "C5": 5, "C6": 6,
+      "D7 (Fail)": 7, "E8 (Fail)": 8, "F9 (Fail)": 9
+    };
+
+    const SUBJECTS = [
+      { key: "eng", label: "Core English" },
+      { key: "math", label: "Core Mathematics" },
+      { key: "sci", label: "Integrated Science / Social Studies" },
+      { key: "el1", label: "Elective 1" },
+      { key: "el2", label: "Elective 2" },
+      { key: "el3", label: "Elective 3" }
+    ];
+
+    const container = document.getElementById("subjectsContainer");
+    container.innerHTML = SUBJECTS.map(s => `
+      <div class="sub-row">
+        <div class="sub-header">
+          <span>${s.label}</span>
+          <span class="best-badge" id="best_${s.key}">Best: C4 (4 pts)</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="s1_${s.key}">Sitting 1 Grade</label>
+            <select id="s1_${s.key}"></select>
+          </div>
+          <div>
+            <label for="s2_${s.key}">Sitting 2 / NOVDEC Grade</label>
+            <select id="s2_${s.key}"></select>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    SUBJECTS.forEach(s => {
+      ["s1_", "s2_"].forEach(prefix => {
+        const sel = document.getElementById(prefix + s.key);
+        GRADE_CHOICES.forEach(g => {
+          const opt = document.createElement("option");
+          opt.value = g;
+          opt.textContent = g;
+          sel.appendChild(opt);
+        });
+        sel.value = "C4";
+        sel.addEventListener("change", recalculateCombined);
+      });
+    });
+
+    function recalculateCombined() {
+      let total = 0;
+      const improved = [];
+
+      SUBJECTS.forEach(s => {
+        const g1 = document.getElementById("s1_" + s.key).value;
+        const g2 = document.getElementById("s2_" + s.key).value;
+        const p1 = GRADE_POINTS[g1];
+        const p2 = GRADE_POINTS[g2];
+
+        const bestGrade = p2 < p1 ? g2 : g1;
+        const bestPts = Math.min(p1, p2);
+        total += bestPts;
+
+        if (p2 < p1) {
+          improved.push(`${s.label} (${g1} → ${g2})`);
+        }
+
+        const badge = document.getElementById("best_" + s.key);
+        badge.textContent = `Best: ${bestGrade} (${bestPts} pts)${p2 < p1 ? " ↑" : ""}`;
+      });
+
+      document.getElementById("combinedAggDisplay").textContent = `${total} (Best 6)`;
+      document.getElementById("improvedSummary").textContent = improved.length
+        ? `Improved in Sitting 2: ${improved.join(", ")}`
+        : "No sitting-2 grade improvements selected yet.";
+
+      return total;
+    }
+
+    document.getElementById("applyToCheckerBtn").addEventListener("click", () => {
+      const agg = recalculateCombined();
+      localStorage.setItem("pendyn_sitting_agg", String(agg));
+      window.location.href = "checker.html";
+    });
+
+    recalculateCombined();
+  </script>
+</body>
+</html>
