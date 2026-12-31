@@ -7,967 +7,1009 @@
   <meta name="description" content="Check your WASSCE Best 6 aggregate, explore Ghanaian university cut-off points (UG, KNUST, UCC, Ashesi), filter courses, save a wishlist, and share via WhatsApp." />
   <style>
     :root {
-      --green-dark: #0f5132;
-      --green-main: #157347;
+      --green-dark: #0b4a2c;
+      --green-main: #137346;
       --green-bright: #198754;
-      --green-light: #d1e7dd;
-      --green-bg: #f1f9f5;
-      --amber-dark: #995c00;
-      --amber-main: #e09f00;
-      --amber-light: #ffe69c;
+      --green-soft: #e9f6ef;
+      --green-border: #bfe5d1;
       --amber-bg: #fffdf5;
-      --bg: #eef2f0;
-      --card: #ffffff;
-      --border: #dfe6e2;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --amber-soft: #fff3cd;
+      --amber-border: #f3d58d;
+      --amber-text: #8a5300;
+      --surface-bg: #eef2f0;
+      --card-bg: #ffffff;
+      --line: #dfe6e2;
+      --ink: #1c2420;
+      --muted: #64706a;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.4;
-      padding-bottom: 76px;
-    }
-    .page-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #f6f8f7;
-      min-height: 100vh;
-      box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+      background: var(--surface-bg);
+      color: var(--ink);
+      line-height: 1.35;
+      padding-bottom: 72px;
     }
 
-    /* Top Green Header */
-    .top-hero {
-      background: linear-gradient(135deg, #0b462a 0%, #157347 65%, #1e8e5a 100%);
-      color: #ffffff;
-      padding: 14px 16px 16px;
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 18px;
+    .app-frame {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #f5f7f6;
+      min-height: 100vh;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
     }
-    .top-hero-row {
+
+    /* Top Header */
+    .hero-banner {
+      background: linear-gradient(135deg, #094227 0%, #137346 62%, #1b8c58 100%);
+      color: #ffffff;
+      padding: 14px 14px 16px;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
-    .hero-headline {
+    .hero-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.2px;
     }
-    .hero-sub {
-      margin: 3px 0 0;
-      font-size: 0.76rem;
-      color: #dcfce7;
+    .hero-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.74rem;
+      color: #d8f5e6;
+      max-width: 240px;
     }
-    .intake-badge {
-      flex: 0 0 auto;
+    .hero-pill {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    /* Profile Identity Strip */
-    .profile-bar {
+    /* Profile Strip */
+    .profile-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 10px 12px 8px;
+      padding: 9px 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: var(--card);
-      margin: 10px 12px 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      gap: 8px;
     }
     .profile-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
-    .avatar-box {
-      width: 42px;
-      height: 42px;
+    .profile-crest {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: #e6f4ea;
-      border: 2px solid var(--green-main);
+      background: #e8f5ee;
+      border: 1.5px solid var(--green-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
       flex: 0 0 auto;
     }
     .profile-name {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
-    .profile-meta {
-      font-size: 0.7rem;
+    .verified-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      color: #ffffff;
+      font-size: 0.58rem;
+      font-weight: 800;
+    }
+    .profile-handle {
+      font-size: 0.66rem;
       color: var(--muted);
     }
-    .pill-tag {
+    .profile-chip {
       display: inline-block;
-      margin-top: 3px;
-      font-size: 0.64rem;
+      margin-top: 2px;
+      font-size: 0.6rem;
       font-weight: 700;
-      background: #ecfdf5;
-      color: var(--green-dark);
-      padding: 2px 7px;
+      background: #eef2f6;
+      color: #374151;
+      padding: 1px 7px;
       border-radius: 999px;
-      border: 1px solid #bbf7d0;
     }
-    .profile-icons {
+    .profile-actions {
       display: flex;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #374151;
     }
 
-    /* Deadline Alert Banner */
-    .deadline-banner {
+    /* Deadline Notice Banner */
+    .deadline-box {
+      background: #fff4e2;
+      border: 1px solid #f5d8a4;
+      border-radius: 11px;
+      margin: 0 12px 8px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: #fff4e2;
-      border: 1px solid #f7d9a8;
-      border-radius: 12px;
-      margin: 0 12px 10px;
-      padding: 9px 11px;
     }
-    .deadline-left {
+    .deadline-main {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .deadline-cal {
-      width: 30px;
-      height: 30px;
+    .deadline-icon {
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      background: #ffe5be;
+      background: #ffe3b8;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       flex: 0 0 auto;
     }
-    .deadline-title {
-      font-size: 0.78rem;
+    .deadline-heading {
+      font-size: 0.74rem;
       font-weight: 800;
-      color: #7c3f00;
+      color: #78350f;
     }
-    .deadline-sub {
-      font-size: 0.68rem;
+    .deadline-text {
+      font-size: 0.64rem;
       color: #92400e;
     }
-    .deadline-pill {
-      flex: 0 0 auto;
+    .deadline-cta {
       background: #ffedd5;
-      border: 1px solid #fdba74;
-      color: #9a3412;
-      font-size: 0.68rem;
+      border: 1px solid #f7c27c;
+      color: #8a3b08;
+      text-decoration: none;
+      font-size: 0.64rem;
       font-weight: 800;
       padding: 4px 8px;
       border-radius: 999px;
-      text-decoration: none;
       white-space: nowrap;
     }
 
-    /* Tracker & School Filter Row */
-    .tracker-row-grid {
+    /* Tracker & School Filter 2-Column Strip */
+    .tracker-filter-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.2fr 0.95fr;
       gap: 8px;
-      margin: 0 12px 10px;
+      margin: 0 12px 8px;
     }
-    .mini-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
+    .top-subcard {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 9px;
     }
-    .mini-card-head {
+    .subcard-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 4px;
-      margin-bottom: 4px;
     }
-    .mini-card-title {
-      font-size: 0.76rem;
+    .subcard-title {
+      font-size: 0.72rem;
       font-weight: 800;
       color: #111827;
     }
-    .mini-card-sub {
-      font-size: 0.66rem;
+    .subcard-meta {
+      font-size: 0.62rem;
       color: var(--muted);
     }
-    .progress-track {
+    .bar-bg {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: #e5e7eb;
       border-radius: 999px;
       overflow: hidden;
-      margin: 6px 0 4px;
+      margin: 6px 0 3px;
     }
-    .progress-fill {
+    .bar-fill {
       height: 100%;
       width: 68%;
       background: var(--green-bright);
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.2s ease;
     }
-    .progress-pct {
-      font-size: 0.64rem;
+    .bar-pct {
+      font-size: 0.6rem;
       font-weight: 700;
       color: var(--muted);
       text-align: right;
     }
-    .school-badges {
+    .crest-strip {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
-    .school-badge-img {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
+    .crest-strip svg {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid #d1fae5;
-      padding: 1px;
-      display: block;
+      flex: 0 0 auto;
     }
 
-    /* Horizontal Mode Strip */
-    .mode-strip {
-      display: flex;
+    /* Mode Tabs Strip */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      margin: 0 12px 10px;
-      padding-bottom: 2px;
+      margin: 0 12px 8px;
     }
-    .mode-strip::-webkit-scrollbar { display: none; }
-    .mode-tab {
-      flex: 1 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
+    .tab-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
       text-decoration: none;
-      background: var(--card);
+      font-size: 0.7rem;
+      font-weight: 700;
       color: #374151;
-      border: 1px solid var(--border);
       white-space: nowrap;
     }
-    .mode-tab.active {
-      background: #ecfdf5;
-      color: var(--green-dark);
+    .tab-pill.active {
+      background: #eaf7f0;
       border-color: var(--green-main);
+      color: var(--green-dark);
     }
 
-    /* Main Input Card */
-    .input-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    /* Aggregate Input Card */
+    .input-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       margin: 0 12px 10px;
-      padding: 12px;
+      padding: 10px;
     }
-    .input-card-top {
+    .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
-    .input-card-title {
+    .panel-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .panel-sub {
+      margin: 1px 0 0;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+    .wassce-badge {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .agg-field-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+    .agg-field-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .agg-field-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .agg-input-num {
+      width: 84px;
+      border: none;
+      outline: none;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #111827;
+      padding: 0;
+      background: transparent;
+    }
+    .agg-ring-note {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--green-bright);
+    }
+    .agg-hint {
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin: 4px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .agg-hint button {
+      background: none;
+      border: none;
+      color: var(--green-main);
+      font-weight: 700;
+      font-size: 0.62rem;
+      cursor: pointer;
+      padding: 0;
+    }
+    .two-selects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .field-wrap {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 5px 7px;
+      background: #ffffff;
+    }
+    .field-wrap label {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 1px;
+    }
+    .field-wrap select {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #111827;
+      background: transparent;
+      padding: 0;
+    }
+    .search-action-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.85fr;
+      gap: 6px;
+    }
+    .search-input-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      color: #111827;
+      width: 100%;
+    }
+    .btn-green-search {
+      background: var(--green-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+    .btn-details-toggle {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid var(--green-main);
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 6px 6px;
+      cursor: pointer;
+    }
+    .disclaimer-bar {
+      margin-top: 8px;
+      background: #fffbeb;
+      border: 1px solid #f7df9c;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.62rem;
+      color: #7c4a03;
+    }
+
+    /* Green 3-Metric Strip */
+    .metric-strip {
+      background: linear-gradient(135deg, #0b4a2c 0%, #157a4b 60%, #1e8f5a 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      margin: 0 12px 10px;
+      padding: 10px 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(11, 74, 44, 0.16);
+    }
+    .metric-col + .metric-col {
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .metric-head {
+      font-size: 0.62rem;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+    .metric-big {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 2px 0;
+      line-height: 1.1;
+    }
+    .metric-foot {
+      font-size: 0.6rem;
+      color: #a7f3d0;
+    }
+
+    /* Section Headings */
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 12px 2px;
+    }
+    .section-heading {
       margin: 0;
       font-size: 0.88rem;
       font-weight: 800;
       color: #111827;
     }
-    .input-card-desc {
-      margin: 2px 0 0;
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-    .mode-chip {
-      font-size: 0.64rem;
-      font-weight: 700;
-      background: #f3f4f6;
-      color: #374151;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .agg-box {
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 8px 10px;
-      background: #ffffff;
-      margin-bottom: 8px;
-    }
-    .agg-box-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .agg-box-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .agg-number-input {
-      width: 90px;
-      border: none;
-      outline: none;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #111827;
-      padding: 0;
-      margin: 0;
-      background: transparent;
-    }
-    .agg-helper {
+    .section-sub {
+      margin: 0 12px 7px;
       font-size: 0.64rem;
       color: var(--muted);
-      margin-bottom: 8px;
     }
-    .filter-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    label {
-      display: block;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #4b5563;
-      margin-bottom: 3px;
-    }
-    select, input[type="text"] {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid #d1d5db;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      background: #ffffff;
-      color: #111827;
-    }
-    .search-bar-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin-top: 2px;
-    }
-    .btn-search-green {
-      flex: 1;
-      background: var(--green-main);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-details-outline {
-      background: #ffffff;
-      color: var(--green-dark);
-      border: 1px solid var(--green-main);
-      border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .inline-disclaimer {
-      margin-top: 9px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 9px;
-      padding: 7px 9px;
-      font-size: 0.66rem;
-      color: #78350f;
-    }
-
-    /* Green 3-Stat Summary Strip */
-    .green-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: linear-gradient(135deg, #0f5132 0%, #198754 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      margin: 0 12px 12px;
-      padding: 11px 6px;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(15, 81, 50, 0.16);
-    }
-    .g-stat + .g-stat {
-      border-left: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .g-stat-top {
-      font-size: 0.66rem;
-      color: #d1fae5;
-      font-weight: 700;
-    }
-    .g-stat-num {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.15;
-      margin: 2px 0;
-    }
-    .g-stat-sub {
-      font-size: 0.64rem;
-      color: #a7f3d0;
-    }
-
-    /* Section Headers & 2-Column Program Cards */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin: 10px 12px 2px;
-    }
-    .sec-title {
-      margin: 0;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #111827;
-    }
-    .sec-sub {
-      margin: 0 12px 8px;
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-    .badge-found {
-      font-size: 0.64rem;
-      font-weight: 700;
+    .pill-found {
       background: #dcfce7;
-      color: var(--green-dark);
+      color: #14532d;
+      font-size: 0.6rem;
+      font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .badge-near {
-      font-size: 0.64rem;
-      font-weight: 700;
+    .pill-near {
       background: #fef3c7;
-      color: var(--amber-dark);
+      color: #92400e;
+      font-size: 0.6rem;
+      font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .prog-grid {
+    /* 2-Column Program Grids */
+    .cards-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin: 0 12px 8px;
     }
-    .prog-card {
-      background: var(--card);
-      border: 1px solid #d1fae5;
-      border-radius: 12px;
-      padding: 9px;
+    .program-card {
+      background: var(--card-bg);
+      border: 1px solid #cce7d8;
+      border-radius: 11px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 138px;
+      min-height: 132px;
     }
-    .prog-card.near {
+    .program-card.near-match {
       background: var(--amber-bg);
-      border-color: var(--amber-light);
+      border-color: var(--amber-border);
     }
-    .prog-logo-row {
+    .card-top-crests {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    .uni-crest-wrap {
-      display: inline-flex;
+    .crest-badge-group {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      min-height: 24px;
+      gap: 4px;
     }
-    .uni-crest-img {
+    .crest-badge-group svg {
       width: 24px;
       height: 24px;
-      object-fit: contain;
       border-radius: 6px;
       background: #ffffff;
-      border: 1px solid #e5e7eb;
-      padding: 2px;
-      display: block;
+      border: 1px solid #e2e8e4;
+      flex: 0 0 auto;
     }
-    .prog-logo {
-      font-size: 0.66rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: #ecfdf5;
+    .crest-code {
+      font-size: 0.64rem;
+      font-weight: 800;
       color: var(--green-dark);
-      border: 1px solid #bbf7d0;
     }
-    .prog-card.near .prog-logo {
-      background: #fef3c7;
-      color: var(--amber-dark);
-      border-color: #fde68a;
+    .program-card.near-match .crest-code {
+      color: var(--amber-text);
     }
-    .prog-code {
-      font-size: 0.8rem;
+    .program-name {
+      font-size: 0.74rem;
       font-weight: 800;
       color: #111827;
       line-height: 1.2;
     }
-    .prog-uni {
-      font-size: 0.64rem;
+    .program-school {
+      font-size: 0.6rem;
       color: var(--muted);
-      margin: 2px 0 6px;
-      line-height: 1.2;
+      margin: 2px 0 5px;
+      line-height: 1.15;
     }
-    .prog-cutoff-tag {
+    .cutoff-chip {
       display: inline-block;
-      font-size: 0.62rem;
-      font-weight: 700;
-      background: #ecfdf5;
+      background: #e9f6ef;
       color: var(--green-dark);
+      font-size: 0.58rem;
+      font-weight: 700;
       padding: 2px 6px;
-      border-radius: 6px;
-      margin-bottom: 6px;
+      border-radius: 5px;
+      margin-bottom: 5px;
     }
-    .prog-card.near .prog-cutoff-tag {
+    .program-card.near-match .cutoff-chip {
       background: #fef3c7;
-      color: var(--amber-dark);
+      color: var(--amber-text);
     }
-    .btn-save-card {
+    .btn-save {
       width: 100%;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 5px 6px;
-      font-size: 0.7rem;
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #1f2937;
       cursor: pointer;
     }
-    .btn-save-card.saved {
-      background: #ecfdf5;
+    .btn-save.is-saved {
+      background: #e9f6ef;
       border-color: var(--green-main);
       color: var(--green-dark);
     }
 
-    .csv-wrap {
-      margin: 0 12px 12px;
+    .csv-box {
+      margin: 0 12px 10px;
     }
-    .btn-csv-outline {
+    .btn-csv {
       width: 100%;
       background: #ffffff;
-      color: var(--green-dark);
       border: 1px solid var(--green-main);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
+      color: var(--green-dark);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* 3-Column Lower Overview Strip */
-    .lower-3-grid {
+    /* 3-Column Bottom Overview Cards */
+    .overview-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin: 0 12px 12px;
+      gap: 6px;
+      margin: 0 12px 10px;
     }
-    .lower-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      font-size: 0.66rem;
+    .overview-tile {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px;
+      font-size: 0.6rem;
     }
-    .lower-box-title {
-      font-size: 0.72rem;
+    .overview-tile-title {
+      font-size: 0.68rem;
       font-weight: 800;
       color: #111827;
       margin-bottom: 4px;
     }
-    .lower-item {
+    .overview-line {
       color: #374151;
       margin-bottom: 2px;
-      line-height: 1.25;
+      line-height: 1.2;
     }
-    .lower-link {
+    .overview-link {
       display: inline-block;
-      margin-top: 4px;
-      font-size: 0.64rem;
+      margin-top: 3px;
+      font-size: 0.6rem;
       font-weight: 700;
       color: var(--green-main);
       text-decoration: none;
     }
 
-    /* Expandable Panels */
-    .drawer-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin: 0 12px 10px;
-      padding: 10px 12px;
-      font-size: 0.76rem;
+    /* Collapsible & Detail Sections */
+    .detail-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin: 0 12px 8px;
+      padding: 9px 10px;
+      font-size: 0.72rem;
     }
-    .tracker-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .tracker-item-row:last-child { border-bottom: none; }
-    .status-tag {
-      font-size: 0.62rem;
+    .status-pill {
+      font-size: 0.58rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .st-closed { background: #f3f4f6; color: #4b5563; }
-    .st-soon { background: #fef3c7; color: #92400e; }
-    .st-open { background: #dcfce7; color: #166534; }
+    .s-closed { background: #f1f5f9; color: #475569; }
+    .s-soon { background: #fef3c7; color: #92400e; }
+    .s-open { background: #dcfce7; color: #166534; }
 
-    /* Fixed Bottom Navigation Bar */
-    .bottom-nav {
+    /* Fixed Bottom Bar */
+    .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
       background: #ffffff;
       border-top: 1px solid #e5e7eb;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px 8px;
-      z-index: 40;
+      padding: 6px 2px 7px;
+      z-index: 30;
     }
-    .bottom-btn {
+    .bottom-item {
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 700;
       color: #6b7280;
     }
-    .bottom-btn.active {
+    .bottom-item.active {
       color: var(--green-main);
     }
-    .bottom-btn span:first-child {
-      font-size: 0.92rem;
+    .bottom-item span:first-child {
+      font-size: 0.88rem;
       line-height: 1;
     }
-    .error-msg {
+    .error-alert {
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: #991b1b;
-      border-radius: 10px;
-      margin: 0 12px 10px;
-      padding: 8px 10px;
-      font-size: 0.74rem;
+      border-radius: 9px;
+      margin: 0 12px 8px;
+      padding: 7px 9px;
+      font-size: 0.7rem;
       display: none;
     }
   </style>
 </head>
 <body>
-  <div class="page-shell" id="top">
-    <!-- Top Green Header -->
-    <header class="top-hero">
-      <div class="top-hero-row">
+  <!-- Reusable SVG Crests -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <g id="crest-ug">
+        <circle cx="16" cy="16" r="15" fill="#1e3a8a" stroke="#eab308" stroke-width="2" />
+        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="sans-serif">UG</text>
+      </g>
+      <g id="crest-knust">
+        <polygon points="16,2 29,8 27,22 16,30 5,22 3,8" fill="#15803d" stroke="#facc15" stroke-width="2" />
+        <text x="16" y="18" text-anchor="middle" fill="#ffffff" font-size="6.2" font-weight="800" font-family="sans-serif">KNUST</text>
+      </g>
+      <g id="crest-ucc">
+        <rect x="3" y="4" width="26" height="24" rx="6" fill="#0f766e" stroke="#fbbf24" stroke-width="2" />
+        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="800" font-family="sans-serif">UCC</text>
+      </g>
+      <g id="crest-ashesi">
+        <circle cx="16" cy="16" r="15" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2" />
+        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900" font-family="sans-serif">A</text>
+      </g>
+      <g id="crest-default">
+        <circle cx="16" cy="16" r="15" fill="#157347" stroke="#bbf7d0" stroke-width="2" />
+        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800" font-family="sans-serif">UNI</text>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="app-frame" id="top">
+    <!-- Top Header -->
+    <header class="hero-banner">
+      <div class="hero-top">
         <div>
-          <h1 class="hero-headline">Find your university.</h1>
-          <p class="hero-sub">Check programmes you qualify for with your aggregate.</p>
+          <h1 class="hero-title">Find your university.</h1>
+          <p class="hero-subtitle">Check programmes you qualify for with your aggregate.</p>
         </div>
-        <span class="intake-badge">🇬🇭 Ghana • 2027 Intake</span>
+        <span class="hero-pill">🇬🇭 Ghana • 2027 Intake</span>
       </div>
     </header>
 
-    <!-- Profile Identity Strip -->
-    <div class="profile-bar">
+    <!-- Profile Strip -->
+    <div class="profile-card">
       <div class="profile-left">
-        <div class="avatar-box">🎓</div>
+        <div class="profile-crest">
+          <svg viewBox="0 0 32 32" width="32" height="32"><use href="#crest-ug"></use></svg>
+        </div>
         <div>
-          <h2 class="profile-name">Pendyn's University Checker <span style="color:#0284c7;">✔</span></h2>
-          <div class="profile-meta">@pendyn.2027</div>
-          <span class="pill-tag">WASSCE • 2027</span>
+          <h2 class="profile-name">Pendyn's University Checker <span class="verified-dot">✓</span></h2>
+          <div class="profile-handle">@pendyn.2027</div>
+          <span class="profile-chip">• WASSCE • 2027</span>
         </div>
       </div>
-      <div class="profile-icons" aria-hidden="true">
+      <div class="profile-actions" aria-hidden="true">
         <span>🔔</span>
         <span>≡</span>
       </div>
     </div>
 
-    <!-- Admissions Deadline Banner -->
-    <div class="deadline-banner">
-      <div class="deadline-left">
-        <div class="deadline-cal">📅</div>
+    <!-- Deadline Alert Banner -->
+    <div class="deadline-box">
+      <div class="deadline-main">
+        <div class="deadline-icon">📅</div>
         <div>
-          <div class="deadline-title">2027 Admissions Tracker</div>
-          <div class="deadline-sub" id="bannerDeadlineNote">Verify 2027/2028 dates on official university portals</div>
+          <div class="deadline-heading">2027 Admissions Tracker</div>
+          <div class="deadline-text">Confirm 2027/2028 dates on official school portals</div>
         </div>
       </div>
-      <a href="#deadlinesSection" class="deadline-pill">Status →</a>
+      <a href="#deadlinesCard" class="deadline-cta">View →</a>
     </div>
 
     <!-- My Tracker & School Filter -->
-    <div class="tracker-row-grid">
-      <div class="mini-card">
-        <div class="mini-card-head">
-          <span class="mini-card-title">My Tracker</span>
-          <span class="mini-card-sub" id="trackerSavedLabel">Saved • 0 programmes</span>
+    <div class="tracker-filter-grid">
+      <div class="top-subcard">
+        <div class="subcard-top">
+          <span class="subcard-title">My Tracker</span>
+          <span class="subcard-meta" id="trackerSavedText">Saved • 0 programmes</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="trackerProgressBar"></div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="trackerFill"></div>
         </div>
-        <div class="progress-pct" id="trackerPctLabel">0% shortlisted</div>
+        <div class="bar-pct" id="trackerPct">0% shortlisted</div>
       </div>
 
-      <div class="mini-card">
-        <div class="mini-card-head">
-          <span class="mini-card-title">School Filter</span>
-          <div class="school-badges">
-            <img class="school-badge-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/UoG_CoA_2017.svg" alt="University of Ghana crest" loading="lazy" />
-            <img class="school-badge-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/KNUST-Crest.png" alt="KNUST crest" loading="lazy" />
-            <img class="school-badge-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ucc-logo.webp" alt="UCC logo" loading="lazy" />
-            <img class="school-badge-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_University_Logo.png" alt="Ashesi University logo" loading="lazy" />
+      <div class="top-subcard">
+        <div class="subcard-top">
+          <span class="subcard-title">School Filter</span>
+          <div class="crest-strip">
+            <svg viewBox="0 0 32 32"><use href="#crest-knust"></use></svg>
+            <svg viewBox="0 0 32 32"><use href="#crest-ug"></use></svg>
+            <svg viewBox="0 0 32 32"><use href="#crest-ucc"></use></svg>
           </div>
         </div>
-        <select id="uniSelect" aria-label="University" style="margin-top:4px; font-size:0.72rem; padding:5px 7px;">
+        <select id="uniSelect" aria-label="School Filter" style="width:100%; margin-top:5px; font-size:0.68rem; padding:4px 6px; border:1px solid #cbd5e1; border-radius:7px; background:#fff;">
           <option value="All Universities">All Schools</option>
         </select>
       </div>
     </div>
 
-    <!-- Horizontal Navigation Strip -->
-    <nav class="mode-strip" aria-label="Checker modes and sections">
-      <a class="mode-tab active" href="#aggregateInputSection">🧮 Aggregate</a>
-      <a class="mode-tab" href="sittings.html">🔁 Multi-Sitting</a>
-      <a class="mode-tab" href="#deadlinesSection">🗓️ Deadlines</a>
-      <a class="mode-tab" href="#wishlistSection">⭐ Wishlist</a>
+    <!-- Horizontal Tabs Strip -->
+    <nav class="tabs-bar" aria-label="Checker modes">
+      <a href="#inputPanel" class="tab-pill active">🧮 Aggregate</a>
+      <a href="sittings.html" class="tab-pill">🔁 Multi-Sitting</a>
+      <a href="#deadlinesCard" class="tab-pill">🗓️ Deadlines</a>
     </nav>
 
-    <div id="errorBox" class="error-msg"></div>
+    <div id="errorBox" class="error-alert"></div>
 
     <!-- Aggregate Input Card -->
-    <section class="input-card" id="aggregateInputSection">
-      <div class="input-card-top">
+    <section class="input-panel" id="inputPanel">
+      <div class="panel-head">
         <div>
-          <h3 class="input-card-title">Aggregate Input</h3>
-          <p class="input-card-desc">Enter your best 6 subjects aggregate</p>
+          <h3 class="panel-title">Aggregate Input</h3>
+          <p class="panel-sub">Enter your best 6 subjects aggregate</p>
         </div>
-        <span class="mode-chip" id="sampleTrigger" style="cursor:pointer;" title="Load sample aggregate 14">• WASSCE • Sample 14</span>
+        <span class="wassce-badge" id="sampleBtn" style="cursor:pointer;" title="Load sample aggregate 14">• WASSCE • Sample 14</span>
       </div>
 
-      <div class="agg-box">
-        <div class="agg-box-label">Your Aggregate (Agg)</div>
-        <div class="agg-box-row">
-          <input type="number" id="aggInput" class="agg-number-input" min="6" max="36" step="1" value="12" aria-label="Your Best 6 Aggregate" />
-          <span style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="aggScaleNote">6–36 • ✏️</span>
+      <div class="agg-field-box">
+        <div class="agg-field-label">Your Aggregate (Agg)</div>
+        <div class="agg-field-line">
+          <input type="number" id="aggInput" class="agg-input-num" min="6" max="36" step="1" value="12" aria-label="Your Aggregate" />
+          <span class="agg-ring-note">6–36 ✏️</span>
         </div>
       </div>
-      <div class="agg-helper">Lower is better • e.g. 06, 12, 18 <button type="button" id="resetInlineBtn" style="background:none; border:none; color:var(--green-main); font-weight:700; font-size:0.64rem; cursor:pointer; padding:0;">Reset</button></div>
+      <div class="agg-hint">
+        <span>Lower is better • e.g. 06, 12, 18</span>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
 
-      <div class="filter-grid-2">
-        <div>
-          <label for="uniMirrorSelect">University</label>
-          <select id="uniMirrorSelect"><option value="All Universities">All Universities</option></select>
+      <div class="two-selects">
+        <div class="field-wrap">
+          <label for="uniMirror">University</label>
+          <select id="uniMirror"><option value="All Universities">All Universities</option></select>
         </div>
-        <div>
+        <div class="field-wrap">
           <label for="catSelect">Field of Study</label>
           <select id="catSelect"><option value="All Fields">All Fields</option></select>
         </div>
       </div>
 
-      <div class="search-bar-row">
-        <input type="text" id="searchInput" placeholder="Search course (e.g. Computer Science, Nursing)" aria-label="Search course" style="flex:1.4;" />
-        <button type="button" class="btn-search-green" id="searchFocusBtn">🔍 Search</button>
-        <button type="button" class="btn-details-outline" id="toggleDetailsBtn">Details ▾</button>
+      <div class="search-action-row">
+        <input type="text" id="searchInput" class="search-input-box" placeholder="Search course..." aria-label="Search course" />
+        <button type="button" class="btn-green-search" id="searchBtn">🔍 Search</button>
+        <button type="button" class="btn-details-toggle" id="detailsBtn">Details ▾</button>
       </div>
 
-      <div id="extraOptionsBox" style="display:none; margin-top:10px; padding-top:8px; border-top:1px solid #eef2f6;">
-        <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; margin-bottom:6px;">
-          <input type="checkbox" id="useCalcCheck" /> Calculate aggregate from 3 cores + 3 electives
+      <div id="detailsDrawer" style="display:none; margin-top:8px; padding-top:8px; border-top:1px solid #e5e7eb;">
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.68rem; font-weight:700; margin-bottom:6px;">
+          <input type="checkbox" id="useCalcCheck" /> Calculate from 3 cores + 3 electives
         </label>
-        <div id="calcPanel" style="display:none; margin-bottom:8px;">
-          <div class="filter-grid-2" style="grid-template-columns:repeat(3,1fr); gap:5px;">
-            <div><label for="calcEng">English</label><select id="calcEng"></select></div>
-            <div><label for="calcMath">Core Math</label><select id="calcMath"></select></div>
-            <div><label for="calcSci">Sci/Social</label><select id="calcSci"></select></div>
+        <div id="calcBox" style="display:none; margin-bottom:8px;">
+          <div class="two-selects" style="grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:5px;">
+            <select id="calcEng" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
+            <select id="calcMath" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
+            <select id="calcSci" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
           </div>
-          <div class="filter-grid-2" style="grid-template-columns:repeat(3,1fr); gap:5px;">
-            <div><label for="el1">Elec 1</label><select id="el1"></select></div>
-            <div><label for="el2">Elec 2</label><select id="el2"></select></div>
-            <div><label for="el3">Elec 3</label><select id="el3"></select></div>
+          <div class="two-selects" style="grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:5px;">
+            <select id="el1" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
+            <select id="el2" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
+            <select id="el3" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span id="calcPreview" style="font-size:0.68rem; color:var(--muted);">Total: 24</span>
-            <button type="button" id="applyCalcBtn" class="btn-search-green" style="flex:0 0 auto; padding:5px 9px; font-size:0.7rem;">Apply</button>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span id="calcPreview" style="font-size:0.64rem; color:var(--muted);">Total: 24</span>
+            <button type="button" id="applyCalcBtn" class="btn-green-search" style="padding:4px 8px; font-size:0.66rem;">Apply</button>
           </div>
         </div>
 
-        <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem;">
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.68rem; font-weight:700;">
           <input type="checkbox" id="useCoreCheck" /> Check core pass grades (C6+)
         </label>
-        <div id="corePanel" style="display:none; margin-top:6px;">
-          <div class="filter-grid-2" style="grid-template-columns:repeat(3,1fr); gap:5px;">
-            <div><label for="chkEng">English</label><select id="chkEng"></select></div>
-            <div><label for="chkMath">Core Math</label><select id="chkMath"></select></div>
-            <div><label for="chkSci">Sci/Social</label><select id="chkSci"></select></div>
+        <div id="coreBox" style="display:none; margin-top:5px;">
+          <div class="two-selects" style="grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:0;">
+            <select id="chkEng" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
+            <select id="chkMath" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
+            <select id="chkSci" style="border:1px solid #cbd5e1; border-radius:6px; padding:4px; font-size:0.66rem;"></select>
           </div>
         </div>
       </div>
 
-      <div id="coreWarning" style="display:none; margin-top:8px; background:#fef3c7; border:1px solid #fde68a; border-radius:8px; padding:6px 8px; font-size:0.68rem; color:#92400e;">
-        ⚠️ Core subject below C6 selected. Most degree courses require C6 or better.
+      <div id="coreAlert" style="display:none; margin-top:7px; background:#fef3c7; border:1px solid #fde68a; border-radius:7px; padding:5px 8px; font-size:0.64rem; color:#92400e;">
+        ⚠️ A core grade below C6 is selected. Most degree courses require C6 or better.
       </div>
 
-      <div class="inline-disclaimer">
-        ⓘ <b>Disclaimer:</b> Cut-off aggregates shown are for reference guidance and may change each admission cycle. Always confirm requirements on the official university portal.
+      <div class="disclaimer-bar">
+        ⓘ <b>Disclaimer:</b> Cut-offs shown are for guidance based on reference data and may change each cycle. Always confirm on the university portal.
       </div>
     </section>
 
-    <!-- Green 3-Stat Summary Strip -->
-    <div class="green-stats">
-      <div class="g-stat">
-        <div class="g-stat-top">🎯 Your Agg</div>
-        <div class="g-stat-num" id="statAgg">12</div>
-        <div class="g-stat-sub">Best 6</div>
+    <!-- Green 3-Stat Strip -->
+    <div class="metric-strip">
+      <div class="metric-col">
+        <div class="metric-head">🎯 Your Agg</div>
+        <div class="metric-big" id="metricAgg">12</div>
+        <div class="metric-foot">Best 6</div>
       </div>
-      <div class="g-stat">
-        <div class="g-stat-top">✅ Matched</div>
-        <div class="g-stat-num" id="statMatched">0</div>
-        <div class="g-stat-sub">programmes</div>
+      <div class="metric-col">
+        <div class="metric-head">✓ Matched</div>
+        <div class="metric-big" id="metricMatched">0</div>
+        <div class="metric-foot">programmes</div>
       </div>
-      <div class="g-stat">
-        <div class="g-stat-top">💚 Wishlist</div>
-        <div class="g-stat-num" id="statWish">0</div>
-        <div class="g-stat-sub">saved</div>
+      <div class="metric-col">
+        <div class="metric-head">💚 Wishlist</div>
+        <div class="metric-big" id="metricWish">0</div>
+        <div class="metric-foot">saved</div>
       </div>
     </div>
 
-    <!-- Matched Programs (2-Column Grid) -->
+    <!-- Matched Programs Grid -->
     <section id="matchedSection">
-      <div class="sec-head">
-        <h3 class="sec-title">Matched Programs</h3>
-        <span class="badge-found" id="matchedBadge">0 found</span>
+      <div class="section-row">
+        <h3 class="section-heading">Matched Programs</h3>
+        <span class="pill-found" id="matchedBadge">0 found</span>
       </div>
-      <p class="sec-sub">Cut-off ≥ your aggregate • shows buffer points</p>
-      <div class="prog-grid" id="matchedGrid"></div>
-      <div id="noMatchedNote" style="display:none; margin:0 12px 8px; font-size:0.74rem; color:var(--muted);">
+      <p class="section-sub">Cut-off ≥ your aggregate • shows buffer points</p>
+      <div class="cards-2col" id="matchedGrid"></div>
+      <div id="noMatchedText" style="display:none; margin:0 12px 8px; font-size:0.72rem; color:var(--muted);">
         No programs match your current filters and aggregate.
       </div>
-      <div class="csv-wrap">
-        <button type="button" class="btn-csv-outline" id="downloadCsvBtn">⬇ Download Matched Programs (CSV)</button>
+      <div class="csv-box">
+        <button type="button" class="btn-csv" id="csvBtn">⬇ Download Matched Programs (CSV)</button>
       </div>
     </section>
 
-    <!-- Near-Match Programs: 1-2 Pts Away (2-Column Grid) -->
-    <section id="nearMatchSection">
-      <div class="sec-head">
+    <!-- Near-Match Programs Grid -->
+    <section id="nearSection">
+      <div class="section-row">
         <div style="display:flex; align-items:center; gap:6px;">
-          <h3 class="sec-title">Near-Match Programs</h3>
-          <span class="badge-near">1–2 Pts Away</span>
+          <h3 class="section-heading">Near-Match Programs</h3>
+          <span class="pill-near">1–2 Pts Away</span>
         </div>
       </div>
-      <p class="sec-sub">You're close — 1 or 2 aggregate points away from cut-off</p>
-      <div class="prog-grid" id="nearGrid"></div>
-      <div id="noNearNote" style="display:none; margin:0 12px 10px; font-size:0.74rem; color:var(--muted);">
+      <p class="section-sub">You're close — 1 or 2 points away from cut-off</p>
+      <div class="cards-2col" id="nearGrid"></div>
+      <div id="noNearText" style="display:none; margin:0 12px 8px; font-size:0.72rem; color:var(--muted);">
         No near-match programs within 1–2 points under current filters.
       </div>
     </section>
 
-    <!-- 3-Column Lower Overview Strip -->
-    <section class="lower-3-grid" id="wishlistSection">
-      <div class="lower-box">
-        <div class="lower-box-title">💚 Wishlist & Top 3</div>
-        <div id="miniWishlistBody">
-          <div class="lower-item">No saved courses yet.</div>
+    <!-- 3-Column Overview Strip -->
+    <section class="overview-3col" id="overviewStrip">
+      <div class="overview-tile">
+        <div class="overview-tile-title">💚 Wishlist & Top 3</div>
+        <div id="miniWishBox">
+          <div class="overview-line">No saved courses yet.</div>
         </div>
-        <a href="#fullWishlistDrawer" class="lower-link">View / Share →</a>
+        <a href="#wishlistDrawer" class="overview-link">View all →</a>
       </div>
 
-      <div class="lower-box">
-        <div class="lower-box-title">🏛️ Campus Halls</div>
-        <div class="lower-item"><b>UG:</b> Legon, Akuafo, Sarbah</div>
-        <div class="lower-item"><b>KNUST:</b> Conti, Katanga, Rep</div>
-        <div class="lower-item"><b>UCC:</b> Casford, Atlantic</div>
-        <a href="#deadlinesSection" class="lower-link">+ More info →</a>
+      <div class="overview-tile">
+        <div class="overview-tile-title">🏛️ Campus Halls</div>
+        <div class="overview-line"><b>UG:</b> Legon, Akuafo</div>
+        <div class="overview-line"><b>KNUST:</b> Conti, Katanga</div>
+        <div class="overview-line"><b>UCC:</b> Casford, Atlantic</div>
+        <a href="#deadlinesCard" class="overview-link">+ More info →</a>
       </div>
 
-      <div class="lower-box">
-        <div class="lower-box-title">🎓 Scholarships</div>
-        <div class="lower-item"><b>GETFund:</b> Tuition & aid</div>
-        <div class="lower-item"><b>Mastercard:</b> Partner aid</div>
-        <div class="lower-item"><b>GNPC & MTN:</b> Schemes</div>
-        <a href="#deadlinesSection" class="lower-link">Portals →</a>
+      <div class="overview-tile">
+        <div class="overview-tile-title">🎓 Scholarships</div>
+        <div class="overview-line"><b>GETFund:</b> Tuition aid</div>
+        <div class="overview-line"><b>Mastercard:</b> Partner</div>
+        <div class="overview-line"><b>GNPC & MTN:</b> Schemes</div>
+        <a href="#deadlinesCard" class="overview-link">Portals →</a>
       </div>
     </section>
 
-    <!-- Expandable Wishlist & Summary Drawer -->
-    <section class="drawer-card" id="fullWishlistDrawer">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <b style="color:var(--green-dark);">⭐ Saved Wishlist & Top 3 Summary</b>
-        <span id="summaryLine" style="font-size:0.68rem; color:var(--muted);"></span>
+    <!-- Wishlist & Top 3 Drawer -->
+    <section class="detail-card" id="wishlistDrawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <b style="color:var(--green-dark);">⭐ Saved Wishlist & Top 3</b>
+        <span id="drawerSummary" style="font-size:0.64rem; color:var(--muted);"></span>
       </div>
-      <div id="fullWishlistList"></div>
-      <div id="fullTop3List" style="margin-top:6px; padding-top:6px; border-top:1px solid #f1f5f9;"></div>
-      <a id="waShareLink" href="#" target="_blank" rel="noopener" style="display:none; margin-top:8px; background:#25D366; color:#fff; text-decoration:none; padding:6px 10px; border-radius:8px; font-size:0.72rem; font-weight:700;">💬 Share on WhatsApp</a>
+      <div id="drawerWishList"></div>
+      <div id="drawerTop3List" style="margin-top:6px; padding-top:6px; border-top:1px solid #f1f5f9;"></div>
+      <a id="whatsappBtn" href="#" target="_blank" rel="noopener" style="display:none; margin-top:7px; background:#25D366; color:#fff; text-decoration:none; padding:5px 9px; border-radius:7px; font-size:0.68rem; font-weight:700;">💬 Share on WhatsApp</a>
     </section>
 
-    <!-- Deadline Tracker Section -->
-    <section class="drawer-card" id="deadlinesSection">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-        <b style="color:var(--green-dark);">🗓️ Admissions Deadline Tracker</b>
-        <select id="trackerFilter" style="width:auto; font-size:0.7rem; padding:4px 7px;">
+    <!-- Deadlines Tracker Card -->
+    <section class="detail-card" id="deadlinesCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+        <b style="color:var(--green-dark);">🗓️ Admissions Deadlines</b>
+        <select id="deadlineFilter" style="width:auto; font-size:0.66rem; padding:3px 6px; border:1px solid #cbd5e1; border-radius:6px;">
           <option value="All">All Schools</option>
         </select>
       </div>
-      <div id="trackerRows"></div>
+      <div id="deadlineRows"></div>
     </section>
   </div>
 
-  <!-- Fixed Bottom Navigation Bar -->
-  <nav class="bottom-nav" aria-label="Bottom navigation">
-    <a class="bottom-btn active" href="#top"><span>🏠</span><span>Home</span></a>
-    <a class="bottom-btn" href="#aggregateInputSection"><span>🔍</span><span>Checker</span></a>
-    <a class="bottom-btn" href="#wishlistSection"><span>💚</span><span>Wishlist</span></a>
-    <a class="bottom-btn" href="#deadlinesSection"><span>📅</span><span>Deadlines</span></a>
-    <a class="bottom-btn" href="sittings.html"><span>🔁</span><span>Sittings</span></a>
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-bar" aria-label="Bottom navigation">
+    <a href="#top" class="bottom-item active"><span>🏠</span><span>Home</span></a>
+    <a href="#inputPanel" class="bottom-item"><span>🔍</span><span>Checker</span></a>
+    <a href="#overviewStrip" class="bottom-item"><span>💚</span><span>Wishlist</span></a>
+    <a href="#deadlinesCard" class="bottom-item"><span>📅</span><span>Deadlines</span></a>
+    <a href="sittings.html" class="bottom-item"><span>🔁</span><span>Sittings</span></a>
   </nav>
 
   <script>
@@ -977,34 +1019,11 @@
       "D7 (Fail)": 7, "E8 (Fail)": 8, "F9 (Fail)": 9
     };
 
-    const UNI_BADGE_IMAGES = {
-      ug: {
-        label: "UG",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/UoG_CoA_2017.svg",
-        alt: "University of Ghana crest"
-      },
-      knust: {
-        label: "KNUST",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/KNUST-Crest.png",
-        alt: "KNUST crest"
-      },
-      ucc: {
-        label: "UCC",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Ucc-logo.webp",
-        alt: "University of Cape Coast logo"
-      },
-      ashesi: {
-        label: "Ashesi",
-        src: "https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_University_Logo.png",
-        alt: "Ashesi University logo"
-      }
-    };
-
     const DEADLINES_DATA = [
-      { university: "University of Ghana", status: "Closed", cls: "st-closed", note: "2026/2027 intake closed; check admissions.ug.edu.gh for 2027/2028." },
-      { university: "KNUST", status: "Closed", cls: "st-closed", note: "2026/2027 intake closed; check KNUST admissions portal for 2027/2028." },
-      { university: "University of Cape Coast", status: "Closed", cls: "st-closed", note: "2026/2027 intake closed; check apply.ucc.edu.gh for next cycle." },
-      { university: "Ashesi University", status: "Closing Soon", cls: "st-soon", note: "Verify current admissions cycle dates on Ashesi's portal." }
+      { university: "University of Ghana", status: "Closed", cls: "s-closed", note: "2026/2027 intake closed; check admissions.ug.edu.gh for 2027/2028." },
+      { university: "KNUST", status: "Closed", cls: "s-closed", note: "2026/2027 intake closed; check KNUST admissions portal for 2027/2028." },
+      { university: "University of Cape Coast", status: "Closed", cls: "s-closed", note: "2026/2027 intake closed; check apply.ucc.edu.gh for next cycle." },
+      { university: "Ashesi University", status: "Closing Soon", cls: "s-soon", note: "Verify current admissions dates on Ashesi's official portal." }
     ];
 
     let allRows = [];
@@ -1023,12 +1042,12 @@
       sel.value = "C4";
     });
 
-    const trackerFilter = document.getElementById("trackerFilter");
+    const dlSel = document.getElementById("deadlineFilter");
     DEADLINES_DATA.forEach(d => {
       const opt = document.createElement("option");
       opt.value = d.university;
       opt.textContent = d.university;
-      trackerFilter.appendChild(opt);
+      dlSel.appendChild(opt);
     });
 
     function escapeHtml(str) {
@@ -1039,33 +1058,15 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getUniBadgeInfo(uni) {
+    function getCrestMeta(uni) {
       const u = uni.toUpperCase();
-      if (u.includes("GHANA") || u.includes("LEGON")) return { code: "UG", badge: UNI_BADGE_IMAGES.ug };
-      if (u.includes("KNUST") || u.includes("NKRUMAH")) return { code: "KNUST", badge: UNI_BADGE_IMAGES.knust };
-      if (u.includes("CAPE COAST") || u.includes("UCC")) return { code: "UCC", badge: UNI_BADGE_IMAGES.ucc };
-      if (u.includes("ASHESI")) return { code: "Ashesi", badge: UNI_BADGE_IMAGES.ashesi };
-      if (u.includes("UEW") || u.includes("EDUCATION")) return { code: "UEW", badge: null };
-      if (u.includes("UMAT") || u.includes("MINES")) return { code: "UMaT", badge: null };
-      return { code: uni.split(/\s+/)[0] || "UNI", badge: null };
-    }
-
-    function renderUniBadgeHtml(uni) {
-      const info = getUniBadgeInfo(uni);
-      if (info.badge) {
-        return `
-          <span class="uni-crest-wrap">
-            <img class="uni-crest-img" src="${escapeHtml(info.badge.src)}" alt="${escapeHtml(info.badge.alt)}" loading="lazy" onerror="this.style.display='none'" />
-            <span class="prog-logo">${escapeHtml(info.code)}</span>
-          </span>
-        `;
-      }
-      return `<span class="prog-logo">${escapeHtml(info.code)}</span>`;
-    }
-
-    function shortCode(uni, course) {
-      const { code } = getUniBadgeInfo(uni);
-      return `${code} - ${course}`;
+      if (u.includes("GHANA") || u.includes("LEGON")) return { code: "UG", href: "#crest-ug" };
+      if (u.includes("KNUST") || u.includes("NKRUMAH")) return { code: "KNUST", href: "#crest-knust" };
+      if (u.includes("CAPE COAST") || u.includes("UCC")) return { code: "UCC", href: "#crest-ucc" };
+      if (u.includes("ASHESI")) return { code: "Ashesi", href: "#crest-ashesi" };
+      if (u.includes("UEW") || u.includes("EDUCATION")) return { code: "UEW", href: "#crest-default" };
+      if (u.includes("UMAT") || u.includes("MINES")) return { code: "UMaT", href: "#crest-default" };
+      return { code: uni.split(/\s+/)[0] || "UNI", href: "#crest-default" };
     }
 
     function saveWishlist() {
@@ -1080,20 +1081,20 @@
       render();
     }
 
-    function renderDeadlineRows() {
-      const selVal = trackerFilter.value;
-      const rows = selVal === "All" ? DEADLINES_DATA : DEADLINES_DATA.filter(d => d.university === selVal);
-      document.getElementById("trackerRows").innerHTML = rows.map(r => `
-        <div class="tracker-item-row">
+    function renderDeadlines() {
+      const val = dlSel.value;
+      const rows = val === "All" ? DEADLINES_DATA : DEADLINES_DATA.filter(d => d.university === val);
+      document.getElementById("deadlineRows").innerHTML = rows.map(r => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid #f1f5f9;">
           <div>
             <div style="font-weight:700; color:#111827;">${escapeHtml(r.university)}</div>
-            <div style="font-size:0.68rem; color:var(--muted);">${escapeHtml(r.note)}</div>
+            <div style="font-size:0.64rem; color:var(--muted);">${escapeHtml(r.note)}</div>
           </div>
-          <span class="status-tag ${r.cls}">${escapeHtml(r.status)}</span>
+          <span class="status-pill ${r.cls}">${escapeHtml(r.status)}</span>
         </div>
       `).join("");
     }
-    trackerFilter.addEventListener("change", renderDeadlineRows);
+    dlSel.addEventListener("change", renderDeadlines);
 
     function updateCalcPreview() {
       const pts = ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3"]
@@ -1112,7 +1113,7 @@
       const checkCores = document.getElementById("useCoreCheck").checked;
       const hasFailedCore = checkCores && ["chkEng", "chkMath", "chkSci"]
         .some(id => document.getElementById(id).value.includes("Fail"));
-      document.getElementById("coreWarning").style.display = hasFailedCore ? "block" : "none";
+      document.getElementById("coreAlert").style.display = hasFailedCore ? "block" : "none";
 
       const base = allRows.filter(r => {
         if (uni !== "All Universities" && r.University !== uni) return false;
@@ -1129,19 +1130,19 @@
         .filter(r => r.Cutoff < agg && (agg - r.Cutoff) <= 2)
         .sort((a, b) => (agg - a.Cutoff) - (agg - b.Cutoff) || a.University.localeCompare(b.University));
 
-      document.getElementById("statAgg").textContent = agg;
-      document.getElementById("statMatched").textContent = currentQualified.length;
-      document.getElementById("statWish").textContent = wishlist.length;
+      document.getElementById("metricAgg").textContent = agg;
+      document.getElementById("metricMatched").textContent = currentQualified.length;
+      document.getElementById("metricWish").textContent = wishlist.length;
       document.getElementById("matchedBadge").textContent = `${currentQualified.length} found`;
-      document.getElementById("summaryLine").textContent = `Agg ${agg} • ${currentNear.length} near-match`;
+      document.getElementById("drawerSummary").textContent = `Agg ${agg} • ${currentNear.length} near-match`;
 
       const pct = Math.min(100, Math.round((wishlist.length / 6) * 100));
-      document.getElementById("trackerSavedLabel").textContent = `Saved • ${wishlist.length} programmes`;
-      document.getElementById("trackerProgressBar").style.width = `${pct}%`;
-      document.getElementById("trackerPctLabel").textContent = `${pct}% shortlisted`;
+      document.getElementById("trackerSavedText").textContent = `Saved • ${wishlist.length} programmes`;
+      document.getElementById("trackerFill").style.width = `${pct}%`;
+      document.getElementById("trackerPct").textContent = `${pct}% shortlisted`;
 
       const mGrid = document.getElementById("matchedGrid");
-      const noM = document.getElementById("noMatchedNote");
+      const noM = document.getElementById("noMatchedText");
       if (!currentQualified.length) {
         mGrid.innerHTML = "";
         noM.style.display = "block";
@@ -1150,21 +1151,25 @@
         mGrid.innerHTML = currentQualified.slice(0, 6).map(r => {
           const buf = r.Cutoff - agg;
           const bufText = buf > 0 ? `${buf} pt buffer` : "At cut-off";
+          const meta = getCrestMeta(r.University);
           const idStr = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
           const saved = wishlist.includes(idStr);
           return `
-            <div class="prog-card">
+            <div class="program-card">
               <div>
-                <div class="prog-logo-row">
-                  ${renderUniBadgeHtml(r.University)}
-                  <span style="font-size:0.72rem; color:#9ca3af;">🔖</span>
+                <div class="card-top-crests">
+                  <div class="crest-badge-group">
+                    <svg viewBox="0 0 32 32"><use href="${meta.href}"></use></svg>
+                    <span class="crest-code">${escapeHtml(meta.code)}</span>
+                  </div>
+                  <span style="font-size:0.68rem; color:#9ca3af;">🔖</span>
                 </div>
-                <div class="prog-code">${escapeHtml(shortCode(r.University, r.Course))}</div>
-                <div class="prog-uni">${escapeHtml(r.University)}</div>
+                <div class="program-name">${escapeHtml(meta.code)} - ${escapeHtml(r.Course)}</div>
+                <div class="program-school">${escapeHtml(r.University)}</div>
               </div>
               <div>
-                <div class="prog-cutoff-tag">Cut-off ≤ ${r.Cutoff} | ${bufText}</div>
-                <button type="button" class="btn-save-card ${saved ? "saved" : ""}" onclick='toggleSave(${JSON.stringify(idStr)})'>
+                <div class="cutoff-chip">Cut-off ≤ ${r.Cutoff} | ${bufText}</div>
+                <button type="button" class="btn-save ${saved ? "is-saved" : ""}" onclick='toggleSave(${JSON.stringify(idStr)})'>
                   ${saved ? "✓ Saved" : "+ Save"}
                 </button>
               </div>
@@ -1174,7 +1179,7 @@
       }
 
       const nGrid = document.getElementById("nearGrid");
-      const noN = document.getElementById("noNearNote");
+      const noN = document.getElementById("noNearText");
       if (!currentNear.length) {
         nGrid.innerHTML = "";
         noN.style.display = "block";
@@ -1183,21 +1188,25 @@
         nGrid.innerHTML = currentNear.slice(0, 4).map(r => {
           const gap = agg - r.Cutoff;
           const gapText = gap === 1 ? "1 pt short" : "2 pts short";
+          const meta = getCrestMeta(r.University);
           const idStr = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
           const saved = wishlist.includes(idStr);
           return `
-            <div class="prog-card near">
+            <div class="program-card near-match">
               <div>
-                <div class="prog-logo-row">
-                  ${renderUniBadgeHtml(r.University)}
-                  <span style="font-size:0.72rem; color:#d97706;">🔖</span>
+                <div class="card-top-crests">
+                  <div class="crest-badge-group">
+                    <svg viewBox="0 0 32 32"><use href="${meta.href}"></use></svg>
+                    <span class="crest-code">${escapeHtml(meta.code)}</span>
+                  </div>
+                  <span style="font-size:0.68rem; color:#d97706;">🔖</span>
                 </div>
-                <div class="prog-code">${escapeHtml(shortCode(r.University, r.Course))}</div>
-                <div class="prog-uni">${escapeHtml(r.University)}</div>
+                <div class="program-name">${escapeHtml(meta.code)} - ${escapeHtml(r.Course)}</div>
+                <div class="program-school">${escapeHtml(r.University)}</div>
               </div>
               <div>
-                <div class="prog-cutoff-tag">Cut-off ≤ ${r.Cutoff} | ${gapText}</div>
-                <button type="button" class="btn-save-card ${saved ? "saved" : ""}" onclick='toggleSave(${JSON.stringify(idStr)})'>
+                <div class="cutoff-chip">Cut-off ≤ ${r.Cutoff} | ${gapText}</div>
+                <button type="button" class="btn-save ${saved ? "is-saved" : ""}" onclick='toggleSave(${JSON.stringify(idStr)})'>
                   ${saved ? "✓ Saved" : "+ Save"}
                 </button>
               </div>
@@ -1206,40 +1215,39 @@
         }).join("");
       }
 
-      const miniWish = document.getElementById("miniWishlistBody");
-      const fullWish = document.getElementById("fullWishlistList");
-      const waLink = document.getElementById("waShareLink");
-
+      const miniWish = document.getElementById("miniWishBox");
+      const drawerWish = document.getElementById("drawerWishList");
+      const waBtn = document.getElementById("whatsappBtn");
       if (!wishlist.length) {
-        miniWish.innerHTML = `<div class="lower-item">No saved courses yet.</div>`;
-        fullWish.innerHTML = `<div style="color:var(--muted);">Tap <b>+ Save</b> on any course card to build your wishlist.</div>`;
-        waLink.style.display = "none";
+        miniWish.innerHTML = `<div class="overview-line">No saved courses yet.</div>`;
+        drawerWish.innerHTML = `<div style="color:var(--muted);">Tap <b>+ Save</b> on any program card to add it to your wishlist.</div>`;
+        waBtn.style.display = "none";
       } else {
-        miniWish.innerHTML = wishlist.slice(0, 2).map((w, i) => `<div class="lower-item">${i + 1}. ${escapeHtml(w.split(" (Cut-off")[0])}</div>`).join("");
-        fullWish.innerHTML = wishlist.map((w, i) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:4px 0;">
+        miniWish.innerHTML = wishlist.slice(0, 2).map((w, i) => `<div class="overview-line">${i + 1}. ${escapeHtml(w.split(" (Cut-off")[0])}</div>`).join("");
+        drawerWish.innerHTML = wishlist.map((w, i) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:3px 0;">
             <span><b>${i + 1}.</b> ${escapeHtml(w)}</span>
-            <button type="button" onclick='wishlist.splice(${i},1); saveWishlist(); render();' style="border:none; background:none; cursor:pointer; font-size:0.72rem;">✕</button>
+            <button type="button" onclick='wishlist.splice(${i},1); saveWishlist(); render();' style="border:none; background:none; cursor:pointer; font-size:0.68rem;">✕</button>
           </div>
         `).join("");
-        const msg = `My University Wishlist (Agg ${agg}):\n` + wishlist.map((w, i) => `${i + 1}. ${w}`).join("\n");
-        waLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
-        waLink.style.display = "inline-block";
+        const text = `My University Wishlist (Agg ${agg}):\n` + wishlist.map((w, i) => `${i + 1}. ${w}`).join("\n");
+        waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        waBtn.style.display = "inline-block";
       }
 
-      const fullTop3 = document.getElementById("fullTop3List");
+      const drawerTop3 = document.getElementById("drawerTop3List");
       if (!currentQualified.length) {
-        fullTop3.innerHTML = `<div style="color:var(--muted); font-size:0.7rem;">No top 3 matches for current filters.</div>`;
+        drawerTop3.innerHTML = `<div style="color:var(--muted); font-size:0.66rem;">No top 3 matches for current filters.</div>`;
       } else {
-        fullTop3.innerHTML = `<div style="font-weight:700; font-size:0.7rem; margin-bottom:2px;">Top 3 Matches:</div>` +
-          currentQualified.slice(0, 3).map((r, i) => `<div style="font-size:0.72rem;">${i + 1}. ${escapeHtml(r.University)} — ${escapeHtml(r.Course)} (≤ ${r.Cutoff})</div>`).join("");
+        drawerTop3.innerHTML = `<div style="font-weight:700; font-size:0.66rem; margin-bottom:2px;">Top 3 Matches:</div>` +
+          currentQualified.slice(0, 3).map((r, i) => `<div style="font-size:0.68rem;">${i + 1}. ${escapeHtml(r.University)} — ${escapeHtml(r.Course)} (≤ ${r.Cutoff})</div>`).join("");
       }
     }
 
-    const uniMain = document.getElementById("uniSelect");
-    const uniMirror = document.getElementById("uniMirrorSelect");
-    uniMain.addEventListener("change", () => { uniMirror.value = uniMain.value; render(); });
-    uniMirror.addEventListener("change", () => { uniMain.value = uniMirror.value; render(); });
+    const uniA = document.getElementById("uniSelect");
+    const uniB = document.getElementById("uniMirror");
+    uniA.addEventListener("change", () => { uniB.value = uniA.value; render(); });
+    uniB.addEventListener("change", () => { uniA.value = uniB.value; render(); });
 
     const savedSittingAgg = localStorage.getItem("pendyn_sitting_agg");
     if (savedSittingAgg) {
@@ -1255,39 +1263,39 @@
     ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3"].forEach(id => {
       document.getElementById(id).addEventListener("change", updateCalcPreview);
     });
-    document.getElementById("toggleDetailsBtn").addEventListener("click", () => {
-      const box = document.getElementById("extraOptionsBox");
-      box.style.display = box.style.display === "none" ? "block" : "none";
+    document.getElementById("detailsBtn").addEventListener("click", () => {
+      const el = document.getElementById("detailsDrawer");
+      el.style.display = el.style.display === "none" ? "block" : "none";
     });
     document.getElementById("useCalcCheck").addEventListener("change", e => {
-      document.getElementById("calcPanel").style.display = e.target.checked ? "block" : "none";
+      document.getElementById("calcBox").style.display = e.target.checked ? "block" : "none";
       updateCalcPreview();
     });
     document.getElementById("useCoreCheck").addEventListener("change", e => {
-      document.getElementById("corePanel").style.display = e.target.checked ? "block" : "none";
+      document.getElementById("coreBox").style.display = e.target.checked ? "block" : "none";
       render();
     });
     document.getElementById("applyCalcBtn").addEventListener("click", () => {
       document.getElementById("aggInput").value = updateCalcPreview();
       render();
     });
-    document.getElementById("sampleTrigger").addEventListener("click", () => {
+    document.getElementById("sampleBtn").addEventListener("click", () => {
       document.getElementById("aggInput").value = 14;
       render();
     });
-    document.getElementById("resetInlineBtn").addEventListener("click", () => {
+    document.getElementById("resetBtn").addEventListener("click", () => {
       document.getElementById("aggInput").value = 12;
-      uniMain.value = "All Universities";
-      uniMirror.value = "All Universities";
+      uniA.value = "All Universities";
+      uniB.value = "All Universities";
       document.getElementById("catSelect").value = "All Fields";
       document.getElementById("searchInput").value = "";
       render();
     });
-    document.getElementById("searchFocusBtn").addEventListener("click", () => {
+    document.getElementById("searchBtn").addEventListener("click", () => {
       document.getElementById("searchInput").focus();
       render();
     });
-    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+    document.getElementById("csvBtn").addEventListener("click", () => {
       if (!currentQualified.length) return;
       const lines = ["University,Course,Category,Cutoff"];
       currentQualified.forEach(r => {
@@ -1333,7 +1341,7 @@
       }).filter(r => r.University && r.Course && !isNaN(r.Cutoff));
     }
 
-    renderDeadlineRows();
+    renderDeadlines();
     updateCalcPreview();
     fetch("cutoffs.csv")
       .then(res => {
@@ -1345,7 +1353,7 @@
         const unis = [...new Set(allRows.map(r => r.University))].sort();
         const cats = [...new Set(allRows.map(r => r.Category).filter(Boolean))].sort();
         unis.forEach(u => {
-          [uniMain, uniMirror].forEach(sel => {
+          [uniA, uniB].forEach(sel => {
             const o = document.createElement("option");
             o.value = u;
             o.textContent = u;
