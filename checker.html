@@ -7,21 +7,23 @@
   <meta name="description" content="Check your WASSCE Best 6 aggregate, explore Ghanaian university cut-off points (UG, KNUST, UCC, Ashesi), filter courses, save a wishlist, and share via WhatsApp." />
   <style>
     :root {
-      --green-dark: #1b5e20;
-      --green-main: #2e7d32;
-      --green-light: #c8e6c9;
-      --green-bg: #f1f8f5;
-      --amber-dark: #e65100;
-      --amber-main: #f57f17;
-      --amber-light: #ffe082;
-      --amber-bg: #fffdf5;
-      --bg: #f8f9fa;
+      --green-dark: #14532d;
+      --green-main: #1f7a3e;
+      --green-mid: #2e7d32;
+      --green-light: #bbf7d0;
+      --green-bg: #f0fdf4;
+      --amber-dark: #b45309;
+      --amber-main: #d97706;
+      --amber-light: #fde68a;
+      --amber-bg: #fffbeb;
+      --bg: #f3f6f4;
       --card: #ffffff;
-      --border: #e0e0e0;
-      --text: #222222;
-      --muted: #666666;
+      --border: #e2e8e4;
+      --text: #1e293b;
+      --muted: #64748b;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -32,245 +34,215 @@
     .container {
       max-width: 700px;
       margin: 0 auto;
-      padding: 12px 14px 40px;
+      padding: 12px 14px 44px;
     }
-    /* Horizontal Slide Bar */
+
+    /* Hero & Profile Card */
+    .hero-card {
+      background: linear-gradient(135deg, #14532d 0%, #1f7a3e 65%, #2e7d32 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.14);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      object-fit: cover;
+      background: #ffffff;
+      flex: 0 0 auto;
+    }
+    .profile-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .profile-handle {
+      font-size: 0.78rem;
+      color: #dcfce7;
+      margin-top: 2px;
+    }
+    .profile-bio {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      color: #f0fdf4;
+    }
+
+    /* Compact Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .notice-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: #78350f;
+    }
+    .disclaimer-strip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: #475569;
+    }
+
+    /* Horizontal Slide-Right Bar */
     .slide-nav {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 4px 2px 10px;
-      margin-bottom: 6px;
+      padding: 2px 2px 10px;
+      margin-bottom: 4px;
     }
     .slide-nav::-webkit-scrollbar { display: none; }
     .slide-pill {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
+      gap: 5px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
-      border: 1px solid var(--green-light);
-      background: #fff;
+      background: #ffffff;
       color: var(--green-dark);
+      border: 1px solid var(--green-light);
       white-space: nowrap;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
     .slide-pill.featured {
       background: var(--green-main);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--green-main);
     }
-    .slide-pill:active { transform: scale(0.97); }
 
-    /* Profile Header */
-    .profile-header-container { margin-bottom: 1.6rem; }
-    .profile-banner {
-      width: 100%;
-      height: 135px;
-      background: linear-gradient(135deg, rgba(27,94,32,0.75), rgba(46,125,50,0.75)),
-                  url('https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg');
-      background-size: cover;
-      background-position: center;
-      border-radius: 12px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-    }
-    .profile-avatar-wrapper {
-      display: flex;
-      justify-content: center;
-      margin-top: -45px;
-    }
-    .profile-avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      object-fit: cover;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-      background: #fff;
-    }
-    .profile-info { text-align: center; margin-top: 8px; }
-    .profile-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--green-dark);
-      margin: 0;
-    }
-    .profile-handle { font-size: 0.82rem; color: var(--muted); margin: 2px 0 6px; }
-    .profile-bio {
-      font-size: 0.84rem;
-      color: #444;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-    /* Banners & Cards */
-    .deadline-card {
-      background: #fff8e1;
-      border-left: 5px solid #f57f17;
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-bottom: 1.2rem;
-      font-size: 0.85rem;
-      color: #5d4037;
-    }
-    .tracker-item {
+    /* Headings & Captions */
+    .section-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #eeeeee;
+      align-items: baseline;
+      gap: 8px;
+      margin: 14px 0 4px;
     }
-    .tracker-item:last-child { border-bottom: none; }
-    .tracker-uni {
-      font-size: 0.88rem;
+    h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .count-pill {
+      font-size: 0.72rem;
       font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
       color: var(--green-dark);
-      margin-bottom: 2px;
+      white-space: nowrap;
     }
-    .tracker-note {
+    .count-pill.amber {
+      background: #fef3c7;
+      color: var(--amber-dark);
+    }
+    .caption {
+      margin: 0 0 8px;
       font-size: 0.78rem;
       color: var(--muted);
     }
-    .status-badge {
-      flex: 0 0 auto;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .status-open {
-      background: #e8f5e9;
-      color: var(--green-dark);
-      border: 1px solid var(--green-light);
-    }
-    .status-soon {
-      background: #fff8e1;
-      color: var(--amber-dark);
-      border: 1px solid var(--amber-light);
-    }
-    .status-closed {
-      background: #f5f5f5;
-      color: #555555;
-      border: 1px solid #dddddd;
-    }
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 1.2rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .advisor-card {
-      background: var(--green-bg);
-      border-left: 5px solid var(--green-main);
-      padding: 14px;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-    }
-    .advisor-card h4 { margin: 0 0 6px; color: var(--green-dark); }
-    .info-box {
-      background: #f9f9f9;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .info-box h4 { margin: 0 0 4px; color: var(--green-dark); font-size: 0.95rem; }
-    .info-box p { margin: 3px 0; font-size: 0.84rem; }
-    h3 {
-      font-size: 1.12rem;
-      margin: 1.2rem 0 6px;
-      color: #111;
-    }
-    .caption { font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
-    /* Campus 2x2 Grid */
-    .campus-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 1rem;
-    }
-    .campus-card {
-      background: #fff;
-      padding: 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--green-dark);
-    }
-    .campus-card img {
-      width: 100%;
-      height: 95px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-bottom: 4px;
-      display: block;
-    }
-    /* Controls */
+
+    /* Form Controls */
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     button {
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border-radius: 8px;
-      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: #ffffff;
       color: var(--text);
     }
     button:active { transform: scale(0.98); }
     .btn-primary {
       background: var(--green-main);
-      color: #fff;
+      color: #ffffff;
       border: none;
     }
     .btn-primary:hover { background: var(--green-dark); }
     .btn-whatsapp {
       display: inline-block;
       background: #25D366;
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
+      padding: 9px 14px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       margin-top: 8px;
     }
     .btn-small {
-      padding: 4px 8px;
-      font-size: 0.76rem;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      border-radius: 7px;
     }
     label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
       margin-bottom: 4px;
-      color: #333;
     }
     input[type="number"], input[type="text"], select {
       width: 100%;
       padding: 9px 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
       margin-bottom: 10px;
     }
     .grid-2 {
@@ -285,113 +257,203 @@
     }
     details {
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 8px 12px;
-      background: #fafafa;
-      margin-top: 4px;
+      background: #f8fafc;
     }
     summary {
       cursor: pointer;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #333;
-      padding: 4px 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
     }
     .warning-box {
-      background: #fff3cd;
-      border-left: 5px solid #ffb300;
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
       padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
-      color: #5d4037;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: #78350f;
     }
-    /* Metrics */
-    .metric-container {
-      display: flex;
+
+    /* Green 3-Stat Summary Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #14532d 0%, #1f7a3e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 12px 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(20, 83, 45, 0.14);
     }
-    .metric-box {
-      flex: 1;
-      background: #fff;
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .stat-cell {
       text-align: center;
+      padding: 2px 4px;
     }
-    .metric-box p {
-      margin: 0;
-      color: var(--muted);
+    .stat-cell + .stat-cell {
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-label {
       font-size: 0.68rem;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #bbf7d0;
       font-weight: 700;
     }
-    .metric-box h3 {
-      margin: 4px 0 0;
-      color: var(--green-main);
-      font-size: 1.25rem;
+    .stat-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 2px 0;
+      line-height: 1.1;
     }
-    /* Course 2x2 Grid */
+    .stat-sub {
+      font-size: 0.68rem;
+      color: #dcfce7;
+    }
+
+    .advisor-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-light);
+      border-left: 4px solid var(--green-main);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+    .advisor-box h4 {
+      margin: 0 0 5px;
+      font-size: 0.92rem;
+      color: var(--green-dark);
+    }
+
+    /* 2-Column Program Cards */
     .course-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .course-card {
-      background: #fff;
-      border: 1.5px solid var(--green-light);
-      border-top: 4px solid var(--green-main);
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-top: 3px solid var(--green-main);
+      border-radius: 12px;
       padding: 10px;
-      border-radius: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 125px;
+      min-height: 132px;
     }
-    .course-card.near-match {
+    .course-card.near-card {
       background: var(--amber-bg);
-      border: 1.5px solid var(--amber-light);
-      border-top: 4px solid var(--amber-main);
+      border-color: var(--amber-light);
+      border-top-color: var(--amber-main);
     }
     .course-uni {
+      font-size: 0.72rem;
+      font-weight: 800;
       color: var(--green-dark);
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .course-card.near-match .course-uni {
+    .course-card.near-card .course-uni {
       color: var(--amber-dark);
     }
     .course-title {
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
       line-height: 1.25;
+      margin-bottom: 6px;
     }
     .course-meta {
       font-size: 0.68rem;
       color: var(--muted);
       margin-bottom: 3px;
     }
-    .course-status {
-      font-size: 0.7rem;
+    .badge-inline {
+      display: inline-block;
+      font-size: 0.68rem;
       font-weight: 700;
-      color: var(--green-main);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: var(--green-dark);
       margin-bottom: 6px;
     }
-    .course-card.near-match .course-status {
+    .course-card.near-card .badge-inline {
+      background: #fef3c7;
       color: var(--amber-dark);
     }
+
+    /* Deadline Tracker & Lower Cards */
+    .tracker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+    }
+    .tracker-row:last-child { border-bottom: none; }
+    .status-pill {
+      flex: 0 0 auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-closed { background: #f1f5f9; color: #475569; }
+    .pill-soon { background: #fef3c7; color: var(--amber-dark); }
+    .pill-open { background: #dcfce7; color: var(--green-dark); }
+
+    .campus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .campus-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      background: #ffffff;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .campus-tile img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-mini {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+    .info-mini:last-child { margin-bottom: 0; }
+    .info-mini h4 { margin: 0 0 3px; font-size: 0.86rem; color: var(--green-dark); }
+    .info-mini p { margin: 2px 0; color: #334155; font-size: 0.76rem; }
+
     .wish-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       padding: 6px 0;
-      border-bottom: 1px solid #eee;
-      font-size: 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.82rem;
     }
     .wish-item:last-child { border-bottom: none; }
     .rem-item {
@@ -400,107 +462,69 @@
       align-items: center;
       gap: 8px;
       padding: 6px 0;
-      border-bottom: 1px solid #eee;
-      font-size: 0.8rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.78rem;
     }
     .error-banner {
-      background: #fdecea;
-      border-left: 5px solid #d32f2f;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      color: #b71c1c;
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #991b1b;
       margin-bottom: 12px;
       display: none;
     }
-    hr { border: none; border-top: 1px solid #e5e5e5; margin: 16px 0; }
     footer {
       text-align: center;
-      color: #777;
-      font-size: 0.8rem;
-      margin-top: 20px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 18px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Profile Header -->
-    <div class="profile-header-container">
-      <div class="profile-banner"></div>
-      <div class="profile-avatar-wrapper">
+    <!-- Hero Header -->
+    <div class="hero-card">
+      <div class="hero-top">
+        <span class="hero-tag">🇬🇭 Ghana • 2027 Admissions Hub</span>
+        <span class="hero-tag">WASSCE Best 6</span>
+      </div>
+      <div class="hero-main">
         <img class="profile-avatar" src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="Pendyn University Checker" />
+        <div>
+          <h1 class="profile-title">Pendyn's University Checker</h1>
+          <div class="profile-handle">@pendyn.2027 • Aggregate & Cut-Off Explorer</div>
+        </div>
       </div>
-      <div class="profile-info">
-        <h1 class="profile-title">🎓 Pendyn's University Checker</h1>
-        <div class="profile-handle">@pendyn.2027 • Official Admissions Hub</div>
-        <p class="profile-bio">Your companion for checking WASSCE aggregates, exploring Ghanaian university campuses, and reviewing 2027 program cut-offs! 🇬🇭✨</p>
-      </div>
+      <p class="profile-bio">Check your Best 6 WASSCE aggregate, compare cut-off points, spot 1–2 point near-matches, and save your shortlist.</p>
     </div>
 
-    <div class="deadline-card">
-      <b>📅 2027 Admissions Tracker:</b> Main 2026/2027 undergraduate windows at major public universities have closed, and upcoming 2027/2028 dates are awaiting official releases. Always confirm directly with each school's admissions portal.
-    </div>
-
-    <!-- Step 5: Application Deadline Tracker -->
-    <div class="section-card" id="deadlineTrackerCard">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-        <h4 style="margin:0; color:var(--green-dark);">🗓️ Application Window Status Tracker</h4>
-        <span style="font-size:0.72rem; color:var(--muted); font-weight:600;">Update in DEADLINES_DATA</span>
-      </div>
-      <label for="trackerUniFilter">Filter Tracker by Institution:</label>
-      <select id="trackerUniFilter" style="margin-bottom:8px;">
-        <option value="All">All Tracked Institutions</option>
-      </select>
-      <div id="deadlineTrackerList"></div>
+    <div class="notice-banner">
+      <b>📅 Admissions Note:</b> Main 2026/2027 windows at major public universities have closed, and 2027/2028 dates are awaiting official releases. Always confirm directly with each university portal.
     </div>
 
     <div id="errorBox" class="error-banner"></div>
 
-    <!-- Campus Gallery -->
-    <h3>🏛️ Explore Campus Photos & Vibes</h3>
-    <p class="caption">Snapshots of major Ghanaian universities:</p>
-    <div class="campus-grid">
-      <div class="campus-card">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg" alt="University of Ghana Legon" loading="lazy" />
-        University of Ghana (Legon)
-      </div>
-      <div class="campus-card">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ashesi_Todd_%26_Ruth_Warren_Library.jpg" alt="Ashesi University" loading="lazy" />
-        Ashesi University
-      </div>
-      <div class="campus-card">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="KNUST Kumasi" loading="lazy" />
-        KNUST (Kumasi)
-      </div>
-      <div class="campus-card">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/University_of_Cape_Coast_01.jpg" alt="University of Cape Coast" loading="lazy" />
-        University of Cape Coast
-      </div>
-    </div>
-
-    <hr />
-
-    <!-- Section 1: Inputs -->
-    <h3>1️⃣ Enter Aggregate & Choose University</h3>
-
-    <!-- Slide-right quick bar right before aggregate input card -->
-    <nav class="slide-nav" aria-label="Quick navigation and multi-sitting page">
-      <a class="slide-pill" href="#aggregate-card">🎯 Aggregate Input</a>
+    <!-- Slide-Right Navigation Bar right above Aggregate Input Card -->
+    <nav class="slide-nav" aria-label="Slide right for multi-sitting and sections">
+      <a class="slide-pill" href="#aggregate-card">🎯 Aggregate</a>
       <a class="slide-pill featured" href="sittings.html">🔁 Multi-Sitting (WASSCE + NOVDEC) →</a>
+      <a class="slide-pill" href="#matchedSection">✅ Matched</a>
+      <a class="slide-pill" href="#nearMatchSection">🎯 Near-Match</a>
       <a class="slide-pill" href="#deadlineTrackerCard">🗓️ Deadlines</a>
-      <a class="slide-pill" href="#advisorCard">💬 Summary</a>
-      <a class="slide-pill" href="#matchedHeading">✅ Matched Courses</a>
-      <a class="slide-pill" href="#nearMatchHeading">🎯 Near-Matches</a>
-      <a class="slide-pill" href="#wishlistContainer">⭐ Wishlist</a>
+      <a class="slide-pill" href="#wishlistCard">⭐ Wishlist</a>
     </nav>
 
-    <div class="section-card" id="aggregate-card">
+    <!-- Aggregate Input Card -->
+    <div class="card" id="aggregate-card">
       <div class="btn-row">
         <button type="button" id="sampleBtn">🧪 Sample (Agg 14)</button>
         <button type="button" id="resetBtn">🔄 Reset</button>
       </div>
 
-      <label for="aggInput">Your Best 6 WASSCE Aggregate (6 to 36)</label>
+      <label for="aggInput">Your Best 6 WASSCE Aggregate (6 to 36 — lower is better)</label>
       <input type="number" id="aggInput" min="6" max="36" step="1" value="6" />
 
       <div class="grid-2">
@@ -514,13 +538,13 @@
         </div>
       </div>
 
-      <label for="searchInput">🔍 Search Course Name (Optional)</label>
-      <input type="text" id="searchInput" placeholder="e.g., Computer science, Nursing, Building Technology" />
+      <label for="searchInput">🔍 Search Course Name</label>
+      <input type="text" id="searchInput" placeholder="e.g., Computer Science, Nursing, Building Technology" />
 
       <details>
-        <summary>More options: Subject calculator & core check</summary>
+        <summary>More options: Subject calculator & core pass check</summary>
         <div style="margin-top: 10px;">
-          <label style="display:flex; align-items:center; gap:6px; font-weight:600;">
+          <label style="display:flex; align-items:center; gap:6px; font-weight:700;">
             <input type="checkbox" id="useCalcCheck" /> Calculate aggregate from 3 cores + 3 electives
           </label>
           <div id="calcPanel" style="display:none; margin-top:8px;">
@@ -538,8 +562,8 @@
             <button type="button" class="btn-primary" id="applyCalcBtn" style="width:100%;">Apply Calculated Aggregate</button>
           </div>
 
-          <label style="display:flex; align-items:center; gap:6px; font-weight:600; margin-top:12px;">
-            <input type="checkbox" id="useCoreCheck" /> Check core subject pass grades (C6+ check)
+          <label style="display:flex; align-items:center; gap:6px; font-weight:700; margin-top:12px;">
+            <input type="checkbox" id="useCoreCheck" /> Check core pass grades (C6 or better)
           </label>
           <div id="corePanel" style="display:none; margin-top:8px;">
             <div class="grid-3">
@@ -552,122 +576,158 @@
       </details>
     </div>
 
-    <!-- Section 2: Summary & Metrics -->
-    <h3>2️⃣ Aggregate Summary & Cut-Off Comparison</h3>
+    <!-- Disclaimer & Green 3-Stat Summary Strip -->
+    <div class="disclaimer-strip">
+      <b>Disclaimer:</b> Cut-off scores and program availability shown are for reference guidance and may shift each cycle. Verify final requirements with each university.
+    </div>
+
     <div id="coreWarning" class="warning-box" style="display:none;">
-      ⚠️ <b>Core Prerequisite Notice:</b> One or more selected core subjects is marked D7, E8, or F9. Most degree programs require C6 or better in core subjects.
+      ⚠️ <b>Core Prerequisite Notice:</b> A core grade below C6 is selected. Most degree programs require C6 or better in core subjects.
     </div>
 
-    <div class="info-box" style="background:#fffdf5; border-left:4px solid #f57f17;">
-      <h4>📌 Official Admissions Disclaimer</h4>
-      <p>Cut-off aggregates and program availability shown here are for guidance based on reference data and may change each admission cycle. Always confirm requirements and official deadlines directly with each university before applying.</p>
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-label">Your Agg</div>
+        <div class="stat-value" id="metricAgg">6</div>
+        <div class="stat-sub">Best 6</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Matched</div>
+        <div class="stat-value" id="metricMatched">0</div>
+        <div class="stat-sub">Programs</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Wishlist</div>
+        <div class="stat-value" id="metricWish">0</div>
+        <div class="stat-sub">Saved</div>
+      </div>
     </div>
 
-    <div class="advisor-card" id="advisorCard">
+    <div class="advisor-box" id="advisorCard">
       <h4 id="advisorTitle">💬 Summary for Aggregate 6</h4>
       <div id="advisorBody">Loading cut-off data...</div>
     </div>
 
-    <div class="metric-container">
-      <div class="metric-box"><p>🎯 Aggregate</p><h3 id="metricAgg">6</h3></div>
-      <div class="metric-box"><p>✅ Matched</p><h3 id="metricMatched">0</h3></div>
-      <div class="metric-box"><p>⭐ Wishlist</p><h3 id="metricWish">0</h3></div>
-    </div>
-
-    <!-- Section 3: Matched Programs -->
-    <h3 id="matchedHeading">3️⃣ Matched University Programs (0)</h3>
-    <p class="caption">Comparison shows how many aggregate points of buffer you have relative to each listed cut-off:</p>
-    <div class="section-card">
-      <div id="courseGrid" class="course-grid"></div>
-      <div id="noMatchesMsg" style="display:none; font-size:0.88rem; color:#555; padding:8px 0;">
-        No programs match your current aggregate, core grades, or filters.
+    <!-- Matched Programs (2-Column Grid) -->
+    <div id="matchedSection">
+      <div class="section-header">
+        <h3>✅ Matched Programs</h3>
+        <span class="count-pill" id="matchedCountBadge">0 found</span>
       </div>
-
-      <details id="remainingDetails" style="display:none; margin-top:10px;">
-        <summary id="remainingSummary">View remaining matched programs...</summary>
-        <div id="remainingList" style="margin-top:8px;"></div>
-      </details>
-
-      <div style="margin-top:12px;">
-        <button type="button" class="btn-primary" id="downloadCsvBtn" style="width:100%;">📥 Download Matched Programs (CSV)</button>
+      <p class="caption">Cut-off at or above your aggregate, sorted by competitiveness:</p>
+      <div class="card">
+        <div id="courseGrid" class="course-grid"></div>
+        <div id="noMatchesMsg" style="display:none; font-size:0.84rem; color:#475569; padding:6px 0;">
+          No programs match your current aggregate, core grades, or filters.
+        </div>
+        <details id="remainingDetails" style="display:none; margin-top:8px;">
+          <summary id="remainingSummary">View remaining matched programs...</summary>
+          <div id="remainingList" style="margin-top:8px;"></div>
+        </details>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn-primary" id="downloadCsvBtn" style="width:100%;">📥 Download Matched Programs (CSV)</button>
+        </div>
       </div>
     </div>
 
-    <!-- Section 3B: Near-Match Programs -->
-    <h3 id="nearMatchHeading">🎯 Near-Match Programs (1–2 Points Away) (0)</h3>
-    <p class="caption">Programs you are just 1 or 2 aggregate points short of—great for exploring resit options or close alternatives:</p>
-    <div class="section-card">
-      <div id="nearMatchGrid" class="course-grid"></div>
-      <div id="noNearMatchesMsg" style="display:none; font-size:0.88rem; color:#555; padding:8px 0;">
-        No near-match programs within 1–2 points under your current filters.
+    <!-- Near-Match Programs: 1-2 Pts Away (2-Column Grid) -->
+    <div id="nearMatchSection">
+      <div class="section-header">
+        <h3>🎯 Near-Match Programs (1–2 Pts Away)</h3>
+        <span class="count-pill amber" id="nearCountBadge">0 close</span>
       </div>
-
-      <details id="nearRemainingDetails" style="display:none; margin-top:10px;">
-        <summary id="nearRemainingSummary">View remaining near-match programs...</summary>
-        <div id="nearRemainingList" style="margin-top:8px;"></div>
-      </details>
-    </div>
-
-    <!-- Section 4: Wishlist & Top 3 -->
-    <h3>4️⃣ Your Saved Wishlist & Top 3 Choices</h3>
-    <p class="caption">Review saved programs and share your list via WhatsApp:</p>
-    <div class="section-card">
-      <h4 style="margin:0 0 8px;">⭐ Bookmarked Wishlist</h4>
-      <div id="wishlistContainer"></div>
-      <a id="wishWhatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener" style="display:none;">💬 Share Wishlist via WhatsApp</a>
-
-      <hr />
-      <h4 style="margin:0 0 8px;">🏆 First 3 Matched Programs</h4>
-      <div id="top3Container"></div>
-      <a id="top3Whatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener" style="display:none;">💬 Share Top 3 via WhatsApp</a>
-    </div>
-
-    <!-- Section 5: Accommodation -->
-    <h3>5️⃣ Campus Hall & Accommodation Overview</h3>
-    <p class="caption">Common halls and student housing areas near major universities:</p>
-    <div class="section-card">
-      <label for="hostelSelect">Select Institution:</label>
-      <select id="hostelSelect">
-        <option value="University of Ghana (Legon)">University of Ghana (Legon)</option>
-        <option value="KNUST (Kumasi)">KNUST (Kumasi)</option>
-        <option value="University of Cape Coast (UCC)">University of Cape Coast (UCC)</option>
-        <option value="Ashesi University">Ashesi University</option>
-      </select>
-      <div id="hostelList"></div>
-    </div>
-
-    <!-- Section 6: Scholarships -->
-    <h3>6️⃣ Scholarships & Financial Aid Programs</h3>
-    <p class="caption">Official scholarship and financial aid portals for Ghanaian students:</p>
-    <div class="section-card">
-      <div class="info-box">
-        <h4>🇬🇭 GETFund Undergraduate Scholarship</h4>
-        <p><b>Support:</b> Tuition & Academic Facility Fees (per program guidelines)</p>
-        <p><b>Eligibility:</b> Ghanaian students admitted into accredited tertiary institutions meeting program criteria.</p>
-        <p style="color:#555;"><b>Official Portal:</b> scholarships.getfund.gov.gh</p>
-      </div>
-      <div class="info-box">
-        <h4>🌍 Mastercard Foundation Scholars Program</h4>
-        <p><b>Support:</b> Academic & Residential Support (per partner university terms)</p>
-        <p><b>Eligibility:</b> Applicants meeting partner university and program requirements.</p>
-        <p style="color:#555;"><b>Official Portal:</b> Partner university financial aid portals</p>
-      </div>
-      <div class="info-box">
-        <h4>🛢️ GNPC Foundation Scholarship</h4>
-        <p><b>Support:</b> Academic Support (per scheme guidelines)</p>
-        <p><b>Eligibility:</b> Ghanaian students in eligible programs at accredited institutions.</p>
-        <p style="color:#555;"><b>Official Portal:</b> gnpcfoundation.org</p>
-      </div>
-      <div class="info-box">
-        <h4>🎓 MTN Ghana Foundation Scholarship</h4>
-        <p><b>Support:</b> Academic Support (per foundation guidelines)</p>
-        <p><b>Eligibility:</b> Ghanaian students admitted to accredited public tertiary institutions meeting criteria.</p>
-        <p style="color:#555;"><b>Official Portal:</b> mtn.com.gh/foundation</p>
+      <p class="caption">Programs within 1–2 points of your aggregate—useful for resit planning or close backups:</p>
+      <div class="card">
+        <div id="nearMatchGrid" class="course-grid"></div>
+        <div id="noNearMatchesMsg" style="display:none; font-size:0.84rem; color:#475569; padding:6px 0;">
+          No near-match programs within 1–2 points under your current filters.
+        </div>
+        <details id="nearRemainingDetails" style="display:none; margin-top:8px;">
+          <summary id="nearRemainingSummary">View remaining near-match programs...</summary>
+          <div id="nearRemainingList" style="margin-top:8px;"></div>
+        </details>
       </div>
     </div>
 
-    <hr />
-    <footer>Built by Pendyn • Always confirm final cut-offs with official university admission notices.</footer>
+    <!-- Wishlist & Top 3 -->
+    <div id="wishlistCard">
+      <div class="section-header">
+        <h3>⭐ Saved Wishlist & Top 3</h3>
+      </div>
+      <p class="caption">Bookmark programs from the cards above and share via WhatsApp:</p>
+      <div class="card">
+        <div id="wishlistContainer"></div>
+        <a id="wishWhatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener" style="display:none;">💬 Share Wishlist via WhatsApp</a>
+
+        <div style="border-top:1px solid #f1f5f9; margin-top:12px; padding-top:10px;">
+          <label style="margin-bottom:4px;">🏆 First 3 Matched Programs</label>
+          <div id="top3Container"></div>
+          <a id="top3Whatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener" style="display:none;">💬 Share Top 3 via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deadline Tracker -->
+    <div id="deadlineTrackerCard">
+      <div class="section-header">
+        <h3>🗓️ Application Window Tracker</h3>
+      </div>
+      <p class="caption">Update statuses in <code>DEADLINES_DATA</code> as new admission notices are released:</p>
+      <div class="card">
+        <label for="trackerUniFilter">School Filter</label>
+        <select id="trackerUniFilter" style="margin-bottom:6px;">
+          <option value="All">All Schools</option>
+        </select>
+        <div id="deadlineTrackerList"></div>
+      </div>
+    </div>
+
+    <!-- Campus Halls & Scholarships (Compact 2-Column Pair) -->
+    <div class="section-header">
+      <h3>🏛️ Campus Halls & Aid</h3>
+    </div>
+    <div class="grid-2" style="align-items:start;">
+      <div class="card" style="margin-bottom:0;">
+        <label for="hostelSelect">Campus Housing</label>
+        <select id="hostelSelect" style="margin-bottom:8px;">
+          <option value="University of Ghana (Legon)">UG (Legon)</option>
+          <option value="KNUST (Kumasi)">KNUST (Kumasi)</option>
+          <option value="University of Cape Coast (UCC)">UCC (Cape Coast)</option>
+          <option value="Ashesi University">Ashesi University</option>
+        </select>
+        <div id="hostelList"></div>
+        <div class="campus-grid" style="margin-top:10px;">
+          <div class="campus-tile">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg" alt="UG Legon" loading="lazy" />
+            UG Legon
+          </div>
+          <div class="campus-tile">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="KNUST Kumasi" loading="lazy" />
+            KNUST
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <label style="margin-bottom:8px;">🎓 Scholarships & Aid</label>
+        <div class="info-mini">
+          <h4>GETFund Scholarship</h4>
+          <p>Tuition & facility support per guidelines.</p>
+          <p><b>Portal:</b> scholarships.getfund.gov.gh</p>
+        </div>
+        <div class="info-mini">
+          <h4>Mastercard Foundation</h4>
+          <p>Partner university academic/residential aid.</p>
+        </div>
+        <div class="info-mini">
+          <h4>GNPC & MTN Foundation</h4>
+          <p>Eligible undergraduate schemes.</p>
+          <p><b>Portals:</b> gnpcfoundation.org • mtn.com.gh/foundation</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>Built by Pendyn • Always verify cut-offs and dates with official university portals.</footer>
   </div>
 
   <script>
@@ -677,56 +737,56 @@
       "D7 (Fail)": 7, "E8 (Fail)": 8, "F9 (Fail)": 9
     };
 
-    // Edit status ("Open" | "Closing Soon" | "Closed") and note each intake
+    // Edit status ("Open" | "Closing Soon" | "Closed") and note each admission cycle
     const DEADLINES_DATA = [
       {
         university: "University of Ghana (Legon)",
         status: "Closed",
-        badgeClass: "status-closed",
-        note: "2026/2027 intake window closed; check admissions.ug.edu.gh for upcoming 2027/2028 dates."
+        pillClass: "pill-closed",
+        note: "2026/2027 intake closed; check admissions.ug.edu.gh for 2027/2028."
       },
       {
         university: "KNUST (Kumasi)",
         status: "Closed",
-        badgeClass: "status-closed",
-        note: "2026/2027 intake window closed; check KNUST admissions portal for 2027/2028 announcements."
+        pillClass: "pill-closed",
+        note: "2026/2027 intake closed; check KNUST portal for 2027/2028 dates."
       },
       {
         university: "University of Cape Coast (UCC)",
         status: "Closed",
-        badgeClass: "status-closed",
-        note: "2026/2027 regular & distance windows closed (Sep–Oct 2026); verify apply.ucc.edu.gh for next cycle."
+        pillClass: "pill-closed",
+        note: "2026/2027 intake closed; check apply.ucc.edu.gh for upcoming cycle."
       },
       {
         university: "Ashesi University",
         status: "Closing Soon",
-        badgeClass: "status-soon",
-        note: "Rolling / cycle-based admissions—confirm current cohort deadlines on Ashesi's official admissions page."
+        pillClass: "pill-soon",
+        note: "Confirm current cohort deadlines on Ashesi's official admissions page."
       },
       {
         university: "UEW & UMaT",
         status: "Closed",
-        badgeClass: "status-closed",
-        note: "2026/2027 regular intake closed; verify official university portals for 2027/2028 schedules."
+        pillClass: "pill-closed",
+        note: "2026/2027 regular intake closed; verify official portals for 2027/2028."
       }
     ];
 
     const HOSTELS_DATA = {
       "University of Ghana (Legon)": [
-        { name: "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", type: "On-Campus Traditional" },
-        { name: "Hostel Options (Pentagon, Evandy, Bani, TF)", type: "Campus / Nearby" }
+        { name: "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", type: "On-Campus" },
+        { name: "Pentagon, Evandy, Bani & TF Hostels", type: "Campus / Nearby" }
       ],
       "KNUST (Kumasi)": [
-        { name: "Traditional Halls (Katanga, Conti, Republic, Independence, Queens, Africa)", type: "On-Campus Traditional" },
-        { name: "Ayeduase & Kotei Student Hostels", type: "Nearby Off-Campus" }
+        { name: "Katanga, Conti, Republic, Independence, Queens & Africa Halls", type: "On-Campus" },
+        { name: "Ayeduase & Kotei Student Hostels", type: "Nearby" }
       ],
       "University of Cape Coast (UCC)": [
-        { name: "Traditional Halls (Casford, Atlantic, Oguaa, Adehye, Valco)", type: "On-Campus Traditional" },
-        { name: "Amamoma & Science Student Hostels", type: "Nearby Off-Campus" }
+        { name: "Casford, Atlantic, Oguaa, Adehye & Valco Halls", type: "On-Campus" },
+        { name: "Amamoma & Science Hostels", type: "Nearby" }
       ],
       "Ashesi University": [
-        { name: "On-Campus Residential Housing (Dufie, Sisulu, Wangari Maathai)", type: "On-Campus Residential" },
-        { name: "Berekuso Student Hostels", type: "Nearby Off-Campus" }
+        { name: "Dufie, Sisulu & Wangari Maathai Housing", type: "On-Campus" },
+        { name: "Berekuso Student Hostels", type: "Nearby" }
       ]
     };
 
@@ -735,7 +795,6 @@
     let currentNearMatches = [];
     let wishlist = JSON.parse(localStorage.getItem("pendyn_wishlist") || "[]");
 
-    // Populate tracker filter & render deadlines
     const trackerSel = document.getElementById("trackerUniFilter");
     DEADLINES_DATA.forEach(d => {
       const opt = document.createElement("option");
@@ -751,18 +810,17 @@
         : DEADLINES_DATA.filter(d => d.university === selected);
 
       document.getElementById("deadlineTrackerList").innerHTML = items.map(item => `
-        <div class="tracker-item">
+        <div class="tracker-row">
           <div>
-            <div class="tracker-uni">${escapeHtml(item.university)}</div>
-            <div class="tracker-note">${escapeHtml(item.note)}</div>
+            <div style="font-weight:700; color:#0f172a;">${escapeHtml(item.university)}</div>
+            <div style="font-size:0.74rem; color:#64748b;">${escapeHtml(item.note)}</div>
           </div>
-          <span class="status-badge ${item.badgeClass}">${escapeHtml(item.status)}</span>
+          <span class="status-pill ${item.pillClass}">${escapeHtml(item.status)}</span>
         </div>
       `).join("");
     }
     trackerSel.addEventListener("change", renderDeadlineTracker);
 
-    // Populate grade dropdowns
     ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3", "chkEng", "chkMath", "chkSci"].forEach(id => {
       const sel = document.getElementById(id);
       GRADE_CHOICES.forEach(g => {
@@ -780,7 +838,6 @@
       box.style.display = "block";
     }
 
-    // Minimal CSV parser supporting quoted fields
     function parseCSV(text) {
       const rows = [];
       let row = [], cell = "", inQuotes = false;
@@ -851,9 +908,9 @@
       const uni = document.getElementById("hostelSelect").value;
       const list = HOSTELS_DATA[uni] || [];
       document.getElementById("hostelList").innerHTML = list.map(h => `
-        <div class="info-box">
-          <h4>🏠 ${escapeHtml(h.name)}</h4>
-          <p><b>Type:</b> ${escapeHtml(h.type)}</p>
+        <div class="info-mini">
+          <h4>${escapeHtml(h.name)}</h4>
+          <p>${escapeHtml(h.type)}</p>
         </div>
       `).join("");
     }
@@ -874,7 +931,7 @@
 
       document.getElementById("coreWarning").style.display = hasFailedCore ? "block" : "none";
 
-      let filtered = allRows.filter(r => {
+      const filtered = allRows.filter(r => {
         if (uniFilter !== "All Universities" && r.University !== uniFilter) return false;
         if (catFilter !== "All Fields" && r.Category !== catFilter) return false;
         if (keywords.length && !keywords.some(k => r.Course.toLowerCase().includes(k))) return false;
@@ -889,43 +946,26 @@
         .filter(r => r.Cutoff < agg && (agg - r.Cutoff) <= 2)
         .sort((a, b) => (agg - a.Cutoff) - (agg - b.Cutoff) || a.University.localeCompare(b.University));
 
-      // Metrics
       document.getElementById("metricAgg").textContent = agg;
       document.getElementById("metricMatched").textContent = currentQualified.length;
       document.getElementById("metricWish").textContent = wishlist.length;
-      document.getElementById("matchedHeading").textContent = `3️⃣ Matched University Programs (${currentQualified.length})`;
-      document.getElementById("nearMatchHeading").textContent = `🎯 Near-Match Programs (1–2 Points Away) (${currentNearMatches.length})`;
+      document.getElementById("matchedCountBadge").textContent = `${currentQualified.length} found`;
+      document.getElementById("nearCountBadge").textContent = `${currentNearMatches.length} close`;
 
-      // Advisor summary
       document.getElementById("advisorTitle").textContent = `💬 Summary for Aggregate ${agg}`;
       if (hasFailedCore) {
-        document.getElementById("advisorBody").textContent = "Qualified and near-match programs are hidden while a core grade below C6 is selected.";
+        document.getElementById("advisorBody").textContent = "Program matches are hidden while a core grade below C6 is selected.";
       } else {
         const uniqueUnis = new Set(currentQualified.map(r => r.University)).size;
         const catCounts = {};
         currentQualified.forEach(r => { catCounts[r.Category] = (catCounts[r.Category] || 0) + 1; });
         const topFields = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]).join(", ") || "N/A";
-
-        const seen = new Set();
-        const topUnis = [];
-        for (const r of currentQualified) {
-          const key = `${r.University}|${r.Cutoff}`;
-          if (!seen.has(key)) {
-            seen.add(key);
-            topUnis.push(`<li><b>${escapeHtml(r.University)}</b> (Cut-off: ≤ ${r.Cutoff})</li>`);
-            if (topUnis.length === 5) break;
-          }
-        }
-
         document.getElementById("advisorBody").innerHTML = `
-          <p style="margin:0 0 8px;">With <b>Aggregate ${agg}</b>, you match <b>${currentQualified.length}</b> listed program(s) across <b>${uniqueUnis}</b> institution(s) and have <b>${currentNearMatches.length}</b> near-match program(s) (1–2 pts away).</p>
-          <p style="margin:0 0 4px;"><b>🏛️ Matched Institutions (up to 5):</b></p>
-          ${topUnis.length ? `<ul style="margin:0 0 8px; padding-left:18px;">${topUnis.join("")}</ul>` : `<p style="margin:0 0 8px;">No programs match your current aggregate and filter selection.</p>`}
-          <p style="margin:0;"><b>📂 Top Categories in Matches:</b> ${escapeHtml(topFields)}</p>
+          <p style="margin:0 0 4px;">You qualify for <b>${currentQualified.length}</b> program(s) across <b>${uniqueUnis}</b> institution(s), with <b>${currentNearMatches.length}</b> near-match option(s) within 1–2 points.</p>
+          <p style="margin:0; font-size:0.78rem; color:#166534;"><b>Top fields:</b> ${escapeHtml(topFields)}</p>
         `;
       }
 
-      // Course cards (top 12 matched)
       const grid = document.getElementById("courseGrid");
       const noMatches = document.getElementById("noMatchesMsg");
       const remDetails = document.getElementById("remainingDetails");
@@ -937,23 +977,22 @@
         remDetails.style.display = "none";
       } else {
         noMatches.style.display = "none";
-        const top12 = currentQualified.slice(0, 12);
-        grid.innerHTML = top12.map(r => {
+        grid.innerHTML = currentQualified.slice(0, 12).map(r => {
           const buf = r.Cutoff - agg;
-          const status = buf >= 3 ? `🟢 ${buf} pts buffer` : (buf >= 1 ? `🟡 ${buf} pt buffer` : "🟠 At cut-off (0 buffer)");
+          const badgeText = buf >= 3 ? `${buf} pt buffer` : (buf >= 1 ? `${buf} pt buffer` : "At cut-off");
           const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
           const saved = wishlist.includes(cId);
           return `
             <div class="course-card">
               <div>
-                <div class="course-uni">🏛️ ${escapeHtml(r.University)}</div>
+                <div class="course-uni">${escapeHtml(r.University)}</div>
                 <div class="course-title">${escapeHtml(r.Course)}</div>
               </div>
               <div>
-                <div class="course-meta">Cut-off: ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
-                <div class="course-status">${status}</div>
+                <div class="course-meta">Cut-off ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
+                <span class="badge-inline">${badgeText}</span>
                 <button type="button" class="btn-small" style="width:100%;" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>
-                  ${saved ? "⭐ Saved" : "➕ Save"}
+                  ${saved ? "⭐ Saved" : "+ Save"}
                 </button>
               </div>
             </div>
@@ -963,14 +1002,14 @@
         if (currentQualified.length > 12) {
           const rem = currentQualified.slice(12);
           remDetails.style.display = "block";
-          document.getElementById("remainingSummary").textContent = `📂 View remaining ${rem.length} matched programs...`;
+          document.getElementById("remainingSummary").textContent = `View remaining ${rem.length} matched programs...`;
           remList.innerHTML = rem.map(r => {
             const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
             const saved = wishlist.includes(cId);
             return `
               <div class="rem-item">
                 <span>${escapeHtml(cId)}</span>
-                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "➕ Save"}</button>
+                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "+ Save"}</button>
               </div>
             `;
           }).join("");
@@ -979,7 +1018,6 @@
         }
       }
 
-      // Near-Match cards (top 8)
       const nearGrid = document.getElementById("nearMatchGrid");
       const noNear = document.getElementById("noNearMatchesMsg");
       const nearRemDetails = document.getElementById("nearRemainingDetails");
@@ -991,23 +1029,22 @@
         nearRemDetails.style.display = "none";
       } else {
         noNear.style.display = "none";
-        const topNear = currentNearMatches.slice(0, 8);
-        nearGrid.innerHTML = topNear.map(r => {
+        nearGrid.innerHTML = currentNearMatches.slice(0, 8).map(r => {
           const gap = agg - r.Cutoff;
-          const status = gap === 1 ? "🟡 1 pt short" : "🟠 2 pts short";
+          const badgeText = gap === 1 ? "1 pt short" : "2 pts short";
           const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
           const saved = wishlist.includes(cId);
           return `
-            <div class="course-card near-match">
+            <div class="course-card near-card">
               <div>
-                <div class="course-uni">🏛️ ${escapeHtml(r.University)}</div>
+                <div class="course-uni">${escapeHtml(r.University)}</div>
                 <div class="course-title">${escapeHtml(r.Course)}</div>
               </div>
               <div>
-                <div class="course-meta">Cut-off: ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
-                <div class="course-status">${status}</div>
+                <div class="course-meta">Cut-off ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
+                <span class="badge-inline">${badgeText}</span>
                 <button type="button" class="btn-small" style="width:100%;" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>
-                  ${saved ? "⭐ Saved" : "➕ Save"}
+                  ${saved ? "⭐ Saved" : "+ Save"}
                 </button>
               </div>
             </div>
@@ -1017,7 +1054,7 @@
         if (currentNearMatches.length > 8) {
           const remNear = currentNearMatches.slice(8);
           nearRemDetails.style.display = "block";
-          document.getElementById("nearRemainingSummary").textContent = `📂 View remaining ${remNear.length} near-match programs...`;
+          document.getElementById("nearRemainingSummary").textContent = `View remaining ${remNear.length} near-match programs...`;
           nearRemList.innerHTML = remNear.map(r => {
             const gap = agg - r.Cutoff;
             const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
@@ -1025,7 +1062,7 @@
             return `
               <div class="rem-item">
                 <span>${escapeHtml(cId)} — <b>${gap} pt${gap > 1 ? "s" : ""} short</b></span>
-                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "➕ Save"}</button>
+                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "+ Save"}</button>
               </div>
             `;
           }).join("");
@@ -1034,11 +1071,10 @@
         }
       }
 
-      // Wishlist
       const wishCont = document.getElementById("wishlistContainer");
       const wishWa = document.getElementById("wishWhatsapp");
       if (wishlist.length === 0) {
-        wishCont.innerHTML = `<p style="font-size:0.86rem; color:#555; margin:0;">Your wishlist is empty. Tap <b>➕ Save</b> on any program card above to bookmark it.</p>`;
+        wishCont.innerHTML = `<p style="font-size:0.82rem; color:#64748b; margin:0;">No saved programs yet. Tap <b>+ Save</b> on any card to bookmark it.</p>`;
         wishWa.style.display = "none";
       } else {
         wishCont.innerHTML = wishlist.map((item, i) => `
@@ -1052,22 +1088,20 @@
         wishWa.style.display = "inline-block";
       }
 
-      // Top 3
       const top3Cont = document.getElementById("top3Container");
       const top3Wa = document.getElementById("top3Whatsapp");
       if (currentQualified.length === 0) {
-        top3Cont.innerHTML = `<p style="font-size:0.86rem; color:#555; margin:0;">Matched programs will appear here once criteria are met.</p>`;
+        top3Cont.innerHTML = `<p style="font-size:0.82rem; color:#64748b; margin:0;">Top 3 matches will appear once criteria are met.</p>`;
         top3Wa.style.display = "none";
       } else {
         const top3 = currentQualified.slice(0, 3);
-        top3Cont.innerHTML = top3.map((r, i) => `<p style="margin:4px 0; font-size:0.88rem;"><b>${i + 1}.</b> ${escapeHtml(r.University)} — ${escapeHtml(r.Course)} (Cut-off: ${r.Cutoff})</p>`).join("");
+        top3Cont.innerHTML = top3.map((r, i) => `<p style="margin:3px 0; font-size:0.82rem;"><b>${i + 1}.</b> ${escapeHtml(r.University)} — ${escapeHtml(r.Course)} (≤ ${r.Cutoff})</p>`).join("");
         const text = `First 3 Matched Programs (Aggregate ${agg}):\n` + top3.map((r, i) => `${i + 1}. ${r.University} - ${r.Course}`).join("\n");
         top3Wa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
         top3Wa.style.display = "inline-block";
       }
     }
 
-    // Load saved aggregate from Multi-Sitting page if present
     const savedSittingAgg = localStorage.getItem("pendyn_sitting_agg");
     if (savedSittingAgg) {
       const parsedAgg = parseInt(savedSittingAgg, 10);
@@ -1077,7 +1111,6 @@
       localStorage.removeItem("pendyn_sitting_agg");
     }
 
-    // Event listeners
     ["aggInput", "uniSelect", "catSelect", "searchInput", "chkEng", "chkMath", "chkSci"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
@@ -1134,7 +1167,6 @@
       a.click();
     });
 
-    // Load cutoffs.csv
     renderDeadlineTracker();
     renderHostels();
     updateCalcPreview();
@@ -1153,8 +1185,8 @@
         cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catSel.appendChild(o); });
         render();
       })
-      .catch(err => {
-        showError("Error: 'cutoffs.csv' could not be loaded. Make sure it is in the same GitHub folder as checker.html.");
+      .catch(() => {
+        showError("Error: 'cutoffs.csv' could not be loaded. Make sure it is in the same folder as checker.html.");
         document.getElementById("advisorBody").textContent = "Unable to load cut-off dataset.";
       });
   </script>
