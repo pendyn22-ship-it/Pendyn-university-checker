@@ -118,6 +118,48 @@
       font-size: 0.85rem;
       color: #5d4037;
     }
+    .tracker-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eeeeee;
+    }
+    .tracker-item:last-child { border-bottom: none; }
+    .tracker-uni {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 2px;
+    }
+    .tracker-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .status-badge {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-open {
+      background: #e8f5e9;
+      color: var(--green-dark);
+      border: 1px solid var(--green-light);
+    }
+    .status-soon {
+      background: #fff8e1;
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-light);
+    }
+    .status-closed {
+      background: #f5f5f5;
+      color: #555555;
+      border: 1px solid #dddddd;
+    }
     .section-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -396,7 +438,20 @@
     </div>
 
     <div class="deadline-card">
-      <b>📅 2027 Admissions Tracker:</b> Keep your grades and target cut-offs ready. Always verify official admission announcements directly with each university.
+      <b>📅 2027 Admissions Tracker:</b> Main 2026/2027 undergraduate windows at major public universities have closed, and upcoming 2027/2028 dates are awaiting official releases. Always confirm directly with each school's admissions portal.
+    </div>
+
+    <!-- Step 5: Application Deadline Tracker -->
+    <div class="section-card" id="deadlineTrackerCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h4 style="margin:0; color:var(--green-dark);">🗓️ Application Window Status Tracker</h4>
+        <span style="font-size:0.72rem; color:var(--muted); font-weight:600;">Update in DEADLINES_DATA</span>
+      </div>
+      <label for="trackerUniFilter">Filter Tracker by Institution:</label>
+      <select id="trackerUniFilter" style="margin-bottom:8px;">
+        <option value="All">All Tracked Institutions</option>
+      </select>
+      <div id="deadlineTrackerList"></div>
     </div>
 
     <div id="errorBox" class="error-banner"></div>
@@ -432,6 +487,7 @@
     <nav class="slide-nav" aria-label="Quick navigation and multi-sitting page">
       <a class="slide-pill" href="#aggregate-card">🎯 Aggregate Input</a>
       <a class="slide-pill featured" href="sittings.html">🔁 Multi-Sitting (WASSCE + NOVDEC) →</a>
+      <a class="slide-pill" href="#deadlineTrackerCard">🗓️ Deadlines</a>
       <a class="slide-pill" href="#advisorCard">💬 Summary</a>
       <a class="slide-pill" href="#matchedHeading">✅ Matched Courses</a>
       <a class="slide-pill" href="#nearMatchHeading">🎯 Near-Matches</a>
@@ -621,6 +677,40 @@
       "D7 (Fail)": 7, "E8 (Fail)": 8, "F9 (Fail)": 9
     };
 
+    // Edit status ("Open" | "Closing Soon" | "Closed") and note each intake
+    const DEADLINES_DATA = [
+      {
+        university: "University of Ghana (Legon)",
+        status: "Closed",
+        badgeClass: "status-closed",
+        note: "2026/2027 intake window closed; check admissions.ug.edu.gh for upcoming 2027/2028 dates."
+      },
+      {
+        university: "KNUST (Kumasi)",
+        status: "Closed",
+        badgeClass: "status-closed",
+        note: "2026/2027 intake window closed; check KNUST admissions portal for 2027/2028 announcements."
+      },
+      {
+        university: "University of Cape Coast (UCC)",
+        status: "Closed",
+        badgeClass: "status-closed",
+        note: "2026/2027 regular & distance windows closed (Sep–Oct 2026); verify apply.ucc.edu.gh for next cycle."
+      },
+      {
+        university: "Ashesi University",
+        status: "Closing Soon",
+        badgeClass: "status-soon",
+        note: "Rolling / cycle-based admissions—confirm current cohort deadlines on Ashesi's official admissions page."
+      },
+      {
+        university: "UEW & UMaT",
+        status: "Closed",
+        badgeClass: "status-closed",
+        note: "2026/2027 regular intake closed; verify official university portals for 2027/2028 schedules."
+      }
+    ];
+
     const HOSTELS_DATA = {
       "University of Ghana (Legon)": [
         { name: "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", type: "On-Campus Traditional" },
@@ -644,6 +734,33 @@
     let currentQualified = [];
     let currentNearMatches = [];
     let wishlist = JSON.parse(localStorage.getItem("pendyn_wishlist") || "[]");
+
+    // Populate tracker filter & render deadlines
+    const trackerSel = document.getElementById("trackerUniFilter");
+    DEADLINES_DATA.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d.university;
+      opt.textContent = d.university;
+      trackerSel.appendChild(opt);
+    });
+
+    function renderDeadlineTracker() {
+      const selected = trackerSel.value;
+      const items = selected === "All"
+        ? DEADLINES_DATA
+        : DEADLINES_DATA.filter(d => d.university === selected);
+
+      document.getElementById("deadlineTrackerList").innerHTML = items.map(item => `
+        <div class="tracker-item">
+          <div>
+            <div class="tracker-uni">${escapeHtml(item.university)}</div>
+            <div class="tracker-note">${escapeHtml(item.note)}</div>
+          </div>
+          <span class="status-badge ${item.badgeClass}">${escapeHtml(item.status)}</span>
+        </div>
+      `).join("");
+    }
+    trackerSel.addEventListener("change", renderDeadlineTracker);
 
     // Populate grade dropdowns
     ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3", "chkEng", "chkMath", "chkSci"].forEach(id => {
@@ -1018,6 +1135,7 @@
     });
 
     // Load cutoffs.csv
+    renderDeadlineTracker();
     renderHostels();
     updateCalcPreview();
     fetch("cutoffs.csv")
