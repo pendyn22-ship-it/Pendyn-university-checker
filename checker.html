@@ -7,19 +7,19 @@
   <meta name="description" content="Check your WASSCE Best 6 aggregate, explore Ghanaian university cut-off points (UG, KNUST, UCC, Ashesi), filter courses, save a wishlist, and share via WhatsApp." />
   <style>
     :root {
-      --green-dark: #0b4a2c;
-      --green-main: #137346;
-      --green-bright: #198754;
-      --green-soft: #e9f6ef;
-      --green-border: #bfe5d1;
-      --amber-bg: #fffdf5;
-      --amber-soft: #fff3cd;
-      --amber-border: #f3d58d;
-      --amber-text: #8a5300;
-      --surface-bg: #eef2f0;
+      --green-dark: #0e5430;
+      --green-main: #157a46;
+      --green-bright: #1b8c52;
+      --green-soft: #e8f5ee;
+      --green-border: #b7e2cb;
+      --amber-bg: #fffdf6;
+      --amber-soft: #fff2cc;
+      --amber-border: #f0cf78;
+      --amber-text: #8c5200;
+      --page-bg: #edf2ef;
       --card-bg: #ffffff;
-      --line: #dfe6e2;
-      --ink: #1c2420;
+      --line: #dde5e0;
+      --ink: #1b2420;
       --muted: #64706a;
     }
     * { box-sizing: border-box; }
@@ -27,7 +27,7 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--surface-bg);
+      background: var(--page-bg);
       color: var(--ink);
       line-height: 1.35;
       padding-bottom: 72px;
@@ -38,18 +38,16 @@
       margin: 0 auto;
       background: #f5f7f6;
       min-height: 100vh;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
     }
 
     /* Top Header */
     .hero-banner {
-      background: linear-gradient(135deg, #094227 0%, #137346 62%, #1b8c58 100%);
+      background: linear-gradient(135deg, #094528 0%, #157a46 65%, #1d9256 100%);
       color: #ffffff;
       padding: 14px 14px 16px;
       border-bottom-left-radius: 16px;
       border-bottom-right-radius: 16px;
-      position: relative;
-      overflow: hidden;
     }
     .hero-top {
       display: flex;
@@ -66,8 +64,8 @@
     .hero-subtitle {
       margin: 4px 0 0;
       font-size: 0.74rem;
-      color: #d8f5e6;
-      max-width: 240px;
+      color: #dcfce7;
+      max-width: 235px;
     }
     .hero-pill {
       background: rgba(255, 255, 255, 0.16);
@@ -97,15 +95,16 @@
       align-items: center;
       gap: 9px;
     }
-    .profile-crest {
+    .profile-avatar {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: #e8f5ee;
+      background: #e7f6ed;
       border: 1.5px solid var(--green-main);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 1.1rem;
       flex: 0 0 auto;
     }
     .profile-name {
@@ -150,7 +149,7 @@
       color: #374151;
     }
 
-    /* Deadline Notice Banner */
+    /* Deadline Alert Banner */
     .deadline-box {
       background: #fff4e2;
       border: 1px solid #f5d8a4;
@@ -248,17 +247,23 @@
       color: var(--muted);
       text-align: right;
     }
-    .crest-strip {
+    .crest-mini-row {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
-    .crest-strip svg {
+    .crest-mini {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid #d1fae5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.48rem;
+      font-weight: 900;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
       flex: 0 0 auto;
     }
 
@@ -443,7 +448,7 @@
       color: #7c4a03;
     }
 
-    /* Green 3-Metric Strip */
+    /* Green 3-Stat Strip */
     .metric-strip {
       background: linear-gradient(135deg, #0b4a2c 0%, #157a4b 60%, #1e8f5a 100%);
       color: #ffffff;
@@ -527,7 +532,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 132px;
+      min-height: 136px;
     }
     .program-card.near-match {
       background: var(--amber-bg);
@@ -537,23 +542,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .crest-badge-group {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
-    .crest-badge-group svg {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid #e2e8e4;
+    .crest-emblem {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.56rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+      border: 1.5px solid #facc15;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
       flex: 0 0 auto;
     }
+    .crest-ug { background: #1e3a8a; }
+    .crest-knust { background: #15803d; }
+    .crest-ucc { background: #0f766e; }
+    .crest-ashesi { background: #7f1d1d; border-color: #fca5a5; }
+    .crest-other { background: #157a46; border-color: #bbf7d0; }
+
     .crest-code {
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 800;
       color: var(--green-dark);
     }
@@ -717,32 +735,6 @@
   </style>
 </head>
 <body>
-  <!-- Reusable SVG Crests -->
-  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
-    <defs>
-      <g id="crest-ug">
-        <circle cx="16" cy="16" r="15" fill="#1e3a8a" stroke="#eab308" stroke-width="2" />
-        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="sans-serif">UG</text>
-      </g>
-      <g id="crest-knust">
-        <polygon points="16,2 29,8 27,22 16,30 5,22 3,8" fill="#15803d" stroke="#facc15" stroke-width="2" />
-        <text x="16" y="18" text-anchor="middle" fill="#ffffff" font-size="6.2" font-weight="800" font-family="sans-serif">KNUST</text>
-      </g>
-      <g id="crest-ucc">
-        <rect x="3" y="4" width="26" height="24" rx="6" fill="#0f766e" stroke="#fbbf24" stroke-width="2" />
-        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="800" font-family="sans-serif">UCC</text>
-      </g>
-      <g id="crest-ashesi">
-        <circle cx="16" cy="16" r="15" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2" />
-        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900" font-family="sans-serif">A</text>
-      </g>
-      <g id="crest-default">
-        <circle cx="16" cy="16" r="15" fill="#157347" stroke="#bbf7d0" stroke-width="2" />
-        <text x="16" y="19" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800" font-family="sans-serif">UNI</text>
-      </g>
-    </defs>
-  </svg>
-
   <div class="app-frame" id="top">
     <!-- Top Header -->
     <header class="hero-banner">
@@ -758,9 +750,7 @@
     <!-- Profile Strip -->
     <div class="profile-card">
       <div class="profile-left">
-        <div class="profile-crest">
-          <svg viewBox="0 0 32 32" width="32" height="32"><use href="#crest-ug"></use></svg>
-        </div>
+        <div class="profile-avatar">🎓</div>
         <div>
           <h2 class="profile-name">Pendyn's University Checker <span class="verified-dot">✓</span></h2>
           <div class="profile-handle">@pendyn.2027</div>
@@ -801,10 +791,10 @@
       <div class="top-subcard">
         <div class="subcard-top">
           <span class="subcard-title">School Filter</span>
-          <div class="crest-strip">
-            <svg viewBox="0 0 32 32"><use href="#crest-knust"></use></svg>
-            <svg viewBox="0 0 32 32"><use href="#crest-ug"></use></svg>
-            <svg viewBox="0 0 32 32"><use href="#crest-ucc"></use></svg>
+          <div class="crest-mini-row" aria-hidden="true">
+            <span class="crest-mini crest-knust">KN</span>
+            <span class="crest-mini crest-ug">UG</span>
+            <span class="crest-mini crest-ucc">UC</span>
           </div>
         </div>
         <select id="uniSelect" aria-label="School Filter" style="width:100%; margin-top:5px; font-size:0.68rem; padding:4px 6px; border:1px solid #cbd5e1; border-radius:7px; background:#fff;">
@@ -1058,15 +1048,38 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getCrestMeta(uni) {
+    function getCrestStyle(uni) {
       const u = uni.toUpperCase();
-      if (u.includes("GHANA") || u.includes("LEGON")) return { code: "UG", href: "#crest-ug" };
-      if (u.includes("KNUST") || u.includes("NKRUMAH")) return { code: "KNUST", href: "#crest-knust" };
-      if (u.includes("CAPE COAST") || u.includes("UCC")) return { code: "UCC", href: "#crest-ucc" };
-      if (u.includes("ASHESI")) return { code: "Ashesi", href: "#crest-ashesi" };
-      if (u.includes("UEW") || u.includes("EDUCATION")) return { code: "UEW", href: "#crest-default" };
-      if (u.includes("UMAT") || u.includes("MINES")) return { code: "UMaT", href: "#crest-default" };
-      return { code: uni.split(/\s+/)[0] || "UNI", href: "#crest-default" };
+      if (u.includes("GHANA") || u.includes("LEGON")) {
+        return { code: "UG", short: "UG", cls: "crest-ug" };
+      }
+      if (u.includes("KNUST") || u.includes("NKRUMAH")) {
+        return { code: "KNUST", short: "KN", cls: "crest-knust" };
+      }
+      if (u.includes("CAPE COAST") || u.includes("UCC")) {
+        return { code: "UCC", short: "UC", cls: "crest-ucc" };
+      }
+      if (u.includes("ASHESI")) {
+        return { code: "Ashesi", short: "A", cls: "crest-ashesi" };
+      }
+      if (u.includes("UEW") || u.includes("EDUCATION")) {
+        return { code: "UEW", short: "UEW", cls: "crest-other" };
+      }
+      if (u.includes("UMAT") || u.includes("MINES")) {
+        return { code: "UMaT", short: "UM", cls: "crest-other" };
+      }
+      const first = (uni.trim().split(/\s+/)[0] || "UNI").slice(0, 3).toUpperCase();
+      return { code: first, short: first, cls: "crest-other" };
+    }
+
+    function renderCardCrestHtml(uni) {
+      const info = getCrestStyle(uni);
+      return `
+        <div class="crest-badge-group">
+          <span class="crest-emblem ${info.cls}" aria-hidden="true">${escapeHtml(info.short)}</span>
+          <span class="crest-code">${escapeHtml(info.code)}</span>
+        </div>
+      `;
     }
 
     function saveWishlist() {
@@ -1151,17 +1164,14 @@
         mGrid.innerHTML = currentQualified.slice(0, 6).map(r => {
           const buf = r.Cutoff - agg;
           const bufText = buf > 0 ? `${buf} pt buffer` : "At cut-off";
-          const meta = getCrestMeta(r.University);
+          const meta = getCrestStyle(r.University);
           const idStr = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
           const saved = wishlist.includes(idStr);
           return `
             <div class="program-card">
               <div>
                 <div class="card-top-crests">
-                  <div class="crest-badge-group">
-                    <svg viewBox="0 0 32 32"><use href="${meta.href}"></use></svg>
-                    <span class="crest-code">${escapeHtml(meta.code)}</span>
-                  </div>
+                  ${renderCardCrestHtml(r.University)}
                   <span style="font-size:0.68rem; color:#9ca3af;">🔖</span>
                 </div>
                 <div class="program-name">${escapeHtml(meta.code)} - ${escapeHtml(r.Course)}</div>
@@ -1188,17 +1198,14 @@
         nGrid.innerHTML = currentNear.slice(0, 4).map(r => {
           const gap = agg - r.Cutoff;
           const gapText = gap === 1 ? "1 pt short" : "2 pts short";
-          const meta = getCrestMeta(r.University);
+          const meta = getCrestStyle(r.University);
           const idStr = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
           const saved = wishlist.includes(idStr);
           return `
             <div class="program-card near-match">
               <div>
                 <div class="card-top-crests">
-                  <div class="crest-badge-group">
-                    <svg viewBox="0 0 32 32"><use href="${meta.href}"></use></svg>
-                    <span class="crest-code">${escapeHtml(meta.code)}</span>
-                  </div>
+                  ${renderCardCrestHtml(r.University)}
                   <span style="font-size:0.68rem; color:#d97706;">🔖</span>
                 </div>
                 <div class="program-name">${escapeHtml(meta.code)} - ${escapeHtml(r.Course)}</div>
