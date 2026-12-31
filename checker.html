@@ -7,20 +7,20 @@
   <meta name="description" content="Check your WASSCE Best 6 aggregate, explore Ghanaian university cut-off points (UG, KNUST, UCC, Ashesi), filter courses, save a wishlist, and share via WhatsApp." />
   <style>
     :root {
-      --green-dark: #14532d;
-      --green-main: #1f7a3e;
-      --green-mid: #2e7d32;
-      --green-light: #bbf7d0;
-      --green-bg: #f0fdf4;
-      --amber-dark: #b45309;
-      --amber-main: #d97706;
-      --amber-light: #fde68a;
-      --amber-bg: #fffbeb;
-      --bg: #f3f6f4;
+      --green-dark: #0f5132;
+      --green-main: #157347;
+      --green-bright: #198754;
+      --green-light: #d1e7dd;
+      --green-bg: #f1f9f5;
+      --amber-dark: #995c00;
+      --amber-main: #e09f00;
+      --amber-light: #ffe69c;
+      --amber-bg: #fffdf5;
+      --bg: #eef2f0;
       --card: #ffffff;
-      --border: #e2e8e4;
-      --text: #1e293b;
-      --muted: #64748b;
+      --border: #dfe6e2;
+      --text: #1f2937;
+      --muted: #6b7280;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -29,508 +29,763 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.4;
+      padding-bottom: 76px;
     }
-    .container {
-      max-width: 700px;
+    .page-shell {
+      max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px 44px;
+      background: #f6f8f7;
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
     }
 
-    /* Hero & Profile Card */
-    .hero-card {
-      background: linear-gradient(135deg, #14532d 0%, #1f7a3e 65%, #2e7d32 100%);
+    /* Top Green Header */
+    .top-hero {
+      background: linear-gradient(135deg, #0b462a 0%, #157347 65%, #1e8e5a 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.14);
+      padding: 14px 16px 16px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
     }
-    .hero-top {
+    .top-hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hero-headline {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .hero-sub {
+      margin: 3px 0 0;
+      font-size: 0.76rem;
+      color: #dcfce7;
+    }
+    .intake-badge {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Profile Identity Strip */
+    .profile-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      margin: 10px 12px 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e6f4ea;
+      border: 2px solid var(--green-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex: 0 0 auto;
+    }
+    .profile-name {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .profile-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .pill-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: var(--green-dark);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #bbf7d0;
+    }
+    .profile-icons {
+      display: flex;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+
+    /* Deadline Alert Banner */
+    .deadline-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      background: #fff4e2;
+      border: 1px solid #f7d9a8;
+      border-radius: 12px;
+      margin: 0 12px 10px;
+      padding: 9px 11px;
     }
-    .hero-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-    }
-    .hero-main {
+    .deadline-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
-    .profile-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      object-fit: cover;
-      background: #ffffff;
+    .deadline-cal {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #ffe5be;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
       flex: 0 0 auto;
     }
-    .profile-title {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .profile-handle {
+    .deadline-title {
       font-size: 0.78rem;
-      color: #dcfce7;
-      margin-top: 2px;
+      font-weight: 800;
+      color: #7c3f00;
     }
-    .profile-bio {
-      margin: 10px 0 0;
-      font-size: 0.82rem;
-      color: #f0fdf4;
+    .deadline-sub {
+      font-size: 0.68rem;
+      color: #92400e;
+    }
+    .deadline-pill {
+      flex: 0 0 auto;
+      background: #ffedd5;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    /* Compact Cards */
-    .card {
+    /* Tracker & School Filter Row */
+    .tracker-row-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 8px;
+      margin: 0 12px 10px;
+    }
+    .mini-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-    .notice-banner {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 4px solid var(--amber-main);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.8rem;
-      color: #78350f;
+      padding: 9px 10px;
     }
-    .disclaimer-strip {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
+    .mini-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .mini-card-title {
       font-size: 0.76rem;
-      color: #475569;
+      font-weight: 800;
+      color: #111827;
+    }
+    .mini-card-sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--green-bright);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-pct {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+    }
+    .school-badges {
+      display: flex;
+      gap: 3px;
+    }
+    .school-dot {
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: var(--green-dark);
+      border: 1px solid #bbf7d0;
     }
 
-    /* Horizontal Slide-Right Bar */
-    .slide-nav {
+    /* Horizontal Mode Strip (Aggregate | Multi-Sitting | Deadlines) */
+    .mode-strip {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 2px 2px 10px;
-      margin-bottom: 4px;
+      margin: 0 12px 10px;
+      padding-bottom: 2px;
     }
-    .slide-nav::-webkit-scrollbar { display: none; }
-    .slide-pill {
-      flex: 0 0 auto;
+    .mode-strip::-webkit-scrollbar { display: none; }
+    .mode-tab {
+      flex: 1 0 auto;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.74rem;
       font-weight: 700;
       text-decoration: none;
-      background: #ffffff;
-      color: var(--green-dark);
-      border: 1px solid var(--green-light);
+      background: var(--card);
+      color: #374151;
+      border: 1px solid var(--border);
       white-space: nowrap;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
-    .slide-pill.featured {
-      background: var(--green-main);
-      color: #ffffff;
+    .mode-tab.active {
+      background: #ecfdf5;
+      color: var(--green-dark);
       border-color: var(--green-main);
     }
 
-    /* Headings & Captions */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin: 14px 0 4px;
-    }
-    h3 {
-      margin: 0;
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .count-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: var(--green-dark);
-      white-space: nowrap;
-    }
-    .count-pill.amber {
-      background: #fef3c7;
-      color: var(--amber-dark);
-    }
-    .caption {
-      margin: 0 0 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Form Controls */
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    button {
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      border-radius: 9px;
-      padding: 9px 12px;
+    /* Main Input Card */
+    .input-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-    }
-    button:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--green-main);
-      color: #ffffff;
-      border: none;
-    }
-    .btn-primary:hover { background: var(--green-dark); }
-    .btn-whatsapp {
-      display: inline-block;
-      background: #25D366;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      margin-top: 8px;
-    }
-    .btn-small {
-      padding: 5px 8px;
-      font-size: 0.74rem;
-      border-radius: 7px;
-    }
-    label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 4px;
-    }
-    input[type="number"], input[type="text"], select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      background: #ffffff;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-    details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      background: #f8fafc;
-    }
-    summary {
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #334155;
-    }
-    .warning-box {
-      background: #fef3c7;
-      border-left: 4px solid #d97706;
-      padding: 10px 12px;
-      border-radius: 9px;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      color: #78350f;
-    }
-
-    /* Green 3-Stat Summary Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: linear-gradient(135deg, #14532d 0%, #1f7a3e 100%);
-      color: #ffffff;
       border-radius: 14px;
-      padding: 12px 10px;
-      margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(20, 83, 45, 0.14);
-    }
-    .stat-cell {
-      text-align: center;
-      padding: 2px 4px;
-    }
-    .stat-cell + .stat-cell {
-      border-left: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .stat-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #bbf7d0;
-      font-weight: 700;
-    }
-    .stat-value {
-      font-size: 1.32rem;
-      font-weight: 800;
-      margin: 2px 0;
-      line-height: 1.1;
-    }
-    .stat-sub {
-      font-size: 0.68rem;
-      color: #dcfce7;
-    }
-
-    .advisor-box {
-      background: var(--green-bg);
-      border: 1px solid var(--green-light);
-      border-left: 4px solid var(--green-main);
-      border-radius: 12px;
+      margin: 0 12px 10px;
       padding: 12px;
-      margin-bottom: 12px;
-      font-size: 0.84rem;
     }
-    .advisor-box h4 {
-      margin: 0 0 5px;
-      font-size: 0.92rem;
-      color: var(--green-dark);
-    }
-
-    /* 2-Column Program Cards */
-    .course-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .input-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .course-card {
-      background: #ffffff;
-      border: 1px solid #d1fae5;
-      border-top: 3px solid var(--green-main);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 132px;
-    }
-    .course-card.near-card {
-      background: var(--amber-bg);
-      border-color: var(--amber-light);
-      border-top-color: var(--amber-main);
-    }
-    .course-uni {
-      font-size: 0.72rem;
+    .input-card-title {
+      margin: 0;
+      font-size: 0.88rem;
       font-weight: 800;
-      color: var(--green-dark);
-      margin-bottom: 3px;
+      color: #111827;
     }
-    .course-card.near-card .course-uni {
-      color: var(--amber-dark);
-    }
-    .course-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-    .course-meta {
+    .input-card-desc {
+      margin: 2px 0 0;
       font-size: 0.68rem;
       color: var(--muted);
-      margin-bottom: 3px;
     }
-    .badge-inline {
-      display: inline-block;
-      font-size: 0.68rem;
+    .mode-chip {
+      font-size: 0.64rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: var(--green-dark);
-      margin-bottom: 6px;
-    }
-    .course-card.near-card .badge-inline {
-      background: #fef3c7;
-      color: var(--amber-dark);
-    }
-
-    /* Deadline Tracker & Lower Cards */
-    .tracker-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.8rem;
-    }
-    .tracker-row:last-child { border-bottom: none; }
-    .status-pill {
-      flex: 0 0 auto;
-      font-size: 0.68rem;
-      font-weight: 700;
+      background: #f3f4f6;
+      color: #374151;
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .pill-closed { background: #f1f5f9; color: #475569; }
-    .pill-soon { background: #fef3c7; color: var(--amber-dark); }
-    .pill-open { background: #dcfce7; color: var(--green-dark); }
-
-    .campus-grid {
+    .agg-box {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+    }
+    .agg-box-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .agg-box-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .agg-number-input {
+      width: 90px;
+      border: none;
+      outline: none;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+    }
+    .agg-helper {
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .filter-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-bottom: 8px;
     }
-    .campus-tile {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px;
-      background: #ffffff;
-      text-align: center;
-      font-size: 0.72rem;
+    label {
+      display: block;
+      font-size: 0.66rem;
       font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 3px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      background: #ffffff;
+      color: #111827;
+    }
+    .search-bar-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .btn-search-green {
+      flex: 1;
+      background: var(--green-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-details-outline {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid var(--green-main);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inline-disclaimer {
+      margin-top: 9px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 0.66rem;
+      color: #78350f;
+    }
+
+    /* Green 3-Stat Summary Strip */
+    .green-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: linear-gradient(135deg, #0f5132 0%, #198754 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      margin: 0 12px 12px;
+      padding: 11px 6px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(15, 81, 50, 0.16);
+    }
+    .g-stat + .g-stat {
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .g-stat-top {
+      font-size: 0.66rem;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+    .g-stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+    .g-stat-sub {
+      font-size: 0.64rem;
+      color: #a7f3d0;
+    }
+
+    /* Section Headers & 2-Column Program Cards */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 12px 2px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .sec-sub {
+      margin: 0 12px 8px;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .badge-found {
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: #dcfce7;
+      color: var(--green-dark);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-near {
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: var(--amber-dark);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .prog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 0 12px 8px;
+    }
+    .prog-card {
+      background: var(--card);
+      border: 1px solid #d1fae5;
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 136px;
+    }
+    .prog-card.near {
+      background: var(--amber-bg);
+      border-color: var(--amber-light);
+    }
+    .prog-logo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .prog-logo {
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      color: var(--green-dark);
+      border: 1px solid #bbf7d0;
+    }
+    .prog-card.near .prog-logo {
+      background: #fef3c7;
+      color: var(--amber-dark);
+      border-color: #fde68a;
+    }
+    .prog-code {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.2;
+    }
+    .prog-uni {
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin: 2px 0 6px;
+      line-height: 1.2;
+    }
+    .prog-cutoff-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: var(--green-dark);
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .prog-card.near .prog-cutoff-tag {
+      background: #fef3c7;
+      color: var(--amber-dark);
+    }
+    .btn-save-card {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1f2937;
+      cursor: pointer;
+    }
+    .btn-save-card.saved {
+      background: #ecfdf5;
+      border-color: var(--green-main);
       color: var(--green-dark);
     }
-    .campus-tile img {
+
+    .csv-wrap {
+      margin: 0 12px 12px;
+    }
+    .btn-csv-outline {
       width: 100%;
-      height: 82px;
-      object-fit: cover;
-      border-radius: 7px;
-      display: block;
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid var(--green-main);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 3-Column Lower Overview Strip */
+    .lower-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 0 12px 12px;
+    }
+    .lower-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 0.66rem;
+    }
+    .lower-box-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #111827;
       margin-bottom: 4px;
     }
-    .info-mini {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
+    .lower-item {
+      color: #374151;
+      margin-bottom: 2px;
+      line-height: 1.25;
     }
-    .info-mini:last-child { margin-bottom: 0; }
-    .info-mini h4 { margin: 0 0 3px; font-size: 0.86rem; color: var(--green-dark); }
-    .info-mini p { margin: 2px 0; color: #334155; font-size: 0.76rem; }
+    .lower-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--green-main);
+      text-decoration: none;
+    }
 
-    .wish-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.82rem;
-    }
-    .wish-item:last-child { border-bottom: none; }
-    .rem-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.78rem;
-    }
-    .error-banner {
-      background: #fef2f2;
-      border-left: 4px solid #dc2626;
+    /* Expandable Panels (Summary, Deadlines, Calculator, Wishlist) */
+    .drawer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 0 12px 10px;
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      color: #991b1b;
-      margin-bottom: 12px;
-      display: none;
-    }
-    footer {
-      text-align: center;
       font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 18px;
+    }
+    .tracker-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .tracker-item-row:last-child { border-bottom: none; }
+    .status-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-closed { background: #f3f4f6; color: #4b5563; }
+    .st-soon { background: #fef3c7; color: #92400e; }
+    .st-open { background: #dcfce7; color: #166534; }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 40;
+    }
+    .bottom-btn {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #6b7280;
+    }
+    .bottom-btn.active {
+      color: var(--green-main);
+    }
+    .bottom-btn span:first-child {
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+    .error-msg {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      margin: 0 12px 10px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Hero Header -->
-    <div class="hero-card">
-      <div class="hero-top">
-        <span class="hero-tag">🇬🇭 Ghana • 2027 Admissions Hub</span>
-        <span class="hero-tag">WASSCE Best 6</span>
-      </div>
-      <div class="hero-main">
-        <img class="profile-avatar" src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="Pendyn University Checker" />
+  <div class="page-shell" id="top">
+    <!-- Top Green Header -->
+    <header class="top-hero">
+      <div class="top-hero-row">
         <div>
-          <h1 class="profile-title">Pendyn's University Checker</h1>
-          <div class="profile-handle">@pendyn.2027 • Aggregate & Cut-Off Explorer</div>
+          <h1 class="hero-headline">Find your university.</h1>
+          <p class="hero-sub">Check programmes you qualify for with your aggregate.</p>
+        </div>
+        <span class="intake-badge">🇬🇭 Ghana • 2027 Intake</span>
+      </div>
+    </header>
+
+    <!-- Profile Identity Strip -->
+    <div class="profile-bar">
+      <div class="profile-left">
+        <div class="avatar-box">🎓</div>
+        <div>
+          <h2 class="profile-name">Pendyn's University Checker <span style="color:#0284c7;">✔</span></h2>
+          <div class="profile-meta">@pendyn.2027</div>
+          <span class="pill-tag">WASSCE • 2027</span>
         </div>
       </div>
-      <p class="profile-bio">Check your Best 6 WASSCE aggregate, compare cut-off points, spot 1–2 point near-matches, and save your shortlist.</p>
+      <div class="profile-icons" aria-hidden="true">
+        <span>🔔</span>
+        <span>≡</span>
+      </div>
     </div>
 
-    <div class="notice-banner">
-      <b>📅 Admissions Note:</b> Main 2026/2027 windows at major public universities have closed, and 2027/2028 dates are awaiting official releases. Always confirm directly with each university portal.
+    <!-- Admissions Deadline Banner -->
+    <div class="deadline-banner">
+      <div class="deadline-left">
+        <div class="deadline-cal">📅</div>
+        <div>
+          <div class="deadline-title">2027 Admissions Tracker</div>
+          <div class="deadline-sub" id="bannerDeadlineNote">Verify 2027/2028 dates on official university portals</div>
+        </div>
+      </div>
+      <a href="#deadlinesSection" class="deadline-pill">Status →</a>
     </div>
 
-    <div id="errorBox" class="error-banner"></div>
-
-    <!-- Slide-Right Navigation Bar right above Aggregate Input Card -->
-    <nav class="slide-nav" aria-label="Slide right for multi-sitting and sections">
-      <a class="slide-pill" href="#aggregate-card">🎯 Aggregate</a>
-      <a class="slide-pill featured" href="sittings.html">🔁 Multi-Sitting (WASSCE + NOVDEC) →</a>
-      <a class="slide-pill" href="#matchedSection">✅ Matched</a>
-      <a class="slide-pill" href="#nearMatchSection">🎯 Near-Match</a>
-      <a class="slide-pill" href="#deadlineTrackerCard">🗓️ Deadlines</a>
-      <a class="slide-pill" href="#wishlistCard">⭐ Wishlist</a>
-    </nav>
-
-    <!-- Aggregate Input Card -->
-    <div class="card" id="aggregate-card">
-      <div class="btn-row">
-        <button type="button" id="sampleBtn">🧪 Sample (Agg 14)</button>
-        <button type="button" id="resetBtn">🔄 Reset</button>
+    <!-- My Tracker & School Filter -->
+    <div class="tracker-row-grid">
+      <div class="mini-card">
+        <div class="mini-card-head">
+          <span class="mini-card-title">My Tracker</span>
+          <span class="mini-card-sub" id="trackerSavedLabel">Saved • 0 programmes</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="trackerProgressBar"></div>
+        </div>
+        <div class="progress-pct" id="trackerPctLabel">0% shortlisted</div>
       </div>
 
-      <label for="aggInput">Your Best 6 WASSCE Aggregate (6 to 36 — lower is better)</label>
-      <input type="number" id="aggInput" min="6" max="36" step="1" value="6" />
+      <div class="mini-card">
+        <div class="mini-card-head">
+          <span class="mini-card-title">School Filter</span>
+          <div class="school-badges">
+            <span class="school-dot">UG</span>
+            <span class="school-dot">KNUST</span>
+            <span class="school-dot">UCC</span>
+          </div>
+        </div>
+        <select id="uniSelect" aria-label="University" style="margin-top:4px; font-size:0.72rem; padding:5px 7px;">
+          <option value="All Universities">All Schools</option>
+        </select>
+      </div>
+    </div>
 
-      <div class="grid-2">
+    <!-- Horizontal Navigation Strip (Aggregate | Multi-Sitting | Deadlines) -->
+    <nav class="mode-strip" aria-label="Checker modes and sections">
+      <a class="mode-tab active" href="#aggregateInputSection">🧮 Aggregate</a>
+      <a class="mode-tab" href="sittings.html">🔁 Multi-Sitting</a>
+      <a class="mode-tab" href="#deadlinesSection">🗓️ Deadlines</a>
+      <a class="mode-tab" href="#wishlistSection">⭐ Wishlist</a>
+    </nav>
+
+    <div id="errorBox" class="error-msg"></div>
+
+    <!-- Aggregate Input Card -->
+    <section class="input-card" id="aggregateInputSection">
+      <div class="input-card-top">
         <div>
-          <label for="uniSelect">University</label>
-          <select id="uniSelect"><option value="All Universities">All Universities</option></select>
+          <h3 class="input-card-title">Aggregate Input</h3>
+          <p class="input-card-desc">Enter your best 6 subjects aggregate</p>
+        </div>
+        <span class="mode-chip" id="sampleTrigger" style="cursor:pointer;" title="Load sample aggregate 14">• WASSCE • Sample 14</span>
+      </div>
+
+      <div class="agg-box">
+        <div class="agg-box-label">Your Aggregate (Agg)</div>
+        <div class="agg-box-row">
+          <input type="number" id="aggInput" class="agg-number-input" min="6" max="36" step="1" value="12" aria-label="Your Best 6 Aggregate" />
+          <span style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="aggScaleNote">6–36 • ✏️</span>
+        </div>
+      </div>
+      <div class="agg-helper">Lower is better • e.g. 06, 12, 18 <button type="button" id="resetInlineBtn" style="background:none; border:none; color:var(--green-main); font-weight:700; font-size:0.64rem; cursor:pointer; padding:0;">Reset</button></div>
+
+      <div class="filter-grid-2">
+        <div>
+          <label for="uniMirrorSelect">University</label>
+          <select id="uniMirrorSelect"><option value="All Universities">All Universities</option></select>
         </div>
         <div>
           <label for="catSelect">Field of Study</label>
@@ -538,197 +793,162 @@
         </div>
       </div>
 
-      <label for="searchInput">🔍 Search Course Name</label>
-      <input type="text" id="searchInput" placeholder="e.g., Computer Science, Nursing, Building Technology" />
+      <div class="search-bar-row">
+        <input type="text" id="searchInput" placeholder="Search course (e.g. Computer Science, Nursing)" aria-label="Search course" style="flex:1.4;" />
+        <button type="button" class="btn-search-green" id="searchFocusBtn">🔍 Search</button>
+        <button type="button" class="btn-details-outline" id="toggleDetailsBtn">Details ▾</button>
+      </div>
 
-      <details>
-        <summary>More options: Subject calculator & core pass check</summary>
-        <div style="margin-top: 10px;">
-          <label style="display:flex; align-items:center; gap:6px; font-weight:700;">
-            <input type="checkbox" id="useCalcCheck" /> Calculate aggregate from 3 cores + 3 electives
-          </label>
-          <div id="calcPanel" style="display:none; margin-top:8px;">
-            <div class="grid-3">
-              <div><label for="calcEng">English</label><select id="calcEng"></select></div>
-              <div><label for="calcMath">Core Math</label><select id="calcMath"></select></div>
-              <div><label for="calcSci">Sci / Social</label><select id="calcSci"></select></div>
-            </div>
-            <div class="grid-3">
-              <div><label for="el1">Elective 1</label><select id="el1"></select></div>
-              <div><label for="el2">Elective 2</label><select id="el2"></select></div>
-              <div><label for="el3">Elective 3</label><select id="el3"></select></div>
-            </div>
-            <p class="caption" id="calcPreview" style="margin-bottom:6px;"></p>
-            <button type="button" class="btn-primary" id="applyCalcBtn" style="width:100%;">Apply Calculated Aggregate</button>
+      <div id="extraOptionsBox" style="display:none; margin-top:10px; padding-top:8px; border-top:1px solid #eef2f6;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; margin-bottom:6px;">
+          <input type="checkbox" id="useCalcCheck" /> Calculate aggregate from 3 cores + 3 electives
+        </label>
+        <div id="calcPanel" style="display:none; margin-bottom:8px;">
+          <div class="filter-grid-2" style="grid-template-columns:repeat(3,1fr); gap:5px;">
+            <div><label for="calcEng">English</label><select id="calcEng"></select></div>
+            <div><label for="calcMath">Core Math</label><select id="calcMath"></select></div>
+            <div><label for="calcSci">Sci/Social</label><select id="calcSci"></select></div>
           </div>
-
-          <label style="display:flex; align-items:center; gap:6px; font-weight:700; margin-top:12px;">
-            <input type="checkbox" id="useCoreCheck" /> Check core pass grades (C6 or better)
-          </label>
-          <div id="corePanel" style="display:none; margin-top:8px;">
-            <div class="grid-3">
-              <div><label for="chkEng">English</label><select id="chkEng"></select></div>
-              <div><label for="chkMath">Core Math</label><select id="chkMath"></select></div>
-              <div><label for="chkSci">Sci / Social</label><select id="chkSci"></select></div>
-            </div>
+          <div class="filter-grid-2" style="grid-template-columns:repeat(3,1fr); gap:5px;">
+            <div><label for="el1">Elec 1</label><select id="el1"></select></div>
+            <div><label for="el2">Elec 2</label><select id="el2"></select></div>
+            <div><label for="el3">Elec 3</label><select id="el3"></select></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span id="calcPreview" style="font-size:0.68rem; color:var(--muted);">Total: 24</span>
+            <button type="button" id="applyCalcBtn" class="btn-search-green" style="flex:0 0 auto; padding:5px 9px; font-size:0.7rem;">Apply</button>
           </div>
         </div>
-      </details>
-    </div>
 
-    <!-- Disclaimer & Green 3-Stat Summary Strip -->
-    <div class="disclaimer-strip">
-      <b>Disclaimer:</b> Cut-off scores and program availability shown are for reference guidance and may shift each cycle. Verify final requirements with each university.
-    </div>
-
-    <div id="coreWarning" class="warning-box" style="display:none;">
-      ⚠️ <b>Core Prerequisite Notice:</b> A core grade below C6 is selected. Most degree programs require C6 or better in core subjects.
-    </div>
-
-    <div class="stats-strip">
-      <div class="stat-cell">
-        <div class="stat-label">Your Agg</div>
-        <div class="stat-value" id="metricAgg">6</div>
-        <div class="stat-sub">Best 6</div>
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem;">
+          <input type="checkbox" id="useCoreCheck" /> Check core pass grades (C6+)
+        </label>
+        <div id="corePanel" style="display:none; margin-top:6px;">
+          <div class="filter-grid-2" style="grid-template-columns:repeat(3,1fr); gap:5px;">
+            <div><label for="chkEng">English</label><select id="chkEng"></select></div>
+            <div><label for="chkMath">Core Math</label><select id="chkMath"></select></div>
+            <div><label for="chkSci">Sci/Social</label><select id="chkSci"></select></div>
+          </div>
+        </div>
       </div>
-      <div class="stat-cell">
-        <div class="stat-label">Matched</div>
-        <div class="stat-value" id="metricMatched">0</div>
-        <div class="stat-sub">Programs</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-label">Wishlist</div>
-        <div class="stat-value" id="metricWish">0</div>
-        <div class="stat-sub">Saved</div>
-      </div>
-    </div>
 
-    <div class="advisor-box" id="advisorCard">
-      <h4 id="advisorTitle">💬 Summary for Aggregate 6</h4>
-      <div id="advisorBody">Loading cut-off data...</div>
+      <div id="coreWarning" style="display:none; margin-top:8px; background:#fef3c7; border:1px solid #fde68a; border-radius:8px; padding:6px 8px; font-size:0.68rem; color:#92400e;">
+        ⚠️ Core subject below C6 selected. Most degree courses require C6 or better.
+      </div>
+
+      <div class="inline-disclaimer">
+        ⓘ <b>Disclaimer:</b> Cut-off aggregates shown are for reference guidance and may change each admission cycle. Always confirm requirements on the official university portal.
+      </div>
+    </section>
+
+    <!-- Green 3-Stat Summary Strip -->
+    <div class="green-stats">
+      <div class="g-stat">
+        <div class="g-stat-top">🎯 Your Agg</div>
+        <div class="g-stat-num" id="statAgg">12</div>
+        <div class="g-stat-sub">Best 6</div>
+      </div>
+      <div class="g-stat">
+        <div class="g-stat-top">✅ Matched</div>
+        <div class="g-stat-num" id="statMatched">0</div>
+        <div class="g-stat-sub">programmes</div>
+      </div>
+      <div class="g-stat">
+        <div class="g-stat-top">💚 Wishlist</div>
+        <div class="g-stat-num" id="statWish">0</div>
+        <div class="g-stat-sub">saved</div>
+      </div>
     </div>
 
     <!-- Matched Programs (2-Column Grid) -->
-    <div id="matchedSection">
-      <div class="section-header">
-        <h3>✅ Matched Programs</h3>
-        <span class="count-pill" id="matchedCountBadge">0 found</span>
+    <section id="matchedSection">
+      <div class="sec-head">
+        <h3 class="sec-title">Matched Programs</h3>
+        <span class="badge-found" id="matchedBadge">0 found</span>
       </div>
-      <p class="caption">Cut-off at or above your aggregate, sorted by competitiveness:</p>
-      <div class="card">
-        <div id="courseGrid" class="course-grid"></div>
-        <div id="noMatchesMsg" style="display:none; font-size:0.84rem; color:#475569; padding:6px 0;">
-          No programs match your current aggregate, core grades, or filters.
-        </div>
-        <details id="remainingDetails" style="display:none; margin-top:8px;">
-          <summary id="remainingSummary">View remaining matched programs...</summary>
-          <div id="remainingList" style="margin-top:8px;"></div>
-        </details>
-        <div style="margin-top:10px;">
-          <button type="button" class="btn-primary" id="downloadCsvBtn" style="width:100%;">📥 Download Matched Programs (CSV)</button>
-        </div>
+      <p class="sec-sub">Cut-off ≥ your aggregate • shows buffer points</p>
+      <div class="prog-grid" id="matchedGrid"></div>
+      <div id="noMatchedNote" style="display:none; margin:0 12px 8px; font-size:0.74rem; color:var(--muted);">
+        No programs match your current filters and aggregate.
       </div>
-    </div>
+      <div class="csv-wrap">
+        <button type="button" class="btn-csv-outline" id="downloadCsvBtn">⬇ Download Matched Programs (CSV)</button>
+      </div>
+    </section>
 
     <!-- Near-Match Programs: 1-2 Pts Away (2-Column Grid) -->
-    <div id="nearMatchSection">
-      <div class="section-header">
-        <h3>🎯 Near-Match Programs (1–2 Pts Away)</h3>
-        <span class="count-pill amber" id="nearCountBadge">0 close</span>
-      </div>
-      <p class="caption">Programs within 1–2 points of your aggregate—useful for resit planning or close backups:</p>
-      <div class="card">
-        <div id="nearMatchGrid" class="course-grid"></div>
-        <div id="noNearMatchesMsg" style="display:none; font-size:0.84rem; color:#475569; padding:6px 0;">
-          No near-match programs within 1–2 points under your current filters.
-        </div>
-        <details id="nearRemainingDetails" style="display:none; margin-top:8px;">
-          <summary id="nearRemainingSummary">View remaining near-match programs...</summary>
-          <div id="nearRemainingList" style="margin-top:8px;"></div>
-        </details>
-      </div>
-    </div>
-
-    <!-- Wishlist & Top 3 -->
-    <div id="wishlistCard">
-      <div class="section-header">
-        <h3>⭐ Saved Wishlist & Top 3</h3>
-      </div>
-      <p class="caption">Bookmark programs from the cards above and share via WhatsApp:</p>
-      <div class="card">
-        <div id="wishlistContainer"></div>
-        <a id="wishWhatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener" style="display:none;">💬 Share Wishlist via WhatsApp</a>
-
-        <div style="border-top:1px solid #f1f5f9; margin-top:12px; padding-top:10px;">
-          <label style="margin-bottom:4px;">🏆 First 3 Matched Programs</label>
-          <div id="top3Container"></div>
-          <a id="top3Whatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener" style="display:none;">💬 Share Top 3 via WhatsApp</a>
+    <section id="nearMatchSection">
+      <div class="sec-head">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <h3 class="sec-title">Near-Match Programs</h3>
+          <span class="badge-near">1–2 Pts Away</span>
         </div>
       </div>
-    </div>
-
-    <!-- Deadline Tracker -->
-    <div id="deadlineTrackerCard">
-      <div class="section-header">
-        <h3>🗓️ Application Window Tracker</h3>
+      <p class="sec-sub">You're close — 1 or 2 aggregate points away from cut-off</p>
+      <div class="prog-grid" id="nearGrid"></div>
+      <div id="noNearNote" style="display:none; margin:0 12px 10px; font-size:0.74rem; color:var(--muted);">
+        No near-match programs within 1–2 points under current filters.
       </div>
-      <p class="caption">Update statuses in <code>DEADLINES_DATA</code> as new admission notices are released:</p>
-      <div class="card">
-        <label for="trackerUniFilter">School Filter</label>
-        <select id="trackerUniFilter" style="margin-bottom:6px;">
+    </section>
+
+    <!-- 3-Column Lower Overview Strip (Wishlist & Top 3 | Campus Halls | Scholarships) -->
+    <section class="lower-3-grid" id="wishlistSection">
+      <div class="lower-box">
+        <div class="lower-box-title">💚 Wishlist & Top 3</div>
+        <div id="miniWishlistBody">
+          <div class="lower-item">No saved courses yet.</div>
+        </div>
+        <a href="#fullWishlistDrawer" class="lower-link">View / Share →</a>
+      </div>
+
+      <div class="lower-box">
+        <div class="lower-box-title">🏛️ Campus Halls</div>
+        <div class="lower-item"><b>UG:</b> Legon, Akuafo, Sarbah</div>
+        <div class="lower-item"><b>KNUST:</b> Conti, Katanga, Rep</div>
+        <div class="lower-item"><b>UCC:</b> Casford, Atlantic</div>
+        <a href="#deadlinesSection" class="lower-link">+ More info →</a>
+      </div>
+
+      <div class="lower-box">
+        <div class="lower-box-title">🎓 Scholarships</div>
+        <div class="lower-item"><b>GETFund:</b> Tuition & aid</div>
+        <div class="lower-item"><b>Mastercard:</b> Partner aid</div>
+        <div class="lower-item"><b>GNPC & MTN:</b> Schemes</div>
+        <a href="#deadlinesSection" class="lower-link">Portals →</a>
+      </div>
+    </section>
+
+    <!-- Expandable Wishlist & Summary Drawer -->
+    <section class="drawer-card" id="fullWishlistDrawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b style="color:var(--green-dark);">⭐ Saved Wishlist & Top 3 Summary</b>
+        <span id="summaryLine" style="font-size:0.68rem; color:var(--muted);"></span>
+      </div>
+      <div id="fullWishlistList"></div>
+      <div id="fullTop3List" style="margin-top:6px; padding-top:6px; border-top:1px solid #f1f5f9;"></div>
+      <a id="waShareLink" href="#" target="_blank" rel="noopener" style="display:none; margin-top:8px; background:#25D366; color:#fff; text-decoration:none; padding:6px 10px; border-radius:8px; font-size:0.72rem; font-weight:700;">💬 Share on WhatsApp</a>
+    </section>
+
+    <!-- Deadline Tracker Section -->
+    <section class="drawer-card" id="deadlinesSection">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+        <b style="color:var(--green-dark);">🗓️ Admissions Deadline Tracker</b>
+        <select id="trackerFilter" style="width:auto; font-size:0.7rem; padding:4px 7px;">
           <option value="All">All Schools</option>
         </select>
-        <div id="deadlineTrackerList"></div>
       </div>
-    </div>
-
-    <!-- Campus Halls & Scholarships (Compact 2-Column Pair) -->
-    <div class="section-header">
-      <h3>🏛️ Campus Halls & Aid</h3>
-    </div>
-    <div class="grid-2" style="align-items:start;">
-      <div class="card" style="margin-bottom:0;">
-        <label for="hostelSelect">Campus Housing</label>
-        <select id="hostelSelect" style="margin-bottom:8px;">
-          <option value="University of Ghana (Legon)">UG (Legon)</option>
-          <option value="KNUST (Kumasi)">KNUST (Kumasi)</option>
-          <option value="University of Cape Coast (UCC)">UCC (Cape Coast)</option>
-          <option value="Ashesi University">Ashesi University</option>
-        </select>
-        <div id="hostelList"></div>
-        <div class="campus-grid" style="margin-top:10px;">
-          <div class="campus-tile">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Balme_Library_of_University_of_Ghana.jpg" alt="UG Legon" loading="lazy" />
-            UG Legon
-          </div>
-          <div class="campus-tile">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/College_of_Engineering,_KNUST,_Kumasi,_Ghana.JPG" alt="KNUST Kumasi" loading="lazy" />
-            KNUST
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:0;">
-        <label style="margin-bottom:8px;">🎓 Scholarships & Aid</label>
-        <div class="info-mini">
-          <h4>GETFund Scholarship</h4>
-          <p>Tuition & facility support per guidelines.</p>
-          <p><b>Portal:</b> scholarships.getfund.gov.gh</p>
-        </div>
-        <div class="info-mini">
-          <h4>Mastercard Foundation</h4>
-          <p>Partner university academic/residential aid.</p>
-        </div>
-        <div class="info-mini">
-          <h4>GNPC & MTN Foundation</h4>
-          <p>Eligible undergraduate schemes.</p>
-          <p><b>Portals:</b> gnpcfoundation.org • mtn.com.gh/foundation</p>
-        </div>
-      </div>
-    </div>
-
-    <footer>Built by Pendyn • Always verify cut-offs and dates with official university portals.</footer>
+      <div id="trackerRows"></div>
+    </section>
   </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a class="bottom-btn active" href="#top"><span>🏠</span><span>Home</span></a>
+    <a class="bottom-btn" href="#aggregateInputSection"><span>🔍</span><span>Checker</span></a>
+    <a class="bottom-btn" href="#wishlistSection"><span>💚</span><span>Wishlist</span></a>
+    <a class="bottom-btn" href="#deadlinesSection"><span>📅</span><span>Deadlines</span></a>
+    <a class="bottom-btn" href="sittings.html"><span>🔁</span><span>Sittings</span></a>
+  </nav>
 
   <script>
     const GRADE_CHOICES = ["A1", "B2", "B3", "C4", "C5", "C6", "D7 (Fail)", "E8 (Fail)", "F9 (Fail)"];
@@ -737,89 +957,17 @@
       "D7 (Fail)": 7, "E8 (Fail)": 8, "F9 (Fail)": 9
     };
 
-    // Edit status ("Open" | "Closing Soon" | "Closed") and note each admission cycle
     const DEADLINES_DATA = [
-      {
-        university: "University of Ghana (Legon)",
-        status: "Closed",
-        pillClass: "pill-closed",
-        note: "2026/2027 intake closed; check admissions.ug.edu.gh for 2027/2028."
-      },
-      {
-        university: "KNUST (Kumasi)",
-        status: "Closed",
-        pillClass: "pill-closed",
-        note: "2026/2027 intake closed; check KNUST portal for 2027/2028 dates."
-      },
-      {
-        university: "University of Cape Coast (UCC)",
-        status: "Closed",
-        pillClass: "pill-closed",
-        note: "2026/2027 intake closed; check apply.ucc.edu.gh for upcoming cycle."
-      },
-      {
-        university: "Ashesi University",
-        status: "Closing Soon",
-        pillClass: "pill-soon",
-        note: "Confirm current cohort deadlines on Ashesi's official admissions page."
-      },
-      {
-        university: "UEW & UMaT",
-        status: "Closed",
-        pillClass: "pill-closed",
-        note: "2026/2027 regular intake closed; verify official portals for 2027/2028."
-      }
+      { university: "University of Ghana", status: "Closed", cls: "st-closed", note: "2026/2027 intake closed; check admissions.ug.edu.gh for 2027/2028." },
+      { university: "KNUST", status: "Closed", cls: "st-closed", note: "2026/2027 intake closed; check KNUST admissions portal for 2027/2028." },
+      { university: "University of Cape Coast", status: "Closed", cls: "st-closed", note: "2026/2027 intake closed; check apply.ucc.edu.gh for next cycle." },
+      { university: "Ashesi University", status: "Closing Soon", cls: "st-soon", note: "Verify current admissions cycle dates on Ashesi's portal." }
     ];
-
-    const HOSTELS_DATA = {
-      "University of Ghana (Legon)": [
-        { name: "Traditional Halls (Legon, Akuafo, Sarbah, Commonwealth, Volta)", type: "On-Campus" },
-        { name: "Pentagon, Evandy, Bani & TF Hostels", type: "Campus / Nearby" }
-      ],
-      "KNUST (Kumasi)": [
-        { name: "Katanga, Conti, Republic, Independence, Queens & Africa Halls", type: "On-Campus" },
-        { name: "Ayeduase & Kotei Student Hostels", type: "Nearby" }
-      ],
-      "University of Cape Coast (UCC)": [
-        { name: "Casford, Atlantic, Oguaa, Adehye & Valco Halls", type: "On-Campus" },
-        { name: "Amamoma & Science Hostels", type: "Nearby" }
-      ],
-      "Ashesi University": [
-        { name: "Dufie, Sisulu & Wangari Maathai Housing", type: "On-Campus" },
-        { name: "Berekuso Student Hostels", type: "Nearby" }
-      ]
-    };
 
     let allRows = [];
     let currentQualified = [];
-    let currentNearMatches = [];
+    let currentNear = [];
     let wishlist = JSON.parse(localStorage.getItem("pendyn_wishlist") || "[]");
-
-    const trackerSel = document.getElementById("trackerUniFilter");
-    DEADLINES_DATA.forEach(d => {
-      const opt = document.createElement("option");
-      opt.value = d.university;
-      opt.textContent = d.university;
-      trackerSel.appendChild(opt);
-    });
-
-    function renderDeadlineTracker() {
-      const selected = trackerSel.value;
-      const items = selected === "All"
-        ? DEADLINES_DATA
-        : DEADLINES_DATA.filter(d => d.university === selected);
-
-      document.getElementById("deadlineTrackerList").innerHTML = items.map(item => `
-        <div class="tracker-row">
-          <div>
-            <div style="font-weight:700; color:#0f172a;">${escapeHtml(item.university)}</div>
-            <div style="font-size:0.74rem; color:#64748b;">${escapeHtml(item.note)}</div>
-          </div>
-          <span class="status-pill ${item.pillClass}">${escapeHtml(item.status)}</span>
-        </div>
-      `).join("");
-    }
-    trackerSel.addEventListener("change", renderDeadlineTracker);
 
     ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3", "chkEng", "chkMath", "chkSci"].forEach(id => {
       const sel = document.getElementById(id);
@@ -832,44 +980,13 @@
       sel.value = "C4";
     });
 
-    function showError(msg) {
-      const box = document.getElementById("errorBox");
-      box.textContent = msg;
-      box.style.display = "block";
-    }
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') { cell += '"'; i++; }
-          else if (ch === '"') { inQuotes = false; }
-          else { cell += ch; }
-        } else {
-          if (ch === '"') { inQuotes = true; }
-          else if (ch === ",") { row.push(cell.trim()); cell = ""; }
-          else if (ch === "\n" || ch === "\r") {
-            if (ch === "\r" && next === "\n") i++;
-            row.push(cell.trim());
-            if (row.some(v => v !== "")) rows.push(row);
-            row = []; cell = "";
-          } else { cell += ch; }
-        }
-      }
-      row.push(cell.trim());
-      if (row.some(v => v !== "")) rows.push(row);
-      if (rows.length < 2) return [];
-      const headers = rows[0];
-      return rows.slice(1).map(r => {
-        const obj = {};
-        headers.forEach((h, idx) => obj[h] = r[idx] !== undefined ? r[idx] : "");
-        obj.Cutoff = parseInt(obj.Cutoff, 10);
-        return obj;
-      }).filter(r => r.University && r.Course && !isNaN(r.Cutoff));
-    }
+    const trackerFilter = document.getElementById("trackerFilter");
+    DEADLINES_DATA.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d.university;
+      opt.textContent = d.university;
+      trackerFilter.appendChild(opt);
+    });
 
     function escapeHtml(str) {
       return String(str)
@@ -879,244 +996,213 @@
         .replace(/"/g, "&quot;");
     }
 
+    function shortCode(uni, course) {
+      const u = uni.toUpperCase();
+      let prefix = "UNI";
+      if (u.includes("GHANA") || u.includes("LEGON")) prefix = "UG";
+      else if (u.includes("KNUST") || u.includes("NKRUMAH")) prefix = "KNUST";
+      else if (u.includes("CAPE COAST") || u.includes("UCC")) prefix = "UCC";
+      else if (u.includes("ASHESI")) prefix = "Ashesi";
+      else if (u.includes("UEW") || u.includes("EDUCATION")) prefix = "UEW";
+      else if (u.includes("UMAT") || u.includes("MINES")) prefix = "UMaT";
+      return `${prefix} - ${course}`;
+    }
+
     function saveWishlist() {
       localStorage.setItem("pendyn_wishlist", JSON.stringify(wishlist));
     }
 
-    function toggleWishlistItem(cId) {
-      const idx = wishlist.indexOf(cId);
-      if (idx === -1) wishlist.push(cId);
+    function toggleSave(itemStr) {
+      const idx = wishlist.indexOf(itemStr);
+      if (idx === -1) wishlist.push(itemStr);
       else wishlist.splice(idx, 1);
       saveWishlist();
       render();
     }
 
-    function updateCalcPreview() {
-      const corePts = GRADE_POINTS[document.getElementById("calcEng").value]
-                    + GRADE_POINTS[document.getElementById("calcMath").value]
-                    + GRADE_POINTS[document.getElementById("calcSci").value];
-      const elecPts = GRADE_POINTS[document.getElementById("el1").value]
-                    + GRADE_POINTS[document.getElementById("el2").value]
-                    + GRADE_POINTS[document.getElementById("el3").value];
-      const total = corePts + elecPts;
-      document.getElementById("calcPreview").textContent =
-        `Subject total: ${total} (Cores: ${corePts} + Electives: ${elecPts})`;
-      return total;
-    }
-
-    function renderHostels() {
-      const uni = document.getElementById("hostelSelect").value;
-      const list = HOSTELS_DATA[uni] || [];
-      document.getElementById("hostelList").innerHTML = list.map(h => `
-        <div class="info-mini">
-          <h4>${escapeHtml(h.name)}</h4>
-          <p>${escapeHtml(h.type)}</p>
+    function renderDeadlineRows() {
+      const selVal = trackerFilter.value;
+      const rows = selVal === "All" ? DEADLINES_DATA : DEADLINES_DATA.filter(d => d.university === selVal);
+      document.getElementById("trackerRows").innerHTML = rows.map(r => `
+        <div class="tracker-item-row">
+          <div>
+            <div style="font-weight:700; color:#111827;">${escapeHtml(r.university)}</div>
+            <div style="font-size:0.68rem; color:var(--muted);">${escapeHtml(r.note)}</div>
+          </div>
+          <span class="status-tag ${r.cls}">${escapeHtml(r.status)}</span>
         </div>
       `).join("");
+    }
+    trackerFilter.addEventListener("change", renderDeadlineRows);
+
+    function updateCalcPreview() {
+      const pts = ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3"]
+        .reduce((sum, id) => sum + GRADE_POINTS[document.getElementById(id).value], 0);
+      document.getElementById("calcPreview").textContent = `Total: ${pts}`;
+      return pts;
     }
 
     function render() {
       const agg = Math.min(36, Math.max(6, parseInt(document.getElementById("aggInput").value, 10) || 6));
-      const uniFilter = document.getElementById("uniSelect").value;
-      const catFilter = document.getElementById("catSelect").value;
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const keywords = query ? query.split(/\s+/) : [];
+      const uni = document.getElementById("uniSelect").value;
+      const cat = document.getElementById("catSelect").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const keywords = q ? q.split(/\s+/) : [];
 
       const checkCores = document.getElementById("useCoreCheck").checked;
-      const hasFailedCore = checkCores && [
-        document.getElementById("chkEng").value,
-        document.getElementById("chkMath").value,
-        document.getElementById("chkSci").value
-      ].some(g => g.includes("Fail"));
-
+      const hasFailedCore = checkCores && ["chkEng", "chkMath", "chkSci"]
+        .some(id => document.getElementById(id).value.includes("Fail"));
       document.getElementById("coreWarning").style.display = hasFailedCore ? "block" : "none";
 
-      const filtered = allRows.filter(r => {
-        if (uniFilter !== "All Universities" && r.University !== uniFilter) return false;
-        if (catFilter !== "All Fields" && r.Category !== catFilter) return false;
+      const base = allRows.filter(r => {
+        if (uni !== "All Universities" && r.University !== uni) return false;
+        if (cat !== "All Fields" && r.Category !== cat) return false;
         if (keywords.length && !keywords.some(k => r.Course.toLowerCase().includes(k))) return false;
         return true;
       });
 
-      currentQualified = hasFailedCore ? [] : filtered
+      currentQualified = hasFailedCore ? [] : base
         .filter(r => agg <= r.Cutoff)
         .sort((a, b) => a.Cutoff - b.Cutoff || a.University.localeCompare(b.University));
 
-      currentNearMatches = hasFailedCore ? [] : filtered
+      currentNear = hasFailedCore ? [] : base
         .filter(r => r.Cutoff < agg && (agg - r.Cutoff) <= 2)
         .sort((a, b) => (agg - a.Cutoff) - (agg - b.Cutoff) || a.University.localeCompare(b.University));
 
-      document.getElementById("metricAgg").textContent = agg;
-      document.getElementById("metricMatched").textContent = currentQualified.length;
-      document.getElementById("metricWish").textContent = wishlist.length;
-      document.getElementById("matchedCountBadge").textContent = `${currentQualified.length} found`;
-      document.getElementById("nearCountBadge").textContent = `${currentNearMatches.length} close`;
+      document.getElementById("statAgg").textContent = agg;
+      document.getElementById("statMatched").textContent = currentQualified.length;
+      document.getElementById("statWish").textContent = wishlist.length;
+      document.getElementById("matchedBadge").textContent = `${currentQualified.length} found`;
+      document.getElementById("summaryLine").textContent = `Agg ${agg} • ${currentNear.length} near-match`;
 
-      document.getElementById("advisorTitle").textContent = `💬 Summary for Aggregate ${agg}`;
-      if (hasFailedCore) {
-        document.getElementById("advisorBody").textContent = "Program matches are hidden while a core grade below C6 is selected.";
+      // Tracker progress
+      const pct = Math.min(100, Math.round((wishlist.length / 6) * 100));
+      document.getElementById("trackerSavedLabel").textContent = `Saved • ${wishlist.length} programmes`;
+      document.getElementById("trackerProgressBar").style.width = `${pct}%`;
+      document.getElementById("trackerPctLabel").textContent = `${pct}% shortlisted`;
+
+      // Matched Grid (top 6 cards on initial view)
+      const mGrid = document.getElementById("matchedGrid");
+      const noM = document.getElementById("noMatchedNote");
+      if (!currentQualified.length) {
+        mGrid.innerHTML = "";
+        noM.style.display = "block";
       } else {
-        const uniqueUnis = new Set(currentQualified.map(r => r.University)).size;
-        const catCounts = {};
-        currentQualified.forEach(r => { catCounts[r.Category] = (catCounts[r.Category] || 0) + 1; });
-        const topFields = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]).join(", ") || "N/A";
-        document.getElementById("advisorBody").innerHTML = `
-          <p style="margin:0 0 4px;">You qualify for <b>${currentQualified.length}</b> program(s) across <b>${uniqueUnis}</b> institution(s), with <b>${currentNearMatches.length}</b> near-match option(s) within 1–2 points.</p>
-          <p style="margin:0; font-size:0.78rem; color:#166534;"><b>Top fields:</b> ${escapeHtml(topFields)}</p>
-        `;
-      }
-
-      const grid = document.getElementById("courseGrid");
-      const noMatches = document.getElementById("noMatchesMsg");
-      const remDetails = document.getElementById("remainingDetails");
-      const remList = document.getElementById("remainingList");
-
-      if (currentQualified.length === 0) {
-        grid.innerHTML = "";
-        noMatches.style.display = "block";
-        remDetails.style.display = "none";
-      } else {
-        noMatches.style.display = "none";
-        grid.innerHTML = currentQualified.slice(0, 12).map(r => {
+        noM.style.display = "none";
+        mGrid.innerHTML = currentQualified.slice(0, 6).map(r => {
           const buf = r.Cutoff - agg;
-          const badgeText = buf >= 3 ? `${buf} pt buffer` : (buf >= 1 ? `${buf} pt buffer` : "At cut-off");
-          const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
-          const saved = wishlist.includes(cId);
+          const bufText = buf > 0 ? `${buf} pt buffer` : "At cut-off";
+          const idStr = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
+          const saved = wishlist.includes(idStr);
           return `
-            <div class="course-card">
+            <div class="prog-card">
               <div>
-                <div class="course-uni">${escapeHtml(r.University)}</div>
-                <div class="course-title">${escapeHtml(r.Course)}</div>
+                <div class="prog-logo-row">
+                  <span class="prog-logo">${escapeHtml(shortCode(r.University, "").replace(" - ", ""))}</span>
+                  <span style="font-size:0.72rem; color:#9ca3af;">🔖</span>
+                </div>
+                <div class="prog-code">${escapeHtml(shortCode(r.University, r.Course))}</div>
+                <div class="prog-uni">${escapeHtml(r.University)}</div>
               </div>
               <div>
-                <div class="course-meta">Cut-off ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
-                <span class="badge-inline">${badgeText}</span>
-                <button type="button" class="btn-small" style="width:100%;" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>
-                  ${saved ? "⭐ Saved" : "+ Save"}
+                <div class="prog-cutoff-tag">Cut-off ≤ ${r.Cutoff} | ${bufText}</div>
+                <button type="button" class="btn-save-card ${saved ? "saved" : ""}" onclick='toggleSave(${JSON.stringify(idStr)})'>
+                  ${saved ? "✓ Saved" : "+ Save"}
                 </button>
               </div>
             </div>
           `;
         }).join("");
-
-        if (currentQualified.length > 12) {
-          const rem = currentQualified.slice(12);
-          remDetails.style.display = "block";
-          document.getElementById("remainingSummary").textContent = `View remaining ${rem.length} matched programs...`;
-          remList.innerHTML = rem.map(r => {
-            const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
-            const saved = wishlist.includes(cId);
-            return `
-              <div class="rem-item">
-                <span>${escapeHtml(cId)}</span>
-                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "+ Save"}</button>
-              </div>
-            `;
-          }).join("");
-        } else {
-          remDetails.style.display = "none";
-        }
       }
 
-      const nearGrid = document.getElementById("nearMatchGrid");
-      const noNear = document.getElementById("noNearMatchesMsg");
-      const nearRemDetails = document.getElementById("nearRemainingDetails");
-      const nearRemList = document.getElementById("nearRemainingList");
-
-      if (currentNearMatches.length === 0) {
-        nearGrid.innerHTML = "";
-        noNear.style.display = "block";
-        nearRemDetails.style.display = "none";
+      // Near-Match Grid (1-2 pts away, top 4 cards)
+      const nGrid = document.getElementById("nearGrid");
+      const noN = document.getElementById("noNearNote");
+      if (!currentNear.length) {
+        nGrid.innerHTML = "";
+        noN.style.display = "block";
       } else {
-        noNear.style.display = "none";
-        nearGrid.innerHTML = currentNearMatches.slice(0, 8).map(r => {
+        noN.style.display = "none";
+        nGrid.innerHTML = currentNear.slice(0, 4).map(r => {
           const gap = agg - r.Cutoff;
-          const badgeText = gap === 1 ? "1 pt short" : "2 pts short";
-          const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
-          const saved = wishlist.includes(cId);
+          const gapText = gap === 1 ? "1 pt short" : "2 pts short";
+          const idStr = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
+          const saved = wishlist.includes(idStr);
           return `
-            <div class="course-card near-card">
+            <div class="prog-card near">
               <div>
-                <div class="course-uni">${escapeHtml(r.University)}</div>
-                <div class="course-title">${escapeHtml(r.Course)}</div>
+                <div class="prog-logo-row">
+                  <span class="prog-logo">${escapeHtml(shortCode(r.University, "").replace(" - ", ""))}</span>
+                  <span style="font-size:0.72rem; color:#d97706;">🔖</span>
+                </div>
+                <div class="prog-code">${escapeHtml(shortCode(r.University, r.Course))}</div>
+                <div class="prog-uni">${escapeHtml(r.University)}</div>
               </div>
               <div>
-                <div class="course-meta">Cut-off ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
-                <span class="badge-inline">${badgeText}</span>
-                <button type="button" class="btn-small" style="width:100%;" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>
-                  ${saved ? "⭐ Saved" : "+ Save"}
+                <div class="prog-cutoff-tag">Cut-off ≤ ${r.Cutoff} | ${gapText}</div>
+                <button type="button" class="btn-save-card ${saved ? "saved" : ""}" onclick='toggleSave(${JSON.stringify(idStr)})'>
+                  ${saved ? "✓ Saved" : "+ Save"}
                 </button>
               </div>
             </div>
           `;
         }).join("");
-
-        if (currentNearMatches.length > 8) {
-          const remNear = currentNearMatches.slice(8);
-          nearRemDetails.style.display = "block";
-          document.getElementById("nearRemainingSummary").textContent = `View remaining ${remNear.length} near-match programs...`;
-          nearRemList.innerHTML = remNear.map(r => {
-            const gap = agg - r.Cutoff;
-            const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
-            const saved = wishlist.includes(cId);
-            return `
-              <div class="rem-item">
-                <span>${escapeHtml(cId)} — <b>${gap} pt${gap > 1 ? "s" : ""} short</b></span>
-                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "+ Save"}</button>
-              </div>
-            `;
-          }).join("");
-        } else {
-          nearRemDetails.style.display = "none";
-        }
       }
 
-      const wishCont = document.getElementById("wishlistContainer");
-      const wishWa = document.getElementById("wishWhatsapp");
-      if (wishlist.length === 0) {
-        wishCont.innerHTML = `<p style="font-size:0.82rem; color:#64748b; margin:0;">No saved programs yet. Tap <b>+ Save</b> on any card to bookmark it.</p>`;
-        wishWa.style.display = "none";
+      // Mini & Full Wishlist
+      const miniWish = document.getElementById("miniWishlistBody");
+      const fullWish = document.getElementById("fullWishlistList");
+      const waLink = document.getElementById("waShareLink");
+
+      if (!wishlist.length) {
+        miniWish.innerHTML = `<div class="lower-item">No saved courses yet.</div>`;
+        fullWish.innerHTML = `<div style="color:var(--muted);">Tap <b>+ Save</b> on any course card to build your wishlist.</div>`;
+        waLink.style.display = "none";
       } else {
-        wishCont.innerHTML = wishlist.map((item, i) => `
-          <div class="wish-item">
-            <span><b>${i + 1}.</b> ${escapeHtml(item)}</span>
-            <button type="button" class="btn-small" onclick='wishlist.splice(${i},1); saveWishlist(); render();'>🗑️</button>
+        miniWish.innerHTML = wishlist.slice(0, 2).map((w, i) => `<div class="lower-item">${i + 1}. ${escapeHtml(w.split(" (Cut-off")[0])}</div>`).join("");
+        fullWish.innerHTML = wishlist.map((w, i) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:4px 0;">
+            <span><b>${i + 1}.</b> ${escapeHtml(w)}</span>
+            <button type="button" onclick='wishlist.splice(${i},1); saveWishlist(); render();' style="border:none; background:none; cursor:pointer; font-size:0.72rem;">✕</button>
           </div>
         `).join("");
-        const text = `My Saved University Wishlist (Aggregate ${agg}):\n` + wishlist.map((it, i) => `${i + 1}. ${it}`).join("\n");
-        wishWa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-        wishWa.style.display = "inline-block";
+        const msg = `My University Wishlist (Agg ${agg}):\n` + wishlist.map((w, i) => `${i + 1}. ${w}`).join("\n");
+        waLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "inline-block";
       }
 
-      const top3Cont = document.getElementById("top3Container");
-      const top3Wa = document.getElementById("top3Whatsapp");
-      if (currentQualified.length === 0) {
-        top3Cont.innerHTML = `<p style="font-size:0.82rem; color:#64748b; margin:0;">Top 3 matches will appear once criteria are met.</p>`;
-        top3Wa.style.display = "none";
+      const fullTop3 = document.getElementById("fullTop3List");
+      if (!currentQualified.length) {
+        fullTop3.innerHTML = `<div style="color:var(--muted); font-size:0.7rem;">No top 3 matches for current filters.</div>`;
       } else {
-        const top3 = currentQualified.slice(0, 3);
-        top3Cont.innerHTML = top3.map((r, i) => `<p style="margin:3px 0; font-size:0.82rem;"><b>${i + 1}.</b> ${escapeHtml(r.University)} — ${escapeHtml(r.Course)} (≤ ${r.Cutoff})</p>`).join("");
-        const text = `First 3 Matched Programs (Aggregate ${agg}):\n` + top3.map((r, i) => `${i + 1}. ${r.University} - ${r.Course}`).join("\n");
-        top3Wa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-        top3Wa.style.display = "inline-block";
+        fullTop3.innerHTML = `<div style="font-weight:700; font-size:0.7rem; margin-bottom:2px;">Top 3 Matches:</div>` +
+          currentQualified.slice(0, 3).map((r, i) => `<div style="font-size:0.72rem;">${i + 1}. ${escapeHtml(r.University)} — ${escapeHtml(r.Course)} (≤ ${r.Cutoff})</div>`).join("");
       }
     }
+
+    // Sync two university dropdowns
+    const uniMain = document.getElementById("uniSelect");
+    const uniMirror = document.getElementById("uniMirrorSelect");
+    uniMain.addEventListener("change", () => { uniMirror.value = uniMain.value; render(); });
+    uniMirror.addEventListener("change", () => { uniMain.value = uniMirror.value; render(); });
 
     const savedSittingAgg = localStorage.getItem("pendyn_sitting_agg");
     if (savedSittingAgg) {
-      const parsedAgg = parseInt(savedSittingAgg, 10);
-      if (!isNaN(parsedAgg) && parsedAgg >= 6 && parsedAgg <= 36) {
-        document.getElementById("aggInput").value = parsedAgg;
-      }
+      const n = parseInt(savedSittingAgg, 10);
+      if (!isNaN(n) && n >= 6 && n <= 36) document.getElementById("aggInput").value = n;
       localStorage.removeItem("pendyn_sitting_agg");
     }
 
-    ["aggInput", "uniSelect", "catSelect", "searchInput", "chkEng", "chkMath", "chkSci"].forEach(id => {
+    ["aggInput", "catSelect", "searchInput", "chkEng", "chkMath", "chkSci"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
     ["calcEng", "calcMath", "calcSci", "el1", "el2", "el3"].forEach(id => {
       document.getElementById(id).addEventListener("change", updateCalcPreview);
+    });
+    document.getElementById("toggleDetailsBtn").addEventListener("click", () => {
+      const box = document.getElementById("extraOptionsBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
     });
     document.getElementById("useCalcCheck").addEventListener("change", e => {
       document.getElementById("calcPanel").style.display = e.target.checked ? "block" : "none";
@@ -1130,29 +1216,22 @@
       document.getElementById("aggInput").value = updateCalcPreview();
       render();
     });
-    document.getElementById("sampleBtn").addEventListener("click", () => {
-      document.getElementById("useCalcCheck").checked = false;
-      document.getElementById("calcPanel").style.display = "none";
-      document.getElementById("useCoreCheck").checked = false;
-      document.getElementById("corePanel").style.display = "none";
+    document.getElementById("sampleTrigger").addEventListener("click", () => {
       document.getElementById("aggInput").value = 14;
-      document.getElementById("uniSelect").value = "All Universities";
+      render();
+    });
+    document.getElementById("resetInlineBtn").addEventListener("click", () => {
+      document.getElementById("aggInput").value = 12;
+      uniMain.value = "All Universities";
+      uniMirror.value = "All Universities";
       document.getElementById("catSelect").value = "All Fields";
       document.getElementById("searchInput").value = "";
       render();
     });
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      document.getElementById("useCalcCheck").checked = false;
-      document.getElementById("calcPanel").style.display = "none";
-      document.getElementById("useCoreCheck").checked = false;
-      document.getElementById("corePanel").style.display = "none";
-      document.getElementById("aggInput").value = 6;
-      document.getElementById("uniSelect").value = "All Universities";
-      document.getElementById("catSelect").value = "All Fields";
-      document.getElementById("searchInput").value = "";
+    document.getElementById("searchFocusBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").focus();
       render();
     });
-    document.getElementById("hostelSelect").addEventListener("change", renderHostels);
     document.getElementById("downloadCsvBtn").addEventListener("click", () => {
       if (!currentQualified.length) return;
       const lines = ["University,Course,Category,Cutoff"];
@@ -1167,27 +1246,70 @@
       a.click();
     });
 
-    renderDeadlineTracker();
-    renderHostels();
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cell.trim()); cell = ""; }
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && next === "\n") i++;
+            row.push(cell.trim());
+            if (row.some(v => v !== "")) rows.push(row);
+            row = []; cell = "";
+          } else cell += ch;
+        }
+      }
+      row.push(cell.trim());
+      if (row.some(v => v !== "")) rows.push(row);
+      if (rows.length < 2) return [];
+      const headers = rows[0];
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = r[idx] !== undefined ? r[idx] : "");
+        obj.Cutoff = parseInt(obj.Cutoff, 10);
+        return obj;
+      }).filter(r => r.University && r.Course && !isNaN(r.Cutoff));
+    }
+
+    renderDeadlineRows();
     updateCalcPreview();
     fetch("cutoffs.csv")
       .then(res => {
-        if (!res.ok) throw new Error("Could not load cutoffs.csv");
+        if (!res.ok) throw new Error("cutoffs.csv missing");
         return res.text();
       })
       .then(csvText => {
         allRows = parseCSV(csvText);
         const unis = [...new Set(allRows.map(r => r.University))].sort();
         const cats = [...new Set(allRows.map(r => r.Category).filter(Boolean))].sort();
-        const uniSel = document.getElementById("uniSelect");
-        unis.forEach(u => { const o = document.createElement("option"); o.value = u; o.textContent = u; uniSel.appendChild(o); });
+        unis.forEach(u => {
+          [uniMain, uniMirror].forEach(sel => {
+            const o = document.createElement("option");
+            o.value = u;
+            o.textContent = u;
+            sel.appendChild(o);
+          });
+        });
         const catSel = document.getElementById("catSelect");
-        cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catSel.appendChild(o); });
+        cats.forEach(c => {
+          const o = document.createElement("option");
+          o.value = c;
+          o.textContent = c;
+          catSel.appendChild(o);
+        });
         render();
       })
       .catch(() => {
-        showError("Error: 'cutoffs.csv' could not be loaded. Make sure it is in the same folder as checker.html.");
-        document.getElementById("advisorBody").textContent = "Unable to load cut-off dataset.";
+        const box = document.getElementById("errorBox");
+        box.textContent = "Could not load cutoffs.csv in the same folder as checker.html.";
+        box.style.display = "block";
       });
   </script>
 </body>
