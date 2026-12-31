@@ -11,6 +11,10 @@
       --green-main: #2e7d32;
       --green-light: #c8e6c9;
       --green-bg: #f1f8f5;
+      --amber-dark: #e65100;
+      --amber-main: #f57f17;
+      --amber-light: #ffe082;
+      --amber-bg: #fffdf5;
       --bg: #f8f9fa;
       --card: #ffffff;
       --border: #e0e0e0;
@@ -304,11 +308,19 @@
       justify-content: space-between;
       min-height: 125px;
     }
+    .course-card.near-match {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-light);
+      border-top: 4px solid var(--amber-main);
+    }
     .course-uni {
       color: var(--green-dark);
       font-size: 0.76rem;
       font-weight: 700;
       margin-bottom: 4px;
+    }
+    .course-card.near-match .course-uni {
+      color: var(--amber-dark);
     }
     .course-title {
       font-size: 0.76rem;
@@ -326,6 +338,9 @@
       font-weight: 700;
       color: var(--green-main);
       margin-bottom: 6px;
+    }
+    .course-card.near-match .course-status {
+      color: var(--amber-dark);
     }
     .wish-item {
       display: flex;
@@ -419,6 +434,7 @@
       <a class="slide-pill featured" href="sittings.html">🔁 Multi-Sitting (WASSCE + NOVDEC) →</a>
       <a class="slide-pill" href="#advisorCard">💬 Summary</a>
       <a class="slide-pill" href="#matchedHeading">✅ Matched Courses</a>
+      <a class="slide-pill" href="#nearMatchHeading">🎯 Near-Matches</a>
       <a class="slide-pill" href="#wishlistContainer">⭐ Wishlist</a>
     </nav>
 
@@ -521,6 +537,21 @@
       </div>
     </div>
 
+    <!-- Section 3B: Near-Match Programs -->
+    <h3 id="nearMatchHeading">🎯 Near-Match Programs (1–2 Points Away) (0)</h3>
+    <p class="caption">Programs you are just 1 or 2 aggregate points short of—great for exploring resit options or close alternatives:</p>
+    <div class="section-card">
+      <div id="nearMatchGrid" class="course-grid"></div>
+      <div id="noNearMatchesMsg" style="display:none; font-size:0.88rem; color:#555; padding:8px 0;">
+        No near-match programs within 1–2 points under your current filters.
+      </div>
+
+      <details id="nearRemainingDetails" style="display:none; margin-top:10px;">
+        <summary id="nearRemainingSummary">View remaining near-match programs...</summary>
+        <div id="nearRemainingList" style="margin-top:8px;"></div>
+      </details>
+    </div>
+
     <!-- Section 4: Wishlist & Top 3 -->
     <h3>4️⃣ Your Saved Wishlist & Top 3 Choices</h3>
     <p class="caption">Review saved programs and share your list via WhatsApp:</p>
@@ -611,6 +642,7 @@
 
     let allRows = [];
     let currentQualified = [];
+    let currentNearMatches = [];
     let wishlist = JSON.parse(localStorage.getItem("pendyn_wishlist") || "[]");
 
     // Populate grade dropdowns
@@ -736,16 +768,21 @@
         .filter(r => agg <= r.Cutoff)
         .sort((a, b) => a.Cutoff - b.Cutoff || a.University.localeCompare(b.University));
 
+      currentNearMatches = hasFailedCore ? [] : filtered
+        .filter(r => r.Cutoff < agg && (agg - r.Cutoff) <= 2)
+        .sort((a, b) => (agg - a.Cutoff) - (agg - b.Cutoff) || a.University.localeCompare(b.University));
+
       // Metrics
       document.getElementById("metricAgg").textContent = agg;
       document.getElementById("metricMatched").textContent = currentQualified.length;
       document.getElementById("metricWish").textContent = wishlist.length;
       document.getElementById("matchedHeading").textContent = `3️⃣ Matched University Programs (${currentQualified.length})`;
+      document.getElementById("nearMatchHeading").textContent = `🎯 Near-Match Programs (1–2 Points Away) (${currentNearMatches.length})`;
 
       // Advisor summary
       document.getElementById("advisorTitle").textContent = `💬 Summary for Aggregate ${agg}`;
       if (hasFailedCore) {
-        document.getElementById("advisorBody").textContent = "Qualified programs are hidden while a core grade below C6 is selected.";
+        document.getElementById("advisorBody").textContent = "Qualified and near-match programs are hidden while a core grade below C6 is selected.";
       } else {
         const uniqueUnis = new Set(currentQualified.map(r => r.University)).size;
         const catCounts = {};
@@ -764,14 +801,14 @@
         }
 
         document.getElementById("advisorBody").innerHTML = `
-          <p style="margin:0 0 8px;">With <b>Aggregate ${agg}</b>, you match <b>${currentQualified.length}</b> listed program(s) across <b>${uniqueUnis}</b> institution(s) under your current filters. Cut-off scores can shift each admission cycle.</p>
+          <p style="margin:0 0 8px;">With <b>Aggregate ${agg}</b>, you match <b>${currentQualified.length}</b> listed program(s) across <b>${uniqueUnis}</b> institution(s) and have <b>${currentNearMatches.length}</b> near-match program(s) (1–2 pts away).</p>
           <p style="margin:0 0 4px;"><b>🏛️ Matched Institutions (up to 5):</b></p>
           ${topUnis.length ? `<ul style="margin:0 0 8px; padding-left:18px;">${topUnis.join("")}</ul>` : `<p style="margin:0 0 8px;">No programs match your current aggregate and filter selection.</p>`}
           <p style="margin:0;"><b>📂 Top Categories in Matches:</b> ${escapeHtml(topFields)}</p>
         `;
       }
 
-      // Course cards (top 12)
+      // Course cards (top 12 matched)
       const grid = document.getElementById("courseGrid");
       const noMatches = document.getElementById("noMatchesMsg");
       const remDetails = document.getElementById("remainingDetails");
@@ -822,6 +859,61 @@
           }).join("");
         } else {
           remDetails.style.display = "none";
+        }
+      }
+
+      // Near-Match cards (top 8)
+      const nearGrid = document.getElementById("nearMatchGrid");
+      const noNear = document.getElementById("noNearMatchesMsg");
+      const nearRemDetails = document.getElementById("nearRemainingDetails");
+      const nearRemList = document.getElementById("nearRemainingList");
+
+      if (currentNearMatches.length === 0) {
+        nearGrid.innerHTML = "";
+        noNear.style.display = "block";
+        nearRemDetails.style.display = "none";
+      } else {
+        noNear.style.display = "none";
+        const topNear = currentNearMatches.slice(0, 8);
+        nearGrid.innerHTML = topNear.map(r => {
+          const gap = agg - r.Cutoff;
+          const status = gap === 1 ? "🟡 1 pt short" : "🟠 2 pts short";
+          const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
+          const saved = wishlist.includes(cId);
+          return `
+            <div class="course-card near-match">
+              <div>
+                <div class="course-uni">🏛️ ${escapeHtml(r.University)}</div>
+                <div class="course-title">${escapeHtml(r.Course)}</div>
+              </div>
+              <div>
+                <div class="course-meta">Cut-off: ≤ ${r.Cutoff} • ${escapeHtml(r.Category)}</div>
+                <div class="course-status">${status}</div>
+                <button type="button" class="btn-small" style="width:100%;" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>
+                  ${saved ? "⭐ Saved" : "➕ Save"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        if (currentNearMatches.length > 8) {
+          const remNear = currentNearMatches.slice(8);
+          nearRemDetails.style.display = "block";
+          document.getElementById("nearRemainingSummary").textContent = `📂 View remaining ${remNear.length} near-match programs...`;
+          nearRemList.innerHTML = remNear.map(r => {
+            const gap = agg - r.Cutoff;
+            const cId = `${r.University} — ${r.Course} (Cut-off: ${r.Cutoff})`;
+            const saved = wishlist.includes(cId);
+            return `
+              <div class="rem-item">
+                <span>${escapeHtml(cId)} — <b>${gap} pt${gap > 1 ? "s" : ""} short</b></span>
+                <button type="button" class="btn-small" onclick='toggleWishlistItem(${JSON.stringify(cId)})'>${saved ? "⭐ Saved" : "➕ Save"}</button>
+              </div>
+            `;
+          }).join("");
+        } else {
+          nearRemDetails.style.display = "none";
         }
       }
 
