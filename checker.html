@@ -30,6 +30,40 @@
       margin: 0 auto;
       padding: 12px 14px 40px;
     }
+    /* Horizontal Slide Bar */
+    .slide-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 2px 10px;
+      margin-bottom: 6px;
+    }
+    .slide-nav::-webkit-scrollbar { display: none; }
+    .slide-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--green-light);
+      background: #fff;
+      color: var(--green-dark);
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .slide-pill.featured {
+      background: var(--green-main);
+      color: #fff;
+      border-color: var(--green-main);
+    }
+    .slide-pill:active { transform: scale(0.97); }
+
     /* Profile Header */
     .profile-header-container { margin-bottom: 1.6rem; }
     .profile-banner {
@@ -378,7 +412,17 @@
 
     <!-- Section 1: Inputs -->
     <h3>1️⃣ Enter Aggregate & Choose University</h3>
-    <div class="section-card">
+
+    <!-- Slide-right quick bar right before aggregate input card -->
+    <nav class="slide-nav" aria-label="Quick navigation and multi-sitting page">
+      <a class="slide-pill" href="#aggregate-card">🎯 Aggregate Input</a>
+      <a class="slide-pill featured" href="sittings.html">🔁 Multi-Sitting (WASSCE + NOVDEC) →</a>
+      <a class="slide-pill" href="#advisorCard">💬 Summary</a>
+      <a class="slide-pill" href="#matchedHeading">✅ Matched Courses</a>
+      <a class="slide-pill" href="#wishlistContainer">⭐ Wishlist</a>
+    </nav>
+
+    <div class="section-card" id="aggregate-card">
       <div class="btn-row">
         <button type="button" id="sampleBtn">🧪 Sample (Agg 14)</button>
         <button type="button" id="resetBtn">🔄 Reset</button>
@@ -812,6 +856,16 @@
         top3Wa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
         top3Wa.style.display = "inline-block";
       }
+    }
+
+    // Load saved aggregate from Multi-Sitting page if present
+    const savedSittingAgg = localStorage.getItem("pendyn_sitting_agg");
+    if (savedSittingAgg) {
+      const parsedAgg = parseInt(savedSittingAgg, 10);
+      if (!isNaN(parsedAgg) && parsedAgg >= 6 && parsedAgg <= 36) {
+        document.getElementById("aggInput").value = parsedAgg;
+      }
+      localStorage.removeItem("pendyn_sitting_agg");
     }
 
     // Event listeners
