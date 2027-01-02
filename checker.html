@@ -6,7 +6,7 @@
   <title>Pendyn's University Checker 2027 | WASSCE Aggregate & Cut-Offs</title>
   <meta
     name="description"
-    content="Check your WASSCE Best 6 aggregate, explore Ghanaian university cut-off points (UG, KNUST, UCC, Ashesi), filter courses, save a wishlist, and share via WhatsApp."
+    content="Check your WASSCE Best 6 aggregate, explore Ghanaian university cut-off points (UG, KNUST, UCC, Ashesi, ATU), filter courses, save a wishlist, and share via WhatsApp."
   />
   <style>
     :root {
@@ -619,11 +619,18 @@
       margin-bottom: 6px;
     }
 
-    /* Crests Matching Mockup 47028_3.jpg */
     .crest-mark-wrap {
       display: inline-flex;
       align-items: center;
       min-height: 32px;
+    }
+
+    .crest-photo-img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
     }
 
     .crest-ug-circle {
@@ -638,41 +645,6 @@
       font-size: 0.68rem;
       font-weight: 900;
       letter-spacing: -0.3px;
-    }
-
-    .crest-knust-mark {
-      width: 34px;
-      height: 34px;
-      display: inline-block;
-    }
-
-    .crest-ucc-word {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: #111827;
-      letter-spacing: -0.4px;
-      line-height: 1;
-    }
-
-    .crest-ashesi-mark {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1;
-    }
-
-    .crest-ashesi-a {
-      width: 24px;
-      height: 22px;
-      display: block;
-    }
-
-    .crest-ashesi-label {
-      font-size: 0.48rem;
-      font-weight: 700;
-      color: #4b5563;
-      margin-top: 1px;
     }
 
     .crest-generic-circle {
@@ -749,7 +721,7 @@
       cursor: pointer;
     }
 
-    /* Overview Strip & Detail Cards */
+    /* Overview Strip & Photo Galleries */
     .overview-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -784,15 +756,32 @@
       margin: 4px 0;
     }
 
-    .hall-thumb-cell {
-      background: #eaf6ef;
-      border: 1px solid #c6e6d4;
+    .hall-thumb-photo-wrap {
+      position: relative;
+      height: 34px;
       border-radius: 5px;
-      padding: 4px 2px;
-      text-align: center;
-      font-size: 0.5rem;
+      overflow: hidden;
+      border: 1px solid #c6e6d4;
+      background: #eaf6ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hall-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hall-thumb-fallback {
+      font-size: 0.48rem;
       font-weight: 800;
       color: var(--green-dark);
+      text-align: center;
+      padding: 2px;
+      line-height: 1.1;
     }
 
     .overview-link {
@@ -816,16 +805,47 @@
     .halls-20-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 7px;
       margin-top: 6px;
     }
 
     .hall-card-item {
       background: #f8faf9;
       border: 1px solid #dde7e1;
-      border-radius: 8px;
-      padding: 6px 7px;
+      border-radius: 9px;
+      overflow: hidden;
       font-size: 0.64rem;
+    }
+
+    .hall-photo-box {
+      position: relative;
+      width: 100%;
+      height: 82px;
+      background: #e6f2ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hall-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hall-photo-placeholder {
+      padding: 6px;
+      text-align: center;
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+
+    .hall-card-body {
+      padding: 6px 7px;
     }
 
     .hall-card-name {
@@ -1151,11 +1171,7 @@
 
       <div class="overview-tile">
         <div class="overview-tile-title">🏛️ Campus Halls</div>
-        <div class="hall-thumbs-mini" aria-hidden="true">
-          <div class="hall-thumb-cell">UG<br />Legon</div>
-          <div class="hall-thumb-cell">KNUST<br />Conti</div>
-          <div class="hall-thumb-cell">UCC<br />Casford</div>
-        </div>
+        <div class="hall-thumbs-mini" id="miniHallThumbs"></div>
         <div class="overview-line">22 halls listed</div>
         <a href="#campusHallsGalleryCard" class="overview-link">+ 20+ more →</a>
       </div>
@@ -1201,6 +1217,9 @@
           <option value="Ashesi">Ashesi</option>
         </select>
       </div>
+      <div class="overview-line" style="margin-bottom:4px">
+        Place photos in a <code>halls/</code> folder matching each hall's filename (e.g. <code>halls/legon-hall.jpg</code>).
+      </div>
       <div class="halls-20-grid" id="halls20Grid"></div>
     </section>
 
@@ -1242,28 +1261,28 @@
     };
 
     const CAMPUS_HALLS_22 = [
-      { name: "Legon Hall", school: "UG", zone: "Traditional • Legon" },
-      { name: "Akuafo Hall", school: "UG", zone: "Traditional • Legon" },
-      { name: "Commonwealth Hall", school: "UG", zone: "Traditional • Legon" },
-      { name: "Mensah Sarbah Hall", school: "UG", zone: "Traditional • Legon" },
-      { name: "Volta Hall", school: "UG", zone: "Traditional • Legon" },
-      { name: "Elizabeth Sey Hall", school: "UG", zone: "Main Campus • Legon" },
-      { name: "Hilla Limann Hall", school: "UG", zone: "Main Campus • Legon" },
-      { name: "Pentagon Hostel", school: "UG", zone: "Campus Hostel • Legon" },
-      { name: "Unity Hall (Conti)", school: "KNUST", zone: "Traditional • Kumasi" },
-      { name: "University Hall (Katanga)", school: "KNUST", zone: "Traditional • Kumasi" },
-      { name: "Independence Hall", school: "KNUST", zone: "Traditional • Kumasi" },
-      { name: "Republic Hall", school: "KNUST", zone: "Traditional • Kumasi" },
-      { name: "Queen Elizabeth II Hall", school: "KNUST", zone: "Traditional • Kumasi" },
-      { name: "Africa Hall", school: "KNUST", zone: "Traditional • Kumasi" },
-      { name: "Casely Hayford Hall", school: "UCC", zone: "Traditional • Cape Coast" },
-      { name: "Atlantic Hall", school: "UCC", zone: "Traditional • Cape Coast" },
-      { name: "Oguaa Hall", school: "UCC", zone: "Traditional • Cape Coast" },
-      { name: "Adehye Hall", school: "UCC", zone: "Traditional • Cape Coast" },
-      { name: "Valco Trust Hall", school: "UCC", zone: "Campus Hall • Cape Coast" },
-      { name: "Dufie Housing", school: "Ashesi", zone: "On-Campus • Berekuso" },
-      { name: "Sisulu Housing", school: "Ashesi", zone: "On-Campus • Berekuso" },
-      { name: "Wangari Maathai Housing", school: "Ashesi", zone: "On-Campus • Berekuso" }
+      { name: "Legon Hall", school: "UG", zone: "Traditional • Legon", photo: "halls/legon-hall.jpg" },
+      { name: "Akuafo Hall", school: "UG", zone: "Traditional • Legon", photo: "halls/akuafo-hall.jpg" },
+      { name: "Commonwealth Hall", school: "UG", zone: "Traditional • Legon", photo: "halls/commonwealth-hall.jpg" },
+      { name: "Mensah Sarbah Hall", school: "UG", zone: "Traditional • Legon", photo: "halls/mensah-sarbah-hall.jpg" },
+      { name: "Volta Hall", school: "UG", zone: "Traditional • Legon", photo: "halls/volta-hall.jpg" },
+      { name: "Elizabeth Sey Hall", school: "UG", zone: "Main Campus • Legon", photo: "halls/elizabeth-sey-hall.jpg" },
+      { name: "Hilla Limann Hall", school: "UG", zone: "Main Campus • Legon", photo: "halls/hilla-limann-hall.jpg" },
+      { name: "Pentagon Hostel", school: "UG", zone: "Campus Hostel • Legon", photo: "halls/pentagon-hostel.jpg" },
+      { name: "Unity Hall (Conti)", school: "KNUST", zone: "Traditional • Kumasi", photo: "halls/unity-hall.jpg" },
+      { name: "University Hall (Katanga)", school: "KNUST", zone: "Traditional • Kumasi", photo: "halls/katanga-hall.jpg" },
+      { name: "Independence Hall", school: "KNUST", zone: "Traditional • Kumasi", photo: "halls/independence-hall.jpg" },
+      { name: "Republic Hall", school: "KNUST", zone: "Traditional • Kumasi", photo: "halls/republic-hall.jpg" },
+      { name: "Queen Elizabeth II Hall", school: "KNUST", zone: "Traditional • Kumasi", photo: "halls/queen-elizabeth-hall.jpg" },
+      { name: "Africa Hall", school: "KNUST", zone: "Traditional • Kumasi", photo: "halls/africa-hall.jpg" },
+      { name: "Casely Hayford Hall", school: "UCC", zone: "Traditional • Cape Coast", photo: "halls/casely-hayford-hall.jpg" },
+      { name: "Atlantic Hall", school: "UCC", zone: "Traditional • Cape Coast", photo: "halls/atlantic-hall.jpg" },
+      { name: "Oguaa Hall", school: "UCC", zone: "Traditional • Cape Coast", photo: "halls/oguaa-hall.jpg" },
+      { name: "Adehye Hall", school: "UCC", zone: "Traditional • Cape Coast", photo: "halls/adehye-hall.jpg" },
+      { name: "Valco Trust Hall", school: "UCC", zone: "Campus Hall • Cape Coast", photo: "halls/valco-trust-hall.jpg" },
+      { name: "Dufie Housing", school: "Ashesi", zone: "On-Campus • Berekuso", photo: "halls/dufie-housing.jpg" },
+      { name: "Sisulu Housing", school: "Ashesi", zone: "On-Campus • Berekuso", photo: "halls/sisulu-housing.jpg" },
+      { name: "Wangari Maathai Housing", school: "Ashesi", zone: "On-Campus • Berekuso", photo: "halls/wangari-maathai-housing.jpg" }
     ];
 
     const DEADLINES_DATA = [
@@ -1271,19 +1290,19 @@
         university: "University of Ghana",
         status: "Closed",
         cls: "s-closed",
-        note: "2026/2027 intake closed; check admissions.ug.edu.gh for 2027/2028."
+        note: "Check admissions.ug.edu.gh for current intake dates."
       },
       {
         university: "KNUST",
         status: "Closed",
         cls: "s-closed",
-        note: "2026/2027 intake closed; check KNUST admissions portal for 2027/2028."
+        note: "Check KNUST admissions portal for current intake dates."
       },
       {
         university: "University of Cape Coast",
         status: "Closed",
         cls: "s-closed",
-        note: "2026/2027 intake closed; check apply.ucc.edu.gh for next cycle."
+        note: "Check apply.ucc.edu.gh for current intake dates."
       },
       {
         university: "Ashesi University",
@@ -1340,12 +1359,48 @@
         .replace(/"/g, "&quot;");
     }
 
+    function handleHallImgError(imgEl, fallbackId) {
+      imgEl.style.display = "none";
+      const fallbackEl = document.getElementById(fallbackId);
+      if (fallbackEl) {
+        fallbackEl.style.display = "block";
+      }
+    }
+
+    function renderMiniHallThumbs() {
+      const featuredNames = ["Commonwealth Hall", "Unity Hall (Conti)", "Casely Hayford Hall"];
+      const items = featuredNames
+        .map((targetName) => CAMPUS_HALLS_22.find((h) => h.name === targetName))
+        .filter(Boolean);
+
+      document.getElementById("miniHallThumbs").innerHTML = items
+        .map((hall, idx) => {
+          const fbId = `miniHallFb_${idx}`;
+          return `
+            <div class="hall-thumb-photo-wrap">
+              <img
+                src="${escapeHtml(hall.photo)}"
+                alt="${escapeHtml(hall.name)}"
+                class="hall-thumb-img"
+                loading="lazy"
+                onerror="handleHallImgError(this, '${fbId}')"
+              />
+              <span id="${fbId}" class="hall-thumb-fallback" style="display:none">
+                ${escapeHtml(hall.school)}<br />${escapeHtml(hall.name.split(" ")[0])}
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
     function getCrestMeta(uni) {
       const upper = uni.toUpperCase();
       if (upper.includes("GHANA") || upper.includes("LEGON")) return { code: "UG", type: "ug" };
       if (upper.includes("KNUST") || upper.includes("NKRUMAH")) return { code: "KNUST", type: "knust" };
       if (upper.includes("CAPE COAST") || upper.includes("UCC")) return { code: "UCC", type: "ucc" };
       if (upper.includes("ASHESI")) return { code: "Ashesi", type: "ashesi" };
+      if (upper.includes("ACCRA TECHNICAL") || upper.includes("ATU")) return { code: "ATU", type: "atu" };
       const firstWord = (uni.trim().split(/\s+/)[0] || "UNI").slice(0, 3).toUpperCase();
       return { code: firstWord, type: "default" };
     }
@@ -1353,42 +1408,32 @@
     function crestHtml(uni) {
       const meta = getCrestMeta(uni);
 
+      const imageMap = {
+        knust: { src: "crest/Knust_seal.jpg", alt: "KNUST Crest" },
+        ucc: { src: "crest/ucc-logo.webp", alt: "University of Cape Coast Crest" },
+        ashesi: { src: "crest/Ashesi_University_Logo.webp", alt: "Ashesi University Crest" },
+        atu: { src: "crest/ATU-LOGO-AUTHENTIC-edit.png", alt: "Accra Technical University Crest" }
+      };
+
+      if (imageMap[meta.type]) {
+        const img = imageMap[meta.type];
+        return `
+          <div class="crest-mark-wrap">
+            <img
+              src="${img.src}"
+              alt="${img.alt}"
+              class="crest-photo-img"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"
+            />
+            <span class="crest-generic-circle" aria-hidden="true" style="display:none">${escapeHtml(meta.code)}</span>
+          </div>
+        `;
+      }
+
       if (meta.type === "ug") {
         return `
           <div class="crest-mark-wrap">
             <span class="crest-ug-circle" aria-hidden="true">UG</span>
-          </div>
-        `;
-      }
-
-      if (meta.type === "knust") {
-        return `
-          <div class="crest-mark-wrap">
-            <svg class="crest-knust-mark" viewBox="0 0 36 36" aria-hidden="true">
-              <path d="M5,16 A13,13 0 0,1 31,16 Z" fill="#eab308" />
-              <path d="M5,18 H31 A13,13 0 0,1 5,18 Z" fill="#14532d" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (meta.type === "ucc") {
-        return `
-          <div class="crest-mark-wrap">
-            <span class="crest-ucc-word">UCC</span>
-          </div>
-        `;
-      }
-
-      if (meta.type === "ashesi") {
-        return `
-          <div class="crest-mark-wrap">
-            <div class="crest-ashesi-mark">
-              <svg class="crest-ashesi-a" viewBox="0 0 28 24" aria-hidden="true">
-                <polygon points="14,2 25,22 19.5,22 14,11 8.5,22 3,22" fill="#111827" />
-              </svg>
-              <span class="crest-ashesi-label">Ashesi</span>
-            </div>
           </div>
         `;
       }
@@ -1422,12 +1467,29 @@
         : CAMPUS_HALLS_22.filter((hall) => hall.school === picked);
 
       document.getElementById("halls20Grid").innerHTML = list
-        .map((hall) => `
-          <div class="hall-card-item">
-            <div class="hall-card-name">${escapeHtml(hall.name)}</div>
-            <div class="hall-card-meta">${escapeHtml(hall.school)} • ${escapeHtml(hall.zone)}</div>
-          </div>
-        `)
+        .map((hall, idx) => {
+          const fbId = `hallFb_${picked}_${idx}`;
+          return `
+            <div class="hall-card-item">
+              <div class="hall-photo-box">
+                <img
+                  src="${escapeHtml(hall.photo)}"
+                  alt="${escapeHtml(hall.name)} at ${escapeHtml(hall.school)}"
+                  class="hall-photo-img"
+                  loading="lazy"
+                  onerror="handleHallImgError(this, '${fbId}')"
+                />
+                <div id="${fbId}" class="hall-photo-placeholder" style="display:none">
+                  Add ${escapeHtml(hall.photo.split("/")[1])}
+                </div>
+              </div>
+              <div class="hall-card-body">
+                <div class="hall-card-name">${escapeHtml(hall.name)}</div>
+                <div class="hall-card-meta">${escapeHtml(hall.school)} • ${escapeHtml(hall.zone)}</div>
+              </div>
+            </div>
+          `;
+        })
         .join("");
     }
 
@@ -1731,6 +1793,7 @@
         .filter((r) => r.University && r.Course && !isNaN(r.Cutoff));
     }
 
+    renderMiniHallThumbs();
     renderHalls22();
     renderDeadlines();
     updateCalcPreview();
